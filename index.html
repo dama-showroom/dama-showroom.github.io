@@ -13,14 +13,15 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F6F6F4">
-<title>담아 쇼룸 | 살림·겨울 117 · 밀키트·간편식 123 · 건강·다이어트·간식 122 (총 362종) + 담백한곳간 직영특가 10종</title>
-<meta name="description" content="담아 쇼룸 — 살림·겨울 117종, 밀키트·간편식 123종, 건강·다이어트·간식 122종(아기간식 포함). 총 362종의 상품과 담백한곳간 스마트스토어 직영특가 10종을 한 페이지에서 만나보세요.">
+<meta name="theme-color" content="#F7F3E9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1310" media="(prefers-color-scheme: dark)">
+<title>🎄 담아 쇼룸 Christmas Edition | 살림·겨울 132 · 밀키트·간편식 123 · 건강·다이어트·간식 122 (총 377종) + 담백한곳간 직영특가 10종</title>
+<meta name="description" content="🎄 담아 쇼룸 Christmas Edition — 살림·겨울 132종, 밀키트·간편식 123종, 건강·다이어트·간식 122종(아기간식 포함). 총 377종의 상품과 담백한곳간 스마트스토어 직영특가 10종을 연말·크리스마스 특집으로 만나보세요.">
 <link rel="canonical" href="https://dama-showroom.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="담아 쇼룸">
-<meta property="og:title" content="담아 쇼룸 — 쿠팡 362종 + 담백한곳간 직영특가 10종">
-<meta property="og:description" content="살림·겨울 117 · 밀키트·간편식 123 · 건강·다이어트·간식 122 + 담백한곳간 직영특가 10종. 좋은 것만 담아 소개합니다.">
+<meta property="og:title" content="🎄 담아 쇼룸 Christmas Edition — 쿠팡 377종 + 담백한곳간 직영특가 10종">
+<meta property="og:description" content="🎄 연말·크리스마스 특집 — 살림·겨울 132 · 밀키트·간편식 123 · 건강·다이어트·간식 122 + 담백한곳간 직영특가 10종. 좋은 것만 담아 소개합니다.">
 <meta property="og:url" content="https://dama-showroom.github.io/">
 <meta property="og:image" content="https://dama-showroom.github.io/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -641,6 +642,233 @@ body[data-view="store"] .tcat{display:block}
   letter-spacing:-.01em;word-break:keep-all}
 .ev-bonus-s b{color:var(--ev-ink);font-weight:800}
 @media (min-width:640px){.ev-bonus-t{font-size:13px}.ev-bonus-s{font-size:12px}}
+
+/* ══════════════════════════════════════════════════════════════
+   🎄 CHRISTMAS EDITION 2026 · 연말 특집 테마 (2026-12-18)
+   딥그린 · 버건디 레드 · 골드 포인트 / 라이트·다크 모드 대응
+   ══════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#F7F3E9;--card:#FFFFFF;--ink:#16271E;--ink2:#42554A;--ink3:#6B786F;
+  --hair:#E6DFCD;--hair2:#EFE9DA;--soft:#F0EBDE;--ctrl:rgba(247,243,233,.95);
+  --char:#14532D;--char-fg:#FFF7E6;--mark-bg:#F2E2B4;--ship:#15803D;
+  --shadow:0 1px 2px rgba(20,40,30,.05),0 8px 22px rgba(20,40,30,.07);
+  --x-gold:#B9852B;--x-gold-2:#E3BC62;--x-gold-soft:#F8EBC8;
+  --x-red:#B3261E;--x-red-2:#7F1D1D;--x-green:#14532D;--x-green-2:#1E6B45;--x-pine:#0B3B24;
+  --x-line:rgba(185,133,43,.45);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0A1310;--card:#13211A;--ink:#F7F1E3;--ink2:#D2CBB8;--ink3:#9F9B88;
+    --hair:#24362C;--hair2:#1A2A21;--soft:#1A2B22;--ctrl:rgba(10,19,15,.95);
+    --char:#E7C36A;--char-fg:#132019;--mark-bg:#4A3D1C;--ship:#6EE7A0;
+    --shadow:0 1px 2px rgba(0,0,0,.42),0 10px 26px rgba(0,0,0,.38);
+    --x-gold:#E7C36A;--x-gold-2:#F4D991;--x-gold-soft:#3A311C;
+    --x-red:#E0655F;--x-red-2:#B3261E;--x-green:#3FA36F;--x-green-2:#57BD88;--x-pine:#0E3020;
+    --x-line:rgba(231,195,106,.42);
+  }
+}
+
+/* ── 히어로: 홀리데이 그라데이션 · 조명 가랜드 · 에디션 배지 ── */
+.hero{background:var(--bg)}
+.shot{background:#0E2F1F}
+.shot .scrim{background:
+  radial-gradient(circle at 86% 14%,rgba(255,214,130,.34) 0%,rgba(255,214,130,0) 42%),
+  linear-gradient(90deg,rgba(7,30,19,.82) 0%,rgba(8,36,23,.54) 38%,rgba(8,36,23,.06) 72%),
+  linear-gradient(180deg,rgba(7,30,19,.28) 0%,rgba(7,30,19,0) 32%,rgba(88,16,18,.52) 100%)}
+.shot::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(circle at 12% 20%,rgba(255,210,120,.16) 0,rgba(255,210,120,0) 20%),
+             radial-gradient(circle at 96% 78%,rgba(255,120,110,.14) 0,rgba(255,120,110,0) 22%)}
+.xmas-lights{position:absolute;left:0;right:0;top:0;height:18px;z-index:3;pointer-events:none;
+  background-image:
+    radial-gradient(circle at 14px 6px,#FFE7A3 0 2.2px,rgba(255,231,163,0) 4.6px),
+    radial-gradient(circle at 38px 9px,#FF7A6E 0 2.4px,rgba(255,122,110,0) 5px),
+    radial-gradient(circle at 62px 6px,#FFD36B 0 2.2px,rgba(255,211,107,0) 4.6px),
+    radial-gradient(circle at 86px 9px,#7BE0A8 0 2.4px,rgba(123,224,168,0) 5px);
+  background-size:96px 18px;background-repeat:repeat-x;
+  filter:drop-shadow(0 0 5px rgba(255,214,130,.55));
+  animation:xmasTwinkle 3.6s ease-in-out infinite alternate}
+@keyframes xmasTwinkle{from{opacity:.78}to{opacity:1}}
+.xmas-badge{display:inline-flex;align-items:center;gap:5px;margin:0 0 6px;padding:3px 10px 3px 8px;border-radius:999px;
+  border:1px solid rgba(231,195,106,.8);
+  background:linear-gradient(135deg,rgba(127,29,29,.94) 0%,rgba(140,24,32,.92) 42%,rgba(11,59,36,.94) 100%);
+  color:#FFE9B8;font-size:9.5px;font-weight:800;letter-spacing:.14em;line-height:1.25;text-transform:uppercase;
+  box-shadow:0 3px 14px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);white-space:nowrap}
+.xmas-badge .xb-ic{font-size:11px;line-height:1;letter-spacing:0}
+.xmas-badge .xb-dot{color:#E3BC62;opacity:.9}
+@media (max-width:359px){.xmas-badge{font-size:8.5px;letter-spacing:.1em;padding:2px 8px 2px 6px}}
+.hero-latin{color:rgba(255,232,186,.88)}
+.hero h1{color:#FFFAF0;text-shadow:0 2px 16px rgba(6,24,15,.55)}
+.hero-sub{color:rgba(255,247,232,.92)}
+.hero-cta{border:1px solid rgba(231,195,106,.82);background:rgba(11,44,28,.5);color:#FFF2D2;
+  box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.hero-cta:active{background:rgba(231,195,106,.28)}
+.hero-foot{background:linear-gradient(180deg,#FCF9F0 0%,var(--bg) 100%);border-bottom:1px solid var(--hair)}
+.avatar{border:2px solid var(--x-gold-2);box-shadow:0 0 0 3px rgba(231,195,106,.20)}
+.tagline{color:var(--ink2)}
+.tagline .amp{color:var(--x-red)}
+@media (prefers-color-scheme:dark){
+  .hero-foot{background:linear-gradient(180deg,#101B15 0%,var(--bg) 100%)}
+  .tagline .amp{color:var(--x-gold)}
+}
+
+/* ── 테마 탭: 딥그린 → 버건디 그라데이션 활성 탭 + 골드 테두리 ── */
+.theme-tab.active,.theme-tab.store-tab.active{
+  background:linear-gradient(135deg,#1B6B43 0%,#0E3D24 58%,#7F1D1D 135%);
+  border-color:var(--x-gold-2);color:#FFF7E6;
+  box-shadow:0 8px 20px rgba(11,44,28,.26),inset 0 0 0 1px rgba(231,195,106,.30)}
+.theme-tab.active .tc,.theme-tab.store-tab.active .tc{color:#F3D58C;opacity:.95}
+.theme-tab.store-tab.active .tt{color:#FFF7E6}
+@media (prefers-color-scheme:dark){
+  .theme-tab.active,.theme-tab.store-tab.active{
+    box-shadow:0 0 0 1px rgba(231,195,106,.38),0 0 24px rgba(231,195,106,.16),0 8px 20px rgba(0,0,0,.42)}
+}
+
+/* ── 검색창: 2.5px 선명한 테두리(딥그린) · sticky 유지 · 크리스마스 레드/골드 버튼 ── */
+.controls{background:var(--ctrl)}
+.controls.stuck{box-shadow:0 1px 0 var(--x-line),0 14px 30px rgba(11,44,28,.18)}
+.search-box{background:#FFFFFF;border:2.5px solid #14532D;
+  box-shadow:0 4px 0 -1px rgba(20,83,45,.20),0 12px 24px rgba(20,83,45,.16)}
+.search-box:focus-within{border-color:#B3261E;box-shadow:0 0 0 4px rgba(179,38,30,.20),0 12px 24px rgba(20,83,45,.18)}
+.search-box .ico-wrap{background:linear-gradient(135deg,#1E6B45 0%,#0B3B24 100%);color:#FFE7A8}
+.search-box input{color:#14231B}
+.search-box input::placeholder{color:#54655A}
+.search-btn{background:linear-gradient(135deg,#C62A23 0%,#8F1414 100%);color:#FFF7E6;
+  box-shadow:0 2px 10px rgba(179,38,30,.35),inset 0 1px 0 rgba(255,255,255,.18)}
+.search-btn:active{background:#7F1D1D}
+@media (prefers-color-scheme:dark){
+  .controls.stuck{box-shadow:0 1px 0 var(--x-line),0 14px 30px rgba(0,0,0,.5)}
+  .search-box{background:#13211A;border-color:#E7C36A;
+    box-shadow:0 4px 0 -1px rgba(0,0,0,.55),0 12px 24px rgba(0,0,0,.5),0 0 24px rgba(231,195,106,.16)}
+  .search-box:focus-within{border-color:#F4D991;box-shadow:0 0 0 4px rgba(244,217,145,.28),0 12px 24px rgba(0,0,0,.5),0 0 24px rgba(231,195,106,.20)}
+  .search-box .ico-wrap{background:linear-gradient(135deg,#F0D184 0%,#C89A3C 100%);color:#14231B}
+  .search-box input{color:#F7F1E3}
+  .search-box input::placeholder{color:#CFC8B6}
+  .search-btn{background:linear-gradient(135deg,#F0D184 0%,#D2A447 100%);color:#14231B;
+    box-shadow:0 2px 12px rgba(231,195,106,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+  .search-btn:active{background:#F4D991}
+}
+
+/* ── 인기 검색어 칩 · 세부 카테고리 탭 ── */
+.hot-label{color:var(--x-red);letter-spacing:.08em}
+.hot-label::before{content:"✦";margin-right:3px;color:var(--x-gold);font-size:9px;letter-spacing:0}
+.chip{border:1px solid var(--hair);background:var(--card);color:var(--ink2)}
+.chip::before{content:"";flex:0 0 auto;width:5px;height:5px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,var(--x-gold-2),var(--x-red));opacity:.9}
+.chip .ck{color:var(--x-red)}
+.chip:active{background:var(--x-gold-soft);border-color:var(--x-gold-2);color:var(--ink)}
+.tabs{border-bottom:1px solid var(--hair)}
+.tab.active{color:var(--ink)}
+.tab.active::after{background:linear-gradient(90deg,var(--x-red) 0%,var(--x-gold-2) 50%,var(--x-green-2) 100%);height:3px;border-radius:3px}
+.drop{border-color:var(--hair);box-shadow:0 18px 44px rgba(11,44,28,.16)}
+.kw{border-color:var(--hair);background:var(--bg);color:var(--ink)}
+.kw .kc{color:var(--x-red)}
+.srow img{background:var(--soft)}
+
+/* ── 섹션 헤드 ── */
+.sec-kicker{color:var(--x-red)}
+.sec-kicker::before{content:"✦ ";color:var(--x-gold)}
+.sec-head h2{color:var(--ink)}
+.sec-count b{color:var(--x-green)}
+.sort-btn{border-color:var(--x-line);color:var(--ink2)}
+.sort-btn:active{background:var(--x-gold-soft);border-color:var(--x-gold-2)}
+@media (prefers-color-scheme:dark){.sec-count b{color:var(--x-gold)}}
+
+/* ── 상품 카드: 선물 리본 상단 스트라이프 · 골드/파인 배지 ── */
+.card{position:relative;background:var(--card);border:1px solid var(--hair)}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;z-index:3;pointer-events:none;
+  background:linear-gradient(90deg,var(--x-red) 0%,var(--x-gold-2) 48%,var(--x-green-2) 100%);opacity:.95}
+.card.store-card::before{background:linear-gradient(90deg,#EA580C 0%,var(--x-gold-2) 50%,var(--x-green-2) 100%)}
+.card.flash{animation:flashX 1.6s ease}
+@keyframes flashX{0%,55%{box-shadow:0 0 0 2px var(--x-gold-2),0 10px 24px rgba(20,40,30,.18)}100%{box-shadow:var(--shadow)}}
+.num{background:rgba(255,255,255,.9);color:var(--ink2)}
+.pick{background:linear-gradient(135deg,#1E6B45 0%,#0B3B24 100%);color:#FFE9B8;border:1px solid rgba(231,195,106,.55)}
+.card.pick-card{border-color:var(--x-gold-2)}
+.go{color:var(--x-green);border-color:var(--hair);background:var(--card)}
+.go::before{content:"🎁";font-size:11px;line-height:1;letter-spacing:0}
+.go .arr{color:var(--x-gold);font-weight:700}
+.card.coupang .go{color:var(--x-green);border-color:var(--hair)}
+.card:active .go{background:var(--x-gold-soft);border-color:var(--x-gold-2)}
+.reeltag{background:rgba(11,59,36,.86);color:#FFEBC0;border:1px solid rgba(231,195,106,.35)}
+.feat .kicker{color:var(--x-red)}
+.store-mini{border-color:var(--x-line)}
+@media (prefers-color-scheme:dark){
+  .num{background:rgba(10,19,15,.8);color:#F7F1E3}
+  .pick{background:linear-gradient(135deg,#F0D184 0%,#C89A3C 100%);color:#14231B;border-color:rgba(255,255,255,.25)}
+  .go,.card.coupang .go{color:#F7F1E3}
+  .feat .kicker{color:var(--x-gold)}
+}
+
+/* ── 스토어 CTA · 푸터 오너먼트 ── */
+.store-cta{background:linear-gradient(135deg,#0B3B24 0%,#14532D 52%,#7F1D1D 135%);
+  border:1px solid rgba(231,195,106,.38);box-shadow:0 12px 30px rgba(11,44,28,.30)}
+.store-cta::after{right:-60px;top:-80px;width:220px;height:220px;
+  background:radial-gradient(circle,rgba(231,195,106,.24) 0%,rgba(231,195,106,0) 70%)}
+.store-kicker{color:rgba(243,213,140,.82)}
+.store-title .arr{color:#F3D58C}
+.store-sub{color:rgba(255,246,226,.72)}
+footer{position:relative;border-top:1px solid var(--hair);
+  background:linear-gradient(180deg,transparent 0%,rgba(231,195,106,.06) 100%)}
+footer::before{content:"✦ ✦ ✦";display:block;margin:0 0 12px;font-size:8px;letter-spacing:.6em;color:var(--x-gold);opacity:.85}
+.brandline{color:var(--ink2)}
+
+/* ── 이벤트 배너 · 모달 · 출석체크: 크리스마스 카드 무드 ── */
+:root{--ev-bg1:#FFF7E8;--ev-bg2:#F6E7CD;--ev-bd:#E6CE9C;--ev-ink:#33241C;--ev-ink2:#76604A;--ev-acc:#A3261F;
+  --ev-card:#FFFDF6;--ev-hi-bg:#14532D;--ev-hi-fg:#FFF3D2;--ev-ico:#F3E1C2}
+@media (prefers-color-scheme:dark){
+  :root{--ev-bg1:#1A2A22;--ev-bg2:#111C16;--ev-bd:#41503F;--ev-ink:#F7EBD5;--ev-ink2:#CBBBA0;--ev-acc:#E7C36A;
+    --ev-card:#16231C;--ev-hi-bg:#E7C36A;--ev-hi-fg:#132019;--ev-ico:#2A3C30}
+}
+.event-banner{border:1px solid rgba(231,195,106,.6);
+  background:linear-gradient(120deg,#7F1D1D 0%,#A31D24 36%,#14532D 100%);
+  color:#FFF6E2;box-shadow:0 10px 26px rgba(127,29,29,.22),inset 0 1px 0 rgba(255,255,255,.14)}
+.event-banner .ev-kick{color:#F3D58C}
+.event-banner .ev-title{color:#FFF9EC}
+.event-banner .ev-sub{color:rgba(255,246,226,.84)}
+.event-banner .ev-arr{color:#F3D58C;opacity:1}
+.event-banner .ev-ico{background:linear-gradient(135deg,#F3D58C 0%,#C89A3C 100%);color:#7F1D1D}
+.ev-sheet{background:linear-gradient(180deg,#FFFBF1 0%,var(--bg) 26%)}
+.evm-kick{color:var(--ev-acc)}
+.ev-card .ev-kick{color:var(--ev-acc)}
+.ev-list li::before{background:var(--ev-acc)}
+.att-cell.on{border-color:#B3261E;background:linear-gradient(135deg,#D1382F 0%,#8F1414 100%);color:#FFF7E6;
+  box-shadow:0 4px 12px rgba(179,38,30,.32)}
+.att-btn{background:linear-gradient(135deg,#1E6B45 0%,#0B3B24 100%);color:#FFF7E6;box-shadow:0 6px 16px rgba(11,59,36,.30)}
+.att-medal{box-shadow:0 4px 12px rgba(185,133,43,.22)}
+@media (prefers-color-scheme:dark){
+  .event-banner{box-shadow:0 0 26px rgba(231,195,106,.18),0 10px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.10)}
+  .ev-sheet{background:linear-gradient(180deg,#17261E 0%,var(--bg) 26%)}
+  .att-cell.on{border-color:#E7C36A;background:linear-gradient(135deg,#F0D184 0%,#C89A3C 100%);color:#132019;
+    box-shadow:0 4px 12px rgba(0,0,0,.35),0 0 14px rgba(231,195,106,.25)}
+  .att-btn{background:linear-gradient(135deg,#F0D184 0%,#D2A447 100%);color:#132019;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+}
+
+/* ── 🎄 눈 내리는 효과 (pointer-events:none · CSS transform 애니메이션) ── */
+.snow{position:fixed;inset:0;z-index:55;overflow:hidden;pointer-events:none;contain:layout paint}
+.snowflakes{display:block}
+.snowflake{position:absolute;top:0;left:0;width:var(--sz,8px);height:var(--sz,8px);border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#FFFFFF 0%,rgba(255,255,255,.92) 42%,rgba(255,255,255,.35) 72%,rgba(255,255,255,0) 100%);
+  box-shadow:0 0 4px rgba(84,116,98,.30);opacity:var(--op,.7);
+  animation:snowFall var(--dur,12s) linear var(--del,0s) infinite;will-change:transform;pointer-events:none}
+.snowflake.fl-blur{filter:blur(1.4px);box-shadow:none}
+@keyframes snowFall{
+  0%{transform:translate3d(0,-12vh,0)}
+  25%{transform:translate3d(calc(var(--drift,20px) * .5),18vh,0)}
+  50%{transform:translate3d(var(--drift,20px),50vh,0)}
+  75%{transform:translate3d(calc(var(--drift,20px) * -.4),80vh,0)}
+  100%{transform:translate3d(0,112vh,0)}
+}
+@media (prefers-color-scheme:dark){.snowflake{box-shadow:0 0 6px rgba(255,255,255,.45)}}
+@media (prefers-reduced-motion:reduce){
+  .xmas-lights,.snowflake{animation:none}
+  .snow{display:none}
+}
+/* ── 넓은 화면 보정: 이벤트 배너 전체 폭 강조 · 에디션 배지 확대 ── */
+@media (min-width:640px){
+  .event-banner{width:calc(100% - 48px)}
+  .xmas-badge{font-size:10.5px;padding:4px 12px 4px 10px}
+  .xmas-badge .xb-ic{font-size:13px}
+}
 </style>
 </head>
 <body data-view="all" data-theme="all" data-share-url="https://dama-showroom.github.io">
@@ -654,17 +882,19 @@ body[data-view="store"] .tcat{display:block}
         <img class="hi hi-store" src="assets/store/hero-store.jpg" alt="">
       </div>
       <div class="scrim"></div>
+      <div class="xmas-lights" aria-hidden="true"></div>
       <div class="shot-inner">
-        <p class="hero-latin" id="heroLatin">Dama Showroom · 362 Picks</p>
+        <p class="xmas-badge"><span class="xb-ic" aria-hidden="true">🎄</span>CHRISTMAS EDITION<span class="xb-dot">·</span>연말 특집</p>
+        <p class="hero-latin" id="heroLatin">Dama Showroom · 377 Picks</p>
         <h1 id="heroH1">담아 쇼룸</h1>
-        <p class="hero-sub" id="heroSub">살림·밀키트·건강 간식 362종,<br>좋은 것만 담아 소개합니다</p>
+        <p class="hero-sub" id="heroSub">살림·밀키트·건강 간식 377종,<br>좋은 것만 담아 소개합니다</p>
         <button type="button" class="hero-cta" id="heroCta">쇼룸 둘러보기</button>
       </div>
       <button type="button" class="share-btn" id="shareBtn" data-share aria-label="쇼룸 링크 복사하기"><span class="sh-ic" aria-hidden="true">🔗</span><span class="sh-tx">쇼룸 링크 복사</span></button>
     </div>
     <div class="hero-foot">
       <img class="avatar" src="assets/avatar.jpg" alt="담아 프로필" width="44" height="44">
-      <p class="tagline" id="tagline">매일 쓰는 살림템 <span class="amp">&amp;</span> 한 끼·건강 간식 362종 한 번에</p>
+      <p class="tagline" id="tagline">매일 쓰는 살림템 <span class="amp">&amp;</span> 한 끼·건강 간식 377종 한 번에</p>
     </div>
   </header>
 
@@ -694,16 +924,16 @@ body[data-view="store"] .tcat{display:block}
   <button type="button" class="event-banner" id="eventBanner" aria-haspopup="dialog" aria-controls="eventModal">
     <span class="ev-ico" aria-hidden="true">🎁</span>
     <span class="ev-tx">
-      <span class="ev-kick">Open Event · 오픈 기념 이벤트 3종</span>
-      <span class="ev-title">담백한곳간 · 담아 쇼룸 오픈 기념 이벤트</span>
+      <span class="ev-kick">🎄 CHRISTMAS EDITION · 연말·크리스마스 오픈 기념</span>
+      <span class="ev-title">🎄 연말·크리스마스 오픈 기념 이벤트</span>
       <span class="ev-sub">리뷰 작성 → 포인트+레시피북 · 구매 인증 → 아메리카노 추첨 · 매일 출석 → 추첨 선물</span>
     </span>
     <span class="ev-arr" aria-hidden="true">›</span>
   </button>
 
   <nav class="themes" id="themes" aria-label="쇼룸 테마" role="tablist">
-    <button type="button" class="theme-tab active" data-theme="all" role="tab" aria-selected="true"><span class="tt"><span class="tic" aria-hidden="true">🛍️</span>전체</span><span class="tc">362종</span></button>
-    <button type="button" class="theme-tab" data-theme="living" role="tab" aria-selected="false"><span class="tt"><span class="tic" aria-hidden="true">🧺</span>살림·겨울</span><span class="tc">117종</span></button>
+    <button type="button" class="theme-tab active" data-theme="all" role="tab" aria-selected="true"><span class="tt"><span class="tic" aria-hidden="true">🛍️</span>전체</span><span class="tc">377종</span></button>
+    <button type="button" class="theme-tab" data-theme="living" role="tab" aria-selected="false"><span class="tt"><span class="tic" aria-hidden="true">🧺</span>살림·겨울</span><span class="tc">132종</span></button>
     <button type="button" class="theme-tab" data-theme="mealkit" role="tab" aria-selected="false"><span class="tt"><span class="tic" aria-hidden="true">🍲</span>밀키트·간편식</span><span class="tc">123종</span></button>
     <button type="button" class="theme-tab" data-theme="health" role="tab" aria-selected="false"><span class="tt"><span class="tic" aria-hidden="true">🥤</span>건강·다이어트·간식</span><span class="tc">122종</span></button>
     <button type="button" class="theme-tab store-tab" data-theme="store" role="tab" aria-selected="false"><span class="tt"><span class="tic" aria-hidden="true">🍊</span>담백한곳간 직영특가</span><span class="tc">10종 · 할인 중 →</span></button>
@@ -715,10 +945,10 @@ body[data-view="store"] .tcat{display:block}
       <div class="sec-head-main">
         <p class="sec-kicker" id="secKicker">Dama Showroom</p>
         <h2 id="secTitle">전체 상품</h2>
-        <p class="sec-sub" id="secSub">🧺 살림·겨울 117종 · 🍲 밀키트·간편식 123종 · 🥤 건강·다이어트·간식 122종 — 세 테마 362종을 가격이 낮은 순서로 모았어요</p>
+        <p class="sec-sub" id="secSub">🧺 살림·겨울 132종 · 🍲 밀키트·간편식 123종 · 🥤 건강·다이어트·간식 122종 — 세 테마 377종을 가격이 낮은 순서로 모았어요</p>
       </div>
       <div class="sec-side">
-        <span class="sec-count" id="secCount"><b>362</b>종</span>
+        <span class="sec-count" id="secCount"><b>377</b>종</span>
         <button type="button" class="sort-btn" id="sortBtn" aria-label="정렬 순서 바꾸기"><span id="sortLabel">가격 낮은 순 ↑</span></button>
       </div>
     </div>
@@ -845,6 +1075,21 @@ body[data-view="store"] .tcat{display:block}
 <a class="card coupang" id="living-147" href="https://link.coupang.com/a/jAciVM9BqC" target="_blank" rel="sponsored noopener" data-num="147" data-key="living:147" data-theme="living" data-cat="beauty" data-top="0" data-name="리퀴드 실내건조 중성 세탁 액체세제 2.5L 4개" data-sub="2.5L · 4개" data-price="7,780" data-pnum="7780" data-unit="원" data-note="로켓배송" data-cta="쿠팡에서 보기" data-kw="세탁세제|액체세제|중성세제|실내건조|리퀴드|세제|빨래|빨래세제|2.5L|4개|대용량세제|생활용품|생필품|살림|로켓배송" data-img="assets/living/147.jpg"><div class="thumb"><img src="assets/living/147.jpg" alt="리퀴드 실내건조 중성 세탁 액체세제 2.5L 4개" loading="lazy" decoding="async" width="480" height="360"><span class="num">#147</span></div><div class="body"><div class="tcat">🧺 살림 · 뷰티·생활</div><div class="name">리퀴드 실내건조 중성 세탁 액체세제 2.5L 4개</div><div class="sub">2.5L · 4개</div><div class="price-row"><span class="price">7,780<small>원</small></span><span class="ship coup">로켓배송</span></div><div class="go">자세히 보기<span class="arr">›</span></div></div></a>
 <a class="card coupang" id="living-148" href="https://link.coupang.com/a/jAcjaFAnZs" target="_blank" rel="sponsored noopener" data-num="148" data-key="living:148" data-theme="living" data-cat="beauty" data-top="0" data-name="피죤 레귤러 섬유유연제 핑크로즈 3L 2개" data-sub="핑크로즈 · 3L × 2개" data-price="9,080" data-pnum="9080" data-unit="원" data-note="로켓배송" data-cta="쿠팡에서 보기" data-kw="섬유유연제|피죤|피죤섬유유연제|핑크로즈|레귤러|3L|2개|빨래|세탁|유연제|대용량|생활용품|생필품|살림|로켓배송" data-img="assets/living/148.jpg"><div class="thumb"><img src="assets/living/148.jpg" alt="피죤 레귤러 섬유유연제 핑크로즈 3L 2개" loading="lazy" decoding="async" width="480" height="360"><span class="num">#148</span></div><div class="body"><div class="tcat">🧺 살림 · 뷰티·생활</div><div class="name">피죤 레귤러 섬유유연제 핑크로즈 3L 2개</div><div class="sub">핑크로즈 · 3L × 2개</div><div class="price-row"><span class="price">9,080<small>원</small></span><span class="ship coup">로켓배송</span></div><div class="go">자세히 보기<span class="arr">›</span></div></div></a>
 <a class="card coupang" id="living-149" href="https://link.coupang.com/a/jAcj7YPYA0" target="_blank" rel="sponsored noopener" data-num="149" data-key="living:149" data-theme="living" data-cat="beauty" data-top="0" data-name="잘풀리는집 리얼실키 미용티슈 250매 3개" data-sub="250매 · 3개입" data-price="5,540" data-pnum="5540" data-unit="원" data-note="로켓배송" data-cta="쿠팡에서 보기" data-kw="미용티슈|각티슈|티슈|잘풀리는집|리얼실키|250매|3개|화장지|휴지|생활용품|생필품|살림|로켓배송" data-img="assets/living/149.jpg"><div class="thumb"><img src="assets/living/149.jpg" alt="잘풀리는집 리얼실키 미용티슈 250매 3개" loading="lazy" decoding="async" width="480" height="360"><span class="num">#149</span></div><div class="body"><div class="tcat">🧺 살림 · 뷰티·생활</div><div class="name">잘풀리는집 리얼실키 미용티슈 250매 3개</div><div class="sub">250매 · 3개입</div><div class="price-row"><span class="price">5,540<small>원</small></span><span class="ship coup">로켓배송</span></div><div class="go">자세히 보기<span class="arr">›</span></div></div></a>
+<a class="card coupang" id="living-150" href="https://link.coupang.com/a/jAiKjAwkDc" target="_blank" rel="sponsored noopener" data-num="150" data-key="living:150" data-theme="living" data-cat="beauty" data-top="0" data-name="하기스 2025 네이처메이드 밴드형 기저귀 2단계 58매" data-sub="2단계 · 밴드형 · 58매" data-price="19,290" data-pnum="19290" data-unit="원" data-note="로켓배송" data-cta="쿠팡에서 보기" data-kw="기저귀|하기스|하기스기저귀|네이처메이드|하기스네이처메이드|네이처메이드밴드|밴드형기저귀|밴드형|2단계|58매|아기기저귀|신생아기저귀|유아기저귀|기저귀2단계|2025|남여공용|로켓배송|육아용품|출산용품|아기용품|생필품|생활용품" data-img="assets/living/150.jpg"><div class="thumb"><img src="assets/living/150.jpg" alt="하기스 2025 네이처메이드 밴드형 기저귀 2단계 58매" loading="lazy" decoding="async" width="480" height="360"><span class="num">#150</span></div><div class="body"><div class="tcat">🧺 살림 · 뷰티·생활</div><div class="name">하기스 2025 네이처메이드 밴드형 기저귀 2단계 58매</div><div class="sub">2단계 · 밴드형 · 58매</div><div class="price-row"><span class="price">19,290<small>원</small></span><span class="ship coup">로켓배송</span></div><div class="go">자세히 보기<span class="arr">›</span></div></div></a>
+<a class="card coupang" id="living-151" href="https://link.coupang.com/a/jAiOaLydoa" target="_blank" rel="sponsored noopener" data-num="151" data-key="living:151" data-theme="living" data-cat="beauty" data-top="0" data-name="하기스 2025 네이처메이드 밴드형 기저귀 1단계 66매" data-sub="1단계 · 밴드형 · 66매" data-price="19,290" data-pnum="19290" data-unit="원" data-note="로켓배송" data-cta="쿠팡에서 보기" data-kw="기저귀|하기스|하기스기저귀|네이처메이드|하기스네이처메이드|네이처메이드밴드|밴드형기저귀|밴드형|1단계|66매|아기기저귀|신생아기저귀|유아기저귀|기저귀1단계|2025|남여공용|로켓배송|육아용품|출산용품|아기용품|생필품|생활용품" data-img="assets/living/151.jpg"><div class="thumb"><img src="assets/living/151.jpg" alt="하기스 2025 네이처메이드 밴드형 기저귀 1단계 66매" loading="lazy" decoding="async" width="480" height="360"><span class="num">#151</span></div><div class="body"><div class="tcat">🧺 살림 · 뷰티·생활</div><div class="name">하기스 2025 네이처메이드 밴드형 기저귀 1단계 66매</div><div class="sub">1단계 · 밴드형 · 66매</div><div class="price-row"><span class="price">19,290<small>원</small></span><span class="ship coup">로켓배송</span></div><div class="go">자세히 보기<span class="arr">›</span></div></div></a>
+<a class="card coupang" id="living-152" href="https://link.coupang.com/a/jAiKZGXOfs" target="_blank" rel="sponsored noopener" data-num="152" data-key="living:152" data-theme="living" data-cat="beauty" data-top="0" data-name="하기스 NEW 맥스드라이 밴드형 기저귀 2단계 58매" data-sub="2단계 · 밴드형 · 58매" data-price="18,000" data-pnum="18000" data-unit="원" data-note="로켓배송" data-cta="쿠팡에서 보기" data-kw="기저귀|하기스|하기스기저귀|맥스드라이|하기스맥스드라이|맥스드라이밴드|밴드형기저귀|밴드형|2단계|58매|아기기저귀|신생아기저귀|유아기저귀|기저귀2단계|NEW|남여공용|로켓배송|육아용품|출산용품|아기용품|생필품|생활용품|흡수력" data-img="assets/living/152.jpg"><div class="thumb"><img src="assets/living/152.jpg" alt="하기스 NEW 맥스드라이 밴드형 기저귀 2단계 58매" loading="lazy" decoding="async" width="480" height="360"><span class="num">#152</span></div><div class="body"><div class="tcat">🧺 살림 · 뷰티·생활</div><div class="name">하기스 NEW 맥스드라이 밴드형 기저귀 2단계 58매</div><div class="sub">2단계 · 밴드형 · 58매</div><div class="price-row"><span class="price">18,000<small>원</small></span><span class="ship coup">로켓배송</span></div><div class="go">자세히 보기<span class="arr">›</span></div></div></a>
+<a class="card coupang" id="living-153" href="https://link.coupang.com/a/jAiO9IcNqu" target="_blank" rel="sponsored noopener" data-num="153" data-key="living:153" data-theme="living" data-cat="beauty" data-top="0" data-name="나비잠 매직소프트 밴드형 기저귀 신생아용 NB 50매" data-sub="신생아용(NB) · 밴드형 · 50매" data-price="11,500" data-pnum="11500" data-unit="원" data-note="무료배송" data-cta="쿠팡에서 보기" data-kw="기저귀|나비잠|나비잠기저귀|매직소프트|나비잠매직소프트|매직소프트밴드|밴드형기저귀|밴드형|신생아용|NB|50매|신생아기저귀|아기기저귀|출산용품|육아용품|아기용품|무료배송|생필품|생활용품" data-img="assets/living/153.jpg"><div class="thumb"><img src="assets/living/153.jpg" alt="나비잠 매직소프트 밴드형 기저귀 신생아용 NB 50매" loading="lazy" decoding="async" width="480" height="360"><span class="num">#153</span></div><div class="body"><div class="tcat">🧺 살림 · 뷰티·생활</div><div class="name">나비잠 매직소프트 밴드형 기저귀 신생아용 NB 50매</div><div class="sub">신생아용(NB) · 밴드형 · 50매</div><div class="price-row"><span class="price">11,500<small>원</small></span><span class="ship coup">무료배송</span></div><div class="go">자세히 보기<span class="arr">›</span></div></div></a>
+<a class="card coupang" id="living-154" href="https://link.coupang.com/a/jAiQdLLzAi" target="_blank" rel="sponsored noopener" data-num="154" data-key="living:154" data-theme="living" data-cat="beauty" data-top="0" data-name="좋은느낌 입는 오버나이트 대형 8개입 2개" data-sub="대형 · 입는 오버나이트 · 8개입 × 2개" data-price="12,750" data-pnum="12750" data-unit="원" data-note="로켓배송" data-cta="쿠팡에서 보기" data-kw="생리대|좋은느낌|좋은느낌생리대|입는오버나이트|입는생리대|오버나이트|오버나이트생리대|팬티형생리대|대형|8개입|2개|생리용품|여성용품|생리대대형|로켓배송|생필품|생활용품|숙면" data-img="assets/living/154.jpg"><div class="thumb"><img src="assets/living/154.jpg" alt="좋은느낌 입는 오버나이트 대형 8개입 2개" loading="lazy" decoding="async" width="480" height="360"><span class="num">#154</span></div><div class="body"><div class="tcat">🧺 살림 · 뷰티·생활</div><div class="name">좋은느낌 입는 오버나이트 대형 8개입 2개</div><div class="sub">대형 · 입는 오버나이트 · 8개입 × 2개</div><div class="price-row"><span class="price">12,750<small>원</small></span><span class="ship coup">로켓배송</span></div><div class="go">자세히 보기<span class="arr">›</span></div></div></a>
+<a class="card coupang" id="living-155" href="https://link.coupang.com/a/jAiMGofLUq" target="_blank" rel="sponsored noopener" data-num="155" data-key="living:155" data-theme="living" data-cat="beauty" data-top="0" data-name="페리오 뉴 후레쉬 알파 치약 170g" data-sub="170g · 1개" data-price="1,290" data-pnum="1290" data-unit="원" data-note="로켓배송" data-cta="쿠팡에서 보기" data-kw="치약|페리오|페리오치약|뉴후레쉬알파|후레쉬알파|170g|1개|구강용품|양치|구강케어|불소치약|상쾌한치약|로켓배송|생필품|생활용품|매일쓰는" data-img="assets/living/155.jpg"><div class="thumb"><img src="assets/living/155.jpg" alt="페리오 뉴 후레쉬 알파 치약 170g" loading="lazy" decoding="async" width="480" height="360"><span class="num">#155</span></div><div class="body"><div class="tcat">🧺 살림 · 뷰티·생활</div><div class="name">페리오 뉴 후레쉬 알파 치약 170g</div><div class="sub">170g · 1개</div><div class="price-row"><span class="price">1,290<small>원</small></span><span class="ship coup">로켓배송</span></div><div class="go">자세히 보기<span class="arr">›</span></div></div></a>
+<a class="card coupang" id="living-156" href="https://link.coupang.com/a/jAiMSVVwDQ" target="_blank" rel="sponsored noopener" data-num="156" data-key="living:156" data-theme="living" data-cat="beauty" data-top="0" data-name="크리오 덴티메이트 시즌2 초극세모 칫솔 10개입 3개" data-sub="10개입 × 3개" data-price="10,210" data-pnum="10210" data-unit="원" data-note="로켓배송" data-cta="쿠팡에서 보기" data-kw="칫솔|크리오|크리오칫솔|덴티메이트|덴티메이트시즌2|초극세모칫솔|초극세모|10개입|3개|30개|구강용품|양치|치약|구강케어|로켓배송|생필품|생활용품|가족칫솔" data-img="assets/living/156.jpg"><div class="thumb"><img src="assets/living/156.jpg" alt="크리오 덴티메이트 시즌2 초극세모 칫솔 10개입 3개" loading="lazy" decoding="async" width="480" height="360"><span class="num">#156</span></div><div class="body"><div class="tcat">🧺 살림 · 뷰티·생활</div><div class="name">크리오 덴티메이트 시즌2 초극세모 칫솔 10개입 3개</div><div class="sub">10개입 × 3개</div><div class="price-row"><span class="price">10,210<small>원</small></span><span class="ship coup">로켓배송</span></div><div class="go">자세히 보기<span class="arr">›</span></div></div></a>
+<a class="card coupang" id="living-157" href="https://link.coupang.com/a/jAiTIGzusD" target="_blank" rel="sponsored noopener" data-num="157" data-key="living:157" data-theme="living" data-cat="beauty" data-top="0" data-name="팬틴 극손상케어 샴푸 프루티 플로럴 750ml" data-sub="750ml · 1개" data-price="8,620" data-pnum="8620" data-unit="원" data-note="로켓배송" data-cta="쿠팡에서 보기" data-kw="샴푸|팬틴|팬틴샴푸|극손상케어|극손상케어샴푸|프루티플로럴|750ml|1개|헤어|헤어케어|손상모발|영양샴푸|로켓배송|생필품|생활용품|매일쓰는|샴프" data-img="assets/living/157.jpg"><div class="thumb"><img src="assets/living/157.jpg" alt="팬틴 극손상케어 샴푸 프루티 플로럴 750ml" loading="lazy" decoding="async" width="480" height="360"><span class="num">#157</span></div><div class="body"><div class="tcat">🧺 살림 · 뷰티·생활</div><div class="name">팬틴 극손상케어 샴푸 프루티 플로럴 750ml</div><div class="sub">750ml · 1개</div><div class="price-row"><span class="price">8,620<small>원</small></span><span class="ship coup">로켓배송</span></div><div class="go">자세히 보기<span class="arr">›</span></div></div></a>
+<a class="card coupang" id="living-158" href="https://link.coupang.com/a/jAiNic06hM" target="_blank" rel="sponsored noopener" data-num="158" data-key="living:158" data-theme="living" data-cat="beauty" data-top="0" data-name="아이깨끗해 핸드워시 순 보송보송 파우더향 250ml" data-sub="250ml · 1개" data-price="3,600" data-pnum="3600" data-unit="원" data-note="로켓배송" data-cta="쿠팡에서 보기" data-kw="핸드워시|손세정|아이깨끗해|아이깨끗해핸드워시|보송보송|파우더향|250ml|1개|손씻기|비누|세정제|핸드솝|로켓배송|생필품|생활용품|매일쓰는" data-img="assets/living/158.jpg"><div class="thumb"><img src="assets/living/158.jpg" alt="아이깨끗해 핸드워시 순 보송보송 파우더향 250ml" loading="lazy" decoding="async" width="480" height="360"><span class="num">#158</span></div><div class="body"><div class="tcat">🧺 살림 · 뷰티·생활</div><div class="name">아이깨끗해 핸드워시 순 보송보송 파우더향 250ml</div><div class="sub">250ml · 1개</div><div class="price-row"><span class="price">3,600<small>원</small></span><span class="ship coup">로켓배송</span></div><div class="go">자세히 보기<span class="arr">›</span></div></div></a>
+<a class="card coupang" id="living-159" href="https://link.coupang.com/a/jAiNuWKXDw" target="_blank" rel="sponsored noopener" data-num="159" data-key="living:159" data-theme="living" data-cat="kitchen" data-top="0" data-name="코멧 위생롤백 소 17×25cm 500개입" data-sub="17×25cm · 500개입" data-price="4,190" data-pnum="4190" data-unit="원" data-note="로켓배송" data-cta="쿠팡에서 보기" data-kw="위생롤백|위생백|비닐봉투|롤백|코멧|코멧위생롤백|주방용품|주방|500개입|500매|17x25|17×25|소형|대용량|지퍼백|냉장보관|소분|정리|자취|로켓배송|생필품|생활용품" data-img="assets/living/159.jpg"><div class="thumb"><img src="assets/living/159.jpg" alt="코멧 위생롤백 소 17×25cm 500개입" loading="lazy" decoding="async" width="480" height="360"><span class="num">#159</span></div><div class="body"><div class="tcat">🧺 살림 · 주방·자취</div><div class="name">코멧 위생롤백 소 17×25cm 500개입</div><div class="sub">17×25cm · 500개입</div><div class="price-row"><span class="price">4,190<small>원</small></span><span class="ship coup">로켓배송</span></div><div class="go">자세히 보기<span class="arr">›</span></div></div></a>
+<a class="card coupang" id="living-160" href="https://link.coupang.com/a/jAjzkkhbTU" target="_blank" rel="sponsored noopener" data-num="160" data-key="living:160" data-theme="living" data-cat="beauty" data-top="0" data-name="샤워메이트 프레시 바디워시 클린코튼 1.2kg" data-sub="1.2kg · 1개" data-price="5,440" data-pnum="5440" data-unit="원" data-note="로켓배송" data-cta="쿠팡에서 보기" data-kw="바디워시|샤워메이트|샤워메이트바디워시|프레시바디워시|클린코튼|1.2kg|1개|바디|샤워|목욕|세정|비누|로켓배송|생필품|생활용품|매일쓰는" data-img="assets/living/160.jpg"><div class="thumb"><img src="assets/living/160.jpg" alt="샤워메이트 프레시 바디워시 클린코튼 1.2kg" loading="lazy" decoding="async" width="480" height="360"><span class="num">#160</span></div><div class="body"><div class="tcat">🧺 살림 · 뷰티·생활</div><div class="name">샤워메이트 프레시 바디워시 클린코튼 1.2kg</div><div class="sub">1.2kg · 1개</div><div class="price-row"><span class="price">5,440<small>원</small></span><span class="ship coup">로켓배송</span></div><div class="go">자세히 보기<span class="arr">›</span></div></div></a>
+<a class="card coupang" id="living-161" href="https://link.coupang.com/a/jAjnkBwpz2" target="_blank" rel="sponsored noopener" data-num="161" data-key="living:161" data-theme="living" data-cat="kitchen" data-top="0" data-name="코멧 손이 편한 위생장갑 500개입" data-sub="500개입 · 1개" data-price="5,280" data-pnum="5280" data-unit="원" data-note="로켓배송" data-cta="쿠팡에서 보기" data-kw="위생장갑|장갑|비닐장갑|일회용장갑|코멧|코멧위생장갑|손이편한위생장갑|500개입|500매|주방용품|주방|배식|조리|청소|로켓배송|생필품|생활용품|매일쓰는" data-img="assets/living/161.jpg"><div class="thumb"><img src="assets/living/161.jpg" alt="코멧 손이 편한 위생장갑 500개입" loading="lazy" decoding="async" width="480" height="360"><span class="num">#161</span></div><div class="body"><div class="tcat">🧺 살림 · 주방·자취</div><div class="name">코멧 손이 편한 위생장갑 500개입</div><div class="sub">500개입 · 1개</div><div class="price-row"><span class="price">5,280<small>원</small></span><span class="ship coup">로켓배송</span></div><div class="go">자세히 보기<span class="arr">›</span></div></div></a>
+<a class="card coupang" id="living-162" href="https://link.coupang.com/a/jAjnyFNKii" target="_blank" rel="sponsored noopener" data-num="162" data-key="living:162" data-theme="living" data-cat="kitchen" data-top="0" data-name="코멧 천연펄프 키친타올 롤형 2겹 130매 6롤" data-sub="2겹 · 130매 × 6롤" data-price="3,990" data-pnum="3990" data-unit="원" data-note="로켓배송" data-cta="쿠팡에서 보기" data-kw="키친타올|키친타월|롤형키친타올|천연펄프|코멧|코멧키친타올|2겹|130매|6롤|주방용품|주방|주방티슈|행주|로켓배송|생필품|생활용품|매일쓰는" data-img="assets/living/162.jpg"><div class="thumb"><img src="assets/living/162.jpg" alt="코멧 천연펄프 키친타올 롤형 2겹 130매 6롤" loading="lazy" decoding="async" width="480" height="360"><span class="num">#162</span></div><div class="body"><div class="tcat">🧺 살림 · 주방·자취</div><div class="name">코멧 천연펄프 키친타올 롤형 2겹 130매 6롤</div><div class="sub">2겹 · 130매 × 6롤</div><div class="price-row"><span class="price">3,990<small>원</small></span><span class="ship coup">로켓배송</span></div><div class="go">자세히 보기<span class="arr">›</span></div></div></a>
+<a class="card coupang" id="living-163" href="https://link.coupang.com/a/jAjzzXllsG" target="_blank" rel="sponsored noopener" data-num="163" data-key="living:163" data-theme="living" data-cat="beauty" data-top="0" data-name="덴티본조르노 허브민트향 구취치약 100g 3개" data-sub="100g × 3개" data-price="9,900" data-pnum="9900" data-unit="원" data-note="로켓배송" data-cta="쿠팡에서 보기" data-kw="치약|덴티본조르노|덴티본조르노치약|허브민트향|구취치약|허브민트|100g|3개|구강용품|양치|구강케어|입냄새|구취|로켓배송|생필품|생활용품|매일쓰는" data-img="assets/living/163.jpg"><div class="thumb"><img src="assets/living/163.jpg" alt="덴티본조르노 허브민트향 구취치약 100g 3개" loading="lazy" decoding="async" width="480" height="360"><span class="num">#163</span></div><div class="body"><div class="tcat">🧺 살림 · 뷰티·생활</div><div class="name">덴티본조르노 허브민트향 구취치약 100g 3개</div><div class="sub">100g × 3개</div><div class="price-row"><span class="price">9,900<small>원</small></span><span class="ship coup">로켓배송</span></div><div class="go">자세히 보기<span class="arr">›</span></div></div></a>
+<a class="card coupang" id="living-164" href="https://link.coupang.com/a/jAjn2HA8WW" target="_blank" rel="sponsored noopener" data-num="164" data-key="living:164" data-theme="living" data-cat="beauty" data-top="0" data-name="센카 퍼펙트 휩 페이셜 워시 FA 클렌징폼 120g 2개" data-sub="120g × 2개" data-price="10,520" data-pnum="10520" data-unit="원" data-note="로켓배송" data-cta="쿠팡에서 보기" data-kw="클렌징폼|센카|센카클렌징폼|퍼펙트휩|퍼펙트휩페이셜워시|페이셜워시|FA|120g|2개|세안|세안제|폼클렌징|클렌저|로켓배송|생필품|생활용품|매일쓰는" data-img="assets/living/164.jpg"><div class="thumb"><img src="assets/living/164.jpg" alt="센카 퍼펙트 휩 페이셜 워시 FA 클렌징폼 120g 2개" loading="lazy" decoding="async" width="480" height="360"><span class="num">#164</span></div><div class="body"><div class="tcat">🧺 살림 · 뷰티·생활</div><div class="name">센카 퍼펙트 휩 페이셜 워시 FA 클렌징폼 120g 2개</div><div class="sub">120g × 2개</div><div class="price-row"><span class="price">10,520<small>원</small></span><span class="ship coup">로켓배송</span></div><div class="go">자세히 보기<span class="arr">›</span></div></div></a>
 <a class="card coupang" id="mealkit-131" href="https://link.coupang.com/a/jzSlHiQlPw" target="_blank" rel="sponsored noopener" data-num="131" data-key="mealkit:131" data-theme="mealkit" data-cat="stew" data-top="0" data-name="김구원선생 얼큰한 콩나물국 밀키트" data-sub="305g · 1개" data-price="1,750" data-pnum="1750" data-unit="원" data-note="로켓배송" data-cta="쿠팡에서 보기" data-kw="콩나물국|해장국|김구원선생|얼큰한|밀키트|간편식|쿠팡" data-img="assets/mealkit/131.jpg"><div class="thumb"><img src="assets/mealkit/131.jpg" alt="김구원선생 얼큰한 콩나물국 밀키트" loading="lazy" decoding="async" width="480" height="360"><span class="num">#131</span></div><div class="body"><div class="tcat">🍲 밀키트 · 찌개·전골</div><div class="name">김구원선생 얼큰한 콩나물국 밀키트</div><div class="sub">305g · 1개</div><div class="price-row"><span class="price">1,750<small>원</small></span><span class="ship coup">로켓배송</span></div><div class="go">자세히 보기<span class="arr">›</span></div></div></a>
 <a class="card coupang" id="mealkit-128" href="https://link.coupang.com/a/jzSCAqEDxQ" target="_blank" rel="sponsored noopener" data-num="128" data-key="mealkit:128" data-theme="mealkit" data-cat="stew" data-top="0" data-name="김구원선생 시원한 콩나물국 밀키트" data-sub="305g · 1개" data-price="2,080" data-pnum="2080" data-unit="원" data-note="로켓배송" data-cta="쿠팡에서 보기" data-kw="콩나물국|해장국|김구원선생|시원한|밀키트|간편식|쿠팡" data-img="assets/mealkit/128.jpg"><div class="thumb"><img src="assets/mealkit/128.jpg" alt="김구원선생 시원한 콩나물국 밀키트" loading="lazy" decoding="async" width="480" height="360"><span class="num">#128</span></div><div class="body"><div class="tcat">🍲 밀키트 · 찌개·전골</div><div class="name">김구원선생 시원한 콩나물국 밀키트</div><div class="sub">305g · 1개</div><div class="price-row"><span class="price">2,080<small>원</small></span><span class="ship coup">로켓배송</span></div><div class="go">자세히 보기<span class="arr">›</span></div></div></a>
 <a class="card coupang" id="mealkit-111" href="https://link.coupang.com/a/jzSdVKVnDE" target="_blank" rel="sponsored noopener" data-num="111" data-key="mealkit:111" data-theme="mealkit" data-cat="stew" data-top="0" data-name="풀무원 얼큰 순두부찌개 킷 2인분" data-sub="1개 · 600g" data-price="3,990" data-pnum="3990" data-unit="원" data-note="로켓배송" data-cta="쿠팡에서 보기" data-kw="순두부찌개|순두부|풀무원|얼큰|밀키트|간편식|쿠팡" data-img="assets/mealkit/111.jpg"><div class="thumb"><img src="assets/mealkit/111.jpg" alt="풀무원 얼큰 순두부찌개 킷 2인분" loading="lazy" decoding="async" width="480" height="360"><span class="num">#111</span></div><div class="body"><div class="tcat">🍲 밀키트 · 찌개·전골</div><div class="name">풀무원 얼큰 순두부찌개 킷 2인분</div><div class="sub">1개 · 600g</div><div class="price-row"><span class="price">3,990<small>원</small></span><span class="ship coup">로켓배송</span></div><div class="go">자세히 보기<span class="arr">›</span></div></div></a>
@@ -1122,7 +1367,7 @@ body[data-view="store"] .tcat{display:block}
         <a href="https://www.youtube.com/results?search_query=%EB%8B%B4%EC%95%84%EC%9D%98%20%ED%95%98%EB%A3%A8%EB%85%B8%ED%8A%B8" target="_blank" rel="noopener"><span aria-hidden="true">▶️</span> 유튜브 <small>담아의 하루노트</small></a>
       </nav>
       <button type="button" class="foot-share" data-share><span aria-hidden="true">🔗</span> 쇼룸 링크 복사 · 공유</button>
-      <p class="brandline">담아 쇼룸 <span>·</span> 쿠팡 쇼룸 362종 <span>·</span> 담백한곳간 직영특가 10종</p>
+      <p class="brandline">담아 쇼룸 <span>·</span> 쿠팡 쇼룸 377종 <span>·</span> 담백한곳간 직영특가 10종</p>
       <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>쿠팡·담백한곳간 가격·재고는 각 사정에 따라 달라질 수 있어요 (2026-12-18 기준).</p>
     </footer>
   </main>
@@ -1131,9 +1376,9 @@ body[data-view="store"] .tcat{display:block}
     <div class="ev-backdrop" data-ev-close></div>
     <div class="ev-sheet" role="document">
       <button type="button" class="evm-x" id="evClose" data-ev-close aria-label="이벤트 안내 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
-      <p class="evm-kick">🎁 Open Event</p>
+      <p class="evm-kick">🎄 Christmas Edition · Open Event</p>
       <h2 id="evmTitle">오픈 기념 이벤트</h2>
-      <p class="evm-lead">담아의 새 공간이 열렸어요. 지금 세 가지 오픈 기념 이벤트가 함께 진행 중이에요.</p>
+      <p class="evm-lead">담아의 새 공간이 열렸어요. 연말·크리스마스 특집과 함께 세 가지 오픈 기념 이벤트가 진행 중이에요.</p>
 
       <section class="ev-card">
         <span class="ev-kick">Event 01 · 담백한곳간</span>
@@ -1148,7 +1393,7 @@ body[data-view="store"] .tcat{display:block}
 
       <section class="ev-card">
         <span class="ev-kick">Event 02 · 담아 쇼룸</span>
-        <h3>🛍️ 담아 쇼룸(362종) 오픈 기념 구매 인증 이벤트</h3>
+        <h3>🛍️ 담아 쇼룸(377종) 오픈 기념 구매 인증 이벤트</h3>
         <ul class="ev-list">
           <li>쇼룸 링크를 통해 상품을 구매한 뒤</li>
           <li>인스타그램 <b>@dama_harunote</b> 팔로우 + <b>구매 인증 DM</b>을 보내주시면</li>
@@ -1197,6 +1442,7 @@ body[data-view="store"] .tcat{display:block}
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 </div>
+<div class="snow" id="snow" aria-hidden="true"></div>
 <script>(function(){
   var $=function(s){return document.querySelector(s);};
   var $$=function(s,el){return Array.prototype.slice.call((el||document).querySelectorAll(s));};
@@ -1207,7 +1453,7 @@ body[data-view="store"] .tcat{display:block}
   var isCons=function(q){return /^[ㄱ-ㅎ]+$/.test(q);};
 
   /* 빌드 스크립트가 끼워 넣는 설정 (테마·카테고리·섹션 문구·히어로·인기 검색어) */
-  var CFG={"themes":{"living":{"emoji":"🧺","label":"살림·겨울","short":"살림","count":117,"top":6,"cats":[{"id":"reel","label":"릴스 살림템","count":1},{"id":"kitchen","label":"주방·자취","count":19},{"id":"winter","label":"겨울·방한","count":52},{"id":"clean","label":"청소·수납","count":15},{"id":"deskcar","label":"데스크·차량","count":12},{"id":"beauty","label":"뷰티·생활","count":18}]},"mealkit":{"emoji":"🍲","label":"밀키트·간편식","short":"밀키트","count":123,"top":6,"cats":[{"id":"stew","label":"찌개·전골","count":36},{"id":"noodle","label":"면·파스타","count":39},{"id":"rice","label":"밥·볶음밥","count":15},{"id":"snack","label":"떡볶이·만두·간식","count":26},{"id":"meat","label":"고기·별미","count":7}]},"health":{"emoji":"🥤","label":"건강·다이어트·간식","short":"건강","count":122,"top":6,"cats":[{"id":"protein","label":"단백질·쉐이크","count":15},{"id":"drink","label":"제로·음료","count":14},{"id":"snack","label":"간식·과자","count":29},{"id":"baby","label":"아기간식","count":12},{"id":"nut","label":"견과·건과","count":23},{"id":"tea","label":"차·커피","count":18},{"id":"vita","label":"영양·다이어트","count":11}]},"store":{"emoji":"🍊","label":"담백한곳간 직영특가","short":"직영특가","count":10,"top":0,"cats":[{"id":"fruit","label":"제철 과일·채소","count":5},{"id":"seafood","label":"수산","count":2},{"id":"pantry","label":"건강·간식","count":2},{"id":"meat","label":"정육·선물","count":1}]}},"meta":{"allAll":{"kicker":"Dama Showroom","title":"전체 상품","sub":"🧺 살림·겨울 117 · 🍲 밀키트·간편식 123 · 🥤 건강·다이어트·간식 122 — 362종을 가격이 낮은 순서로 모았어요 · ★대표 배지는 대표 추천 상품"},"allTop":{"kicker":"Curated Selection","title":"전체 대표 추천 18종","sub":"세 테마에서 각 6종씩 고른 대표 상품 18종 · 가격이 낮은 순"},"living":{"all":{"kicker":"All Items","title":"전체 살림·겨울","sub":"가격이 저렴한 순서로 정렬했어요 · 대표 추천 6종은 카드의 ★대표 배지로 표시 · 릴스 살림템부터 주방·겨울·청소·뷰티까지 117종 한눈에"},"top":{"kicker":"Curated Selection","title":"대표 추천 6종","sub":"릴스에서 소개한 청소기와 겨울·살림 대표 상품 · 가격 낮은 순"},"reel":{"kicker":"Reels Edit","title":"릴스 살림템","sub":"릴스에서 소개한 살림 아이템"},"kitchen":{"kicker":"Kitchen & Living","title":"주방·자취","sub":"자취 필수 주방가전·주방템 19종"},"winter":{"kicker":"Winter Edit","title":"겨울·방한","sub":"단열·난방·슬리퍼·극세사이불·수면양말까지 겨울 아이템 52종"},"clean":{"kicker":"Clean & Storage","title":"청소·수납","sub":"대청소와 옷장 정리를 위한 청소·수납템 15종"},"deskcar":{"kicker":"Desk & Car","title":"데스크·차량","sub":"책상 위 데스크테리어와 차량용품 12종"},"beauty":{"kicker":"Beauty & Home","title":"뷰티·생활","sub":"스킨케어와 생활용품 18종"}},"mealkit":{"all":{"kicker":"All Meal Kits","title":"전체 밀키트·간편식","sub":"카테고리별로 가격이 저렴한 순서대로 정리했어요 · 찌개·전골부터 라면·파스타·밥·만두·호빵까지 123종"},"top":{"kicker":"Curated Selection","title":"대표 추천 6종","sub":"쿠팡 판매량 베스트에서 고른 대표 밀키트 6종 (가격 낮은 순)"},"stew":{"kicker":"Stew & Hot Pot","title":"찌개·전골","sub":"부대찌개·순두부찌개·밀푀유나베·샤브샤브까지 36종 · 가격 낮은 순"},"noodle":{"kicker":"Noodle & Pasta","title":"면·파스타","sub":"파스타·칼국수·라면·컵라면·라면박스·세트·쌀국수·마라탕·수제비 39종 · 가격 낮은 순"},"rice":{"kicker":"Rice & Fried Rice","title":"밥·볶음밥","sub":"볶음밥·주먹밥·솥밥 15종 · 가격 낮은 순"},"snack":{"kicker":"Tteokbokki & Snack","title":"떡볶이·만두·간식","sub":"떡볶이·만두·치킨·돈까스·호빵·호떡·찐빵 26종 · 가격 낮은 순"},"meat":{"kicker":"Meat & Special","title":"고기·별미","sub":"닭볶음탕·불고기·쭈꾸미·별미 7종 · 가격 낮은 순"}},"health":{"all":{"kicker":"All Healthy Picks","title":"전체 건강·다이어트·간식","sub":"카테고리별로 가격이 저렴한 순서대로 정리했어요 · 단백질·요거트·제로음료·간식·견과·블루베리·차·건강·아기간식까지 122종"},"top":{"kicker":"Curated Selection","title":"대표 추천 6종","sub":"쿠팡 판매량 베스트에서 고른 대표 건강·간식 6종 (가격 낮은 순)"},"protein":{"kicker":"Protein & Shake","title":"단백질·쉐이크","sub":"단백질바·단백질 드링크·그릭요거트·아르기닌·크레아틴 15종 · 가격 낮은 순"},"drink":{"kicker":"Zero & Drink","title":"제로·음료","sub":"제로 탄산·생수·주스·이온음료·유산균음료 14종 · 가격 낮은 순"},"snack":{"kicker":"Snack & Treats","title":"간식·과자","sub":"초코파이·젤리·쿠키·칩·브라우니·맛동산·콘칲 29종 · 가격 낮은 순"},"baby":{"kicker":"Baby & Toddler Snacks","title":"아기간식","sub":"떡뻥·쌀과자·요거트볼·과일칩·아기치즈·배도라지·베이비 요거트 12종 · 만 3세 이하(영유아) · 가격 낮은 순"},"nut":{"kicker":"Nuts & Dried","title":"견과·건과","sub":"믹스넛·아몬드·피스타치오·호박씨·대추·딸기·냉동블루베리 23종 · 가격 낮은 순"},"tea":{"kicker":"Tea & Coffee","title":"차·커피","sub":"보리차·현미녹차·유자차·핫초코·커피믹스 18종 · 가격 낮은 순"},"vita":{"kicker":"Health & Diet","title":"영양·다이어트","sub":"유산균·가르시니아·클렌즈·벌꿀·알룰로스·저당소스 11종 · 가격 낮은 순"}},"store":{"all":{"kicker":"Dambaek Gogan Direct","title":"담백한곳간 직영특가 10종","sub":"우리 스마트스토어 담백한곳간의 인기 상품 10종 — 지금 최대 20% 즉시할인 중 · 카드를 누르면 스마트스토어로 바로 이동해요"},"fruit":{"kicker":"Direct Deal · Fruit","title":"제철 과일·채소","sub":"담백한곳간 직영특가 · 겨울 제철 과일과 채소 5종"},"seafood":{"kicker":"Direct Deal · Seafood","title":"수산","sub":"담백한곳간 직영특가 · 통영 석화와 완도 전복 2종"},"pantry":{"kicker":"Direct Deal · Pantry","title":"건강·간식","sub":"담백한곳간 직영특가 · 배도라지즙, 대봉곶감 2종"},"meat":{"kicker":"Direct Deal · Meat","title":"정육·선물","sub":"담백한곳간 직영특가 · 1++한우 선물세트 다온 1종"}}},"hero":{"all":{"latin":"Dama Showroom · 362 Picks","sub":"살림·밀키트·건강 간식 362종,<br>좋은 것만 담아 소개합니다","tagline":"매일 쓰는 살림템 <span class=\"amp\">&amp;</span> 한 끼·건강 간식 362종 한 번에"},"living":{"latin":"Curated Living Edit","sub":"일상을 더 편안하게,<br>좋은 것만 담아 소개합니다","tagline":"영상에서 본 살림템 <span class=\"amp\">&amp;</span> 겨울 준비 한 번에"},"mealkit":{"latin":"Meal Kit &amp; Quick Table","sub":"찌개부터 라면·파스타·만두까지,<br>오늘 한 끼를 가장 쉽게","tagline":"잘 팔리는 밀키트 <span class=\"amp\">&amp;</span> 간편식 123종 한 번에"},"health":{"latin":"Healthy &amp; Light Edit","sub":"오늘도 건강하게,<br>맛있게 챙기는 한 잔·한 입","tagline":"잘 팔리는 건강·다이어트 간식 <span class=\"amp\">&amp;</span> 122종 한 번에"},"store":{"latin":"Dambaek Gogan · Direct Deal","sub":"담백한곳간 직영특가 10종,<br>지금 최대 20% 할인 중","tagline":"<span class=\"amp\">🍊</span> 담백한곳간 직영특가 <span class=\"amp\">·</span> 제철 과일·수산·건강 간식 10종"}},"hot":{"all":[{"kw":"청소기"},{"kw":"핫팩"},{"kw":"전기요"},{"kw":"부대찌개"},{"kw":"라면"},{"kw":"밀푀유나베"},{"kw":"떡볶이"},{"kw":"단백질바"},{"kw":"아몬드"},{"kw":"제로"},{"kw":"견과"},{"kw":"호빵"},{"kw":"물티슈"},{"kw":"아기간식"}],"living":[{"ck":"#01","kw":"청소기"},{"kw":"핫팩"},{"kw":"전기요"},{"kw":"손난로"},{"kw":"밀대걸레"},{"kw":"거치대"},{"kw":"내복"},{"kw":"극세사이불"},{"kw":"물티슈"}],"mealkit":[{"ck":"#104","kw":"부대찌개"},{"kw":"라면"},{"kw":"밀푀유나베"},{"kw":"마라탕"},{"kw":"떡볶이"},{"kw":"파스타"},{"kw":"만두"},{"kw":"볶음밥"},{"kw":"호빵"}],"health":[{"ck":"#01","kw":"단백질바"},{"kw":"그릭요거트"},{"kw":"블루베리"},{"kw":"알룰로스"},{"kw":"저칼로리"},{"kw":"제로"},{"kw":"아몬드"},{"kw":"견과"},{"kw":"보리차"},{"kw":"커피"},{"kw":"유산균"},{"kw":"맛동산"},{"kw":"아기간식"},{"kw":"떡뻥"},{"kw":"아기치즈"}],"store":[{"kw":"딸기"},{"kw":"천혜향"},{"kw":"한우"},{"kw":"전복"},{"kw":"곶감"},{"kw":"석화"},{"kw":"고구마"},{"kw":"사과"}]},"ex":{"chips":["청소기","핫팩","부대찌개","라면","단백질바","아기간식","아몬드","견과"],"text":"청소기 · 부대찌개 · 라면 · 단백질바 · 아기간식 · ㄷㅂㅈ"}};
+  var CFG={"themes":{"living":{"emoji":"🧺","label":"살림·겨울","short":"살림","count":132,"top":6,"cats":[{"id":"reel","label":"릴스 살림템","count":1},{"id":"kitchen","label":"주방·자취","count":22},{"id":"winter","label":"겨울·방한","count":52},{"id":"clean","label":"청소·수납","count":15},{"id":"deskcar","label":"데스크·차량","count":12},{"id":"beauty","label":"뷰티·생활","count":30}]},"mealkit":{"emoji":"🍲","label":"밀키트·간편식","short":"밀키트","count":123,"top":6,"cats":[{"id":"stew","label":"찌개·전골","count":36},{"id":"noodle","label":"면·파스타","count":39},{"id":"rice","label":"밥·볶음밥","count":15},{"id":"snack","label":"떡볶이·만두·간식","count":26},{"id":"meat","label":"고기·별미","count":7}]},"health":{"emoji":"🥤","label":"건강·다이어트·간식","short":"건강","count":122,"top":6,"cats":[{"id":"protein","label":"단백질·쉐이크","count":15},{"id":"drink","label":"제로·음료","count":14},{"id":"snack","label":"간식·과자","count":29},{"id":"baby","label":"아기간식","count":12},{"id":"nut","label":"견과·건과","count":23},{"id":"tea","label":"차·커피","count":18},{"id":"vita","label":"영양·다이어트","count":11}]},"store":{"emoji":"🍊","label":"담백한곳간 직영특가","short":"직영특가","count":10,"top":0,"cats":[{"id":"fruit","label":"제철 과일·채소","count":5},{"id":"seafood","label":"수산","count":2},{"id":"pantry","label":"건강·간식","count":2},{"id":"meat","label":"정육·선물","count":1}]}},"meta":{"allAll":{"kicker":"Dama Showroom","title":"전체 상품","sub":"🧺 살림·겨울 132 · 🍲 밀키트·간편식 123 · 🥤 건강·다이어트·간식 122 — 377종을 가격이 낮은 순서로 모았어요 · ★대표 배지는 대표 추천 상품"},"allTop":{"kicker":"Curated Selection","title":"전체 대표 추천 18종","sub":"세 테마에서 각 6종씩 고른 대표 상품 18종 · 가격이 낮은 순"},"living":{"all":{"kicker":"All Items","title":"전체 살림·겨울","sub":"가격이 저렴한 순서로 정렬했어요 · 대표 추천 6종은 카드의 ★대표 배지로 표시 · 릴스 살림템부터 주방·겨울·청소·뷰티까지 132종 한눈에"},"top":{"kicker":"Curated Selection","title":"대표 추천 6종","sub":"릴스에서 소개한 청소기와 겨울·살림 대표 상품 · 가격 낮은 순"},"reel":{"kicker":"Reels Edit","title":"릴스 살림템","sub":"릴스에서 소개한 살림 아이템"},"kitchen":{"kicker":"Kitchen & Living","title":"주방·자취","sub":"자취 필수 주방가전·주방템 20종"},"winter":{"kicker":"Winter Edit","title":"겨울·방한","sub":"단열·난방·슬리퍼·극세사이불·수면양말까지 겨울 아이템 52종"},"clean":{"kicker":"Clean & Storage","title":"청소·수납","sub":"대청소와 옷장 정리를 위한 청소·수납템 15종"},"deskcar":{"kicker":"Desk & Car","title":"데스크·차량","sub":"책상 위 데스크테리어와 차량용품 12종"},"beauty":{"kicker":"Beauty & Home","title":"뷰티·생활","sub":"스킨케어·기저귀·생리대·생활용품 32종"}},"mealkit":{"all":{"kicker":"All Meal Kits","title":"전체 밀키트·간편식","sub":"카테고리별로 가격이 저렴한 순서대로 정리했어요 · 찌개·전골부터 라면·파스타·밥·만두·호빵까지 123종"},"top":{"kicker":"Curated Selection","title":"대표 추천 6종","sub":"쿠팡 판매량 베스트에서 고른 대표 밀키트 6종 (가격 낮은 순)"},"stew":{"kicker":"Stew & Hot Pot","title":"찌개·전골","sub":"부대찌개·순두부찌개·밀푀유나베·샤브샤브까지 36종 · 가격 낮은 순"},"noodle":{"kicker":"Noodle & Pasta","title":"면·파스타","sub":"파스타·칼국수·라면·컵라면·라면박스·세트·쌀국수·마라탕·수제비 39종 · 가격 낮은 순"},"rice":{"kicker":"Rice & Fried Rice","title":"밥·볶음밥","sub":"볶음밥·주먹밥·솥밥 15종 · 가격 낮은 순"},"snack":{"kicker":"Tteokbokki & Snack","title":"떡볶이·만두·간식","sub":"떡볶이·만두·치킨·돈까스·호빵·호떡·찐빵 26종 · 가격 낮은 순"},"meat":{"kicker":"Meat & Special","title":"고기·별미","sub":"닭볶음탕·불고기·쭈꾸미·별미 7종 · 가격 낮은 순"}},"health":{"all":{"kicker":"All Healthy Picks","title":"전체 건강·다이어트·간식","sub":"카테고리별로 가격이 저렴한 순서대로 정리했어요 · 단백질·요거트·제로음료·간식·견과·블루베리·차·건강·아기간식까지 122종"},"top":{"kicker":"Curated Selection","title":"대표 추천 6종","sub":"쿠팡 판매량 베스트에서 고른 대표 건강·간식 6종 (가격 낮은 순)"},"protein":{"kicker":"Protein & Shake","title":"단백질·쉐이크","sub":"단백질바·단백질 드링크·그릭요거트·아르기닌·크레아틴 15종 · 가격 낮은 순"},"drink":{"kicker":"Zero & Drink","title":"제로·음료","sub":"제로 탄산·생수·주스·이온음료·유산균음료 14종 · 가격 낮은 순"},"snack":{"kicker":"Snack & Treats","title":"간식·과자","sub":"초코파이·젤리·쿠키·칩·브라우니·맛동산·콘칲 29종 · 가격 낮은 순"},"baby":{"kicker":"Baby & Toddler Snacks","title":"아기간식","sub":"떡뻥·쌀과자·요거트볼·과일칩·아기치즈·배도라지·베이비 요거트 12종 · 만 3세 이하(영유아) · 가격 낮은 순"},"nut":{"kicker":"Nuts & Dried","title":"견과·건과","sub":"믹스넛·아몬드·피스타치오·호박씨·대추·딸기·냉동블루베리 23종 · 가격 낮은 순"},"tea":{"kicker":"Tea & Coffee","title":"차·커피","sub":"보리차·현미녹차·유자차·핫초코·커피믹스 18종 · 가격 낮은 순"},"vita":{"kicker":"Health & Diet","title":"영양·다이어트","sub":"유산균·가르시니아·클렌즈·벌꿀·알룰로스·저당소스 11종 · 가격 낮은 순"}},"store":{"all":{"kicker":"Dambaek Gogan Direct","title":"담백한곳간 직영특가 10종","sub":"우리 스마트스토어 담백한곳간의 인기 상품 10종 — 지금 최대 20% 즉시할인 중 · 카드를 누르면 스마트스토어로 바로 이동해요"},"fruit":{"kicker":"Direct Deal · Fruit","title":"제철 과일·채소","sub":"담백한곳간 직영특가 · 겨울 제철 과일과 채소 5종"},"seafood":{"kicker":"Direct Deal · Seafood","title":"수산","sub":"담백한곳간 직영특가 · 통영 석화와 완도 전복 2종"},"pantry":{"kicker":"Direct Deal · Pantry","title":"건강·간식","sub":"담백한곳간 직영특가 · 배도라지즙, 대봉곶감 2종"},"meat":{"kicker":"Direct Deal · Meat","title":"정육·선물","sub":"담백한곳간 직영특가 · 1++한우 선물세트 다온 1종"}}},"hero":{"all":{"latin":"Dama Showroom · 377 Picks","sub":"살림·밀키트·건강 간식 377종,<br>좋은 것만 담아 소개합니다","tagline":"매일 쓰는 살림템 <span class=\"amp\">&amp;</span> 한 끼·건강 간식 377종 한 번에"},"living":{"latin":"Curated Living Edit","sub":"일상을 더 편안하게,<br>좋은 것만 담아 소개합니다","tagline":"영상에서 본 살림템 <span class=\"amp\">&amp;</span> 겨울 준비 한 번에"},"mealkit":{"latin":"Meal Kit &amp; Quick Table","sub":"찌개부터 라면·파스타·만두까지,<br>오늘 한 끼를 가장 쉽게","tagline":"잘 팔리는 밀키트 <span class=\"amp\">&amp;</span> 간편식 123종 한 번에"},"health":{"latin":"Healthy &amp; Light Edit","sub":"오늘도 건강하게,<br>맛있게 챙기는 한 잔·한 입","tagline":"잘 팔리는 건강·다이어트 간식 <span class=\"amp\">&amp;</span> 122종 한 번에"},"store":{"latin":"Dambaek Gogan · Direct Deal","sub":"담백한곳간 직영특가 10종,<br>지금 최대 20% 할인 중","tagline":"<span class=\"amp\">🍊</span> 담백한곳간 직영특가 <span class=\"amp\">·</span> 제철 과일·수산·건강 간식 10종"}},"hot":{"all":[{"kw":"청소기"},{"kw":"핫팩"},{"kw":"전기요"},{"kw":"부대찌개"},{"kw":"라면"},{"kw":"밀푀유나베"},{"kw":"떡볶이"},{"kw":"단백질바"},{"kw":"아몬드"},{"kw":"제로"},{"kw":"견과"},{"kw":"호빵"},{"kw":"물티슈"},{"kw":"아기간식"}],"living":[{"ck":"#01","kw":"청소기"},{"kw":"핫팩"},{"kw":"전기요"},{"kw":"손난로"},{"kw":"밀대걸레"},{"kw":"거치대"},{"kw":"내복"},{"kw":"극세사이불"},{"kw":"물티슈"}],"mealkit":[{"ck":"#104","kw":"부대찌개"},{"kw":"라면"},{"kw":"밀푀유나베"},{"kw":"마라탕"},{"kw":"떡볶이"},{"kw":"파스타"},{"kw":"만두"},{"kw":"볶음밥"},{"kw":"호빵"}],"health":[{"ck":"#01","kw":"단백질바"},{"kw":"그릭요거트"},{"kw":"블루베리"},{"kw":"알룰로스"},{"kw":"저칼로리"},{"kw":"제로"},{"kw":"아몬드"},{"kw":"견과"},{"kw":"보리차"},{"kw":"커피"},{"kw":"유산균"},{"kw":"맛동산"},{"kw":"아기간식"},{"kw":"떡뻥"},{"kw":"아기치즈"}],"store":[{"kw":"딸기"},{"kw":"천혜향"},{"kw":"한우"},{"kw":"전복"},{"kw":"곶감"},{"kw":"석화"},{"kw":"고구마"},{"kw":"사과"}]},"ex":{"chips":["청소기","핫팩","부대찌개","라면","단백질바","아기간식","아몬드","견과"],"text":"청소기 · 부대찌개 · 라면 · 단백질바 · 아기간식 · ㄷㅂㅈ"}};
   var EX=CFG.ex;
   var THEME_IDS=['living','mealkit','health'];
 
@@ -1233,7 +1479,7 @@ body[data-view="store"] .tcat{display:block}
       nameWords:words(d.name),subWords:words(d.sub),keysCh:kws.map(cho).filter(Boolean)};
   });
   var byKey={};P.forEach(function(p){byKey[p.key]=p;});
-  var CORE_N=P.filter(function(p){return p.theme!=='store';}).length;  /* 쿠팡 쇼룸 362종 (직영특가 10종 제외) */
+  var CORE_N=P.filter(function(p){return p.theme!=='store';}).length;  /* 쿠팡 쇼룸 377종 (직영특가 10종 제외) */
 
   /* 검색어 풀 */
   var poolMap={};
@@ -1458,7 +1704,7 @@ body[data-view="store"] .tcat{display:block}
     drop.innerHTML=html;drop.hidden=false;
   }
 
-  /* 전체 상품(쿠팡 쇼룸 362종 + 직영특가 10종) 검색 */
+  /* 전체 상품(쿠팡 쇼룸 377종 + 직영특가 10종) 검색 */
   function applySearch(){
     var raw=qInput.value;
     var q=norm(raw);
@@ -1666,7 +1912,7 @@ body[data-view="store"] .tcat{display:block}
   /* ── 쇼룸 링크 복사 · 공유 (모바일은 navigator.share 우선) ── */
   var SHARE_URL=document.body.dataset.shareUrl||'https://dama-showroom.github.io';
   var SHARE_TITLE='담아 쇼룸';
-  var SHARE_TEXT='좋은 것만 담아 소개하는 담아 쇼룸 · 쿠팡 쇼룸 362종 + 담백한곳간 직영특가 10종';
+  var SHARE_TEXT='좋은 것만 담아 소개하는 담아 쇼룸 · 쿠팡 쇼룸 377종 + 담백한곳간 직영특가 10종';
   var toastEl=$('#toast'), toastTimer=null;
   function showToast(msg){
     if(!toastEl) return;
@@ -1805,7 +2051,30 @@ body[data-view="store"] .tcat{display:block}
   if(attBtn) attBtn.addEventListener('click', attStamp);
   attRender();
 
-  /* 시작: 전체 362종 (가격 낮은 순) */
+  /* ── 🎄 Christmas Edition · 눈 내리는 효과 (가벼운 CSS transform 애니메이션 · pointer-events:none) ── */
+  (function snowInit(){
+    var host=document.getElementById('snow');
+    if(!host) return;
+    var reduce=false;
+    try{ reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
+    if(reduce){ host.hidden=true; return; }
+    try{
+      var n=window.innerWidth<640?12:22;
+      var html='';
+      for(var i=0;i<n;i++){
+        var size=(4.5+Math.random()*5).toFixed(1);
+        var left=(Math.random()*100).toFixed(2);
+        var dur=(10+Math.random()*10).toFixed(1);
+        var del=(-Math.random()*dur).toFixed(1);
+        var drift=(Math.random()*60-30).toFixed(0);
+        var op=(0.32+Math.random()*0.4).toFixed(2);
+        html+='<i class="snowflake'+(Math.random()<0.3?' fl-blur':'')+'" style="left:'+left+'%;--sz:'+size+'px;--dur:'+dur+'s;--del:'+del+'s;--drift:'+drift+'px;--op:'+op+'"></i>';
+      }
+      host.innerHTML=html;
+    }catch(e){}
+  })();
+
+  /* 시작: 전체 377종 (가격 낮은 순) */
   renderView();
 })();
 </script>
