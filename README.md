@@ -1,29 +1,38 @@
 # 담아 쇼룸 (dama-showroom.github.io)
 
-담아 쇼룸 통합 홈페이지입니다. **살림·겨울 95종 · 밀키트·간편식 98종 · 건강·다이어트·간식 93종, 총 286종**의 상품을 한 페이지에서 소개합니다.
+담아 쇼룸 통합 홈페이지입니다. **살림·겨울 95종 · 밀키트·간편식 98종 · 건강·다이어트·간식 93종(쿠팡 286종) + 담백한곳간 스마트스토어 직영특가 10종**을 한 페이지에서 소개합니다.
 
 - 라이브 주소: https://dama-showroom.github.io
 - 스마트스토어: https://smartstore.naver.com/dambaek_food
+- 인스타그램: https://www.instagram.com/dama_harunote/
+- 네이버 블로그: https://blog.naver.com/ehdwls312132
 
 ## 구성
 
 - `index.html` — 통합 쇼룸 한 장 (마크업 + 인라인 CSS/JS, 외부 라이브러리 없음)
-- `assets/` — 상품 이미지(286장)·히어로 이미지 3장·담아 프로필·릴스 영상 1개(`living/01.mp4`)·공유 이미지 `og.jpg`
+- `assets/` — 쿠팡 상품 이미지(286장)·히어로 이미지 3장·담아 프로필·릴스 영상 1개(`living/01.mp4`)·공유 이미지 `og.jpg`
+- `assets/store/` — 담백한곳간 직영특가 10종 상품 이미지(`goguma.jpg` 등)·스토어 히어로 `hero-store.jpg`
 - `.nojekyll` — GitHub Pages 에서 Jekyll 빌드 없이 정적 파일 그대로 서빙
 
 ## 화면 기능
 
-- 상단 큰 테마 탭: 전체 286 / 🧺 살림·겨울 95 / 🍲 밀키트·간편식 98 / 🥤 건강·다이어트·간식 93
+- 상단 큰 테마 탭: 전체 286 / 🧺 살림·겨울 95 / 🍲 밀키트·간편식 98 / 🥤 건강·다이어트·간식 93 / 🍊 담백한곳간 직영특가 10
+- 🍊 담백한곳간 직영특가: 스마트스토어 상품 10종을 실제 상품 페이지(`https://smartstore.naver.com/dambaek_food/products/{채널상품번호}`)로 바로 연결 (할인율·최종 할인가·옵션별 가격·무료배송)
+- 📸 인스타그램 · 📝 네이버 블로그 · ▶️ 유튜브 공식 채널 링크 (상단 + 푸터)
+- 🔗 쇼룸 링크 복사 버튼(상단 히어로·푸터): 모바일은 `navigator.share` 우선, 그 외에는 `https://dama-showroom.github.io` 클립보드 복사 + "링크가 복사되었어요!" 토스트
 - 🎁 오픈 기념 이벤트 배너(히어로 아래) → 누르면 상세 안내 모달 (담백한곳간 리뷰 이벤트 · 담아 쇼룸 구매 인증 이벤트)
-- 세부 카테고리 탭(테마별), 인기 검색어, 초성·키워드 검색(전체 286종 대상, 연관 검색어·연관 상품 드롭다운)
+- 세부 카테고리 탭(테마별), 인기 검색어, 초성·키워드 검색(쿠팡 286종 + 직영특가 10종, 연관 검색어·연관 상품 드롭다운)
 - 가격 낮은 순(기본) / 가격 높은 순 정렬 토글
-- 상품 카드는 쿠팡 파트너스 단축 링크로 새 창에서 열림
+- 상품 카드: 쿠팡 파트너스 단축 링크 / 직영특가 카드는 스마트스토어 상품 페이지로 새 창에서 열림
 
 ## 고치기
 
 이 저장소의 `index.html` 은 워크스페이스 빌드 스크립트(`work/dama-showroom-gh-build/build_site.py`)가
 `work/dama-showroom-site/` 에 만들어 내는 결과물입니다. 고칠 때는 빌드 원본을 고친 뒤 다시 빌드해
-커밋·푸시합니다. (상품 데이터는 각 쇼룸의 index.html 에서 추출)
+커밋·푸시합니다. (상품 데이터는 각 쇼룸의 index.html 에서 추출, 직영특가 10종은 `prepare_store_assets.py` 가
+라이브 스냅샷에서 `store_products.json` 과 `assets/store/` 이미지를 만듭니다)
+
+재빌드: `python3 work/dama-showroom-gh-build/prepare_store_assets.py && python3 work/dama-showroom-gh-build/build_site.py`
 
 ## 안내 문구
 
