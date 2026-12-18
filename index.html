@@ -547,6 +547,68 @@ body[data-view="store"] .tcat{display:block}
   opacity:0;transition:opacity .2s ease,transform .2s ease;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}.share-btn{transition:none}}
+
+/* ══════════════════════════════════════════════════════════════
+   2026-12-18 추가 — Event 03 · 📅 매일 출석체크 (localStorage 7일 스탬프 판)
+   ══════════════════════════════════════════════════════════════ */
+.ev-attend{border-color:var(--ev-bd)}
+.att-lead{margin:6px 0 0;font-size:12px;line-height:1.6;color:var(--ev-ink2);letter-spacing:-.01em;word-break:keep-all}
+.att-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:11px}
+.att-count{display:flex;align-items:baseline;gap:2px;color:var(--ev-ink);line-height:1.1}
+.att-count-lbl{font-size:11px;font-weight:700;color:var(--ev-ink2);margin-right:4px;letter-spacing:-.01em}
+.att-count b{font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--ev-ink)}
+.att-count-max{font-size:12px;font-weight:800;color:var(--ev-ink2)}
+.att-meta{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}
+.att-chip{display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 9px;border-radius:999px;
+  background:var(--ev-hi-bg);color:var(--ev-hi-fg);font-size:10.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.att-chip b{font-weight:800}
+.att-board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.att-cell{position:relative;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;
+  border-radius:50%;border:1.5px dashed var(--ev-bd);background:var(--ev-card);color:var(--ev-ink2);
+  font-size:11px;font-weight:800;line-height:1;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.att-cell .att-check{display:none;font-size:13px;font-weight:800;letter-spacing:-.04em}
+.att-cell.on{border-style:solid;border-color:#EA580C;background:#EA580C;color:#FFFFFF;
+  box-shadow:0 4px 10px rgba(234,88,12,.28);transform:rotate(-6deg)}
+.att-cell.on:nth-child(even){transform:rotate(5deg)}
+.att-cell.on .att-day{display:none}
+.att-cell.on .att-check{display:inline}
+.att-btn{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;height:44px;margin-top:13px;
+  border-radius:999px;border:0;background:#EA580C;color:#FFFFFF;font-size:13px;font-weight:800;
+  letter-spacing:-.01em;box-shadow:0 6px 16px rgba(234,88,12,.28);transition:transform .12s,opacity .15s}
+.att-btn:active{transform:scale(.99)}
+.att-btn[disabled]{background:var(--soft);color:var(--ev-ink2);box-shadow:none;opacity:1;cursor:default}
+.att-done{margin-top:12px;padding:14px 12px 12px;border-radius:14px;border:1px solid var(--ev-bd);
+  background:var(--ev-card);text-align:center}
+.att-medal{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;
+  background:var(--ev-hi-bg);font-size:20px;line-height:1;box-shadow:0 4px 12px rgba(58,45,32,.14)}
+.att-done-t{margin:8px 0 0;font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--ev-ink);line-height:1.3}
+.att-done-s{margin:5px 0 0;font-size:12px;font-weight:500;line-height:1.6;color:var(--ev-ink2);
+  letter-spacing:-.01em;word-break:keep-all}
+.att-done .ev-cta{margin-top:11px}
+.att-note{margin:10px 0 0;text-align:center;font-size:10px;font-weight:500;color:var(--ev-ink2);opacity:.82;
+  letter-spacing:-.01em;line-height:1.5}
+@media (min-width:640px){
+  .att-lead{font-size:12.5px}
+  .att-count b{font-size:26px}
+  .att-cell .att-check{font-size:14px}
+}
+@media (max-width:359px){
+  .att-board{gap:4px}
+  .att-cell{font-size:10px}
+  .att-chip{height:22px;padding:0 7px;font-size:9.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .att-cell,.att-btn{transition:none}
+}
+
+/* ── Event 02 · 💌 친구 초대(공유) 보너스 박스 ── */
+.ev-bonus{margin-top:10px;padding:10px 11px 10px 12px;border-radius:12px;border:1px dashed var(--ev-acc);
+  background:var(--ev-card);position:relative}
+.ev-bonus-t{margin:0;font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--ev-ink)}
+.ev-bonus-s{margin:4px 0 0;font-size:11.5px;font-weight:500;line-height:1.6;color:var(--ev-ink2);
+  letter-spacing:-.01em;word-break:keep-all}
+.ev-bonus-s b{color:var(--ev-ink);font-weight:800}
+@media (min-width:640px){.ev-bonus-t{font-size:13px}.ev-bonus-s{font-size:12px}}
 </style>
 </head>
 <body data-view="all" data-theme="all" data-share-url="https://dama-showroom.github.io">
@@ -583,9 +645,9 @@ body[data-view="store"] .tcat{display:block}
   <button type="button" class="event-banner" id="eventBanner" aria-haspopup="dialog" aria-controls="eventModal">
     <span class="ev-ico" aria-hidden="true">🎁</span>
     <span class="ev-tx">
-      <span class="ev-kick">Open Event · 오픈 기념 이벤트 2종</span>
+      <span class="ev-kick">Open Event · 오픈 기념 이벤트 3종</span>
       <span class="ev-title">담백한곳간 · 담아 쇼룸 오픈 기념 이벤트</span>
-      <span class="ev-sub">리뷰 작성 → 네이버페이 포인트 + 레시피북 · 구매 인증 → 매주 아메리카노 추첨</span>
+      <span class="ev-sub">리뷰 작성 → 포인트+레시피북 · 구매 인증 → 아메리카노 추첨 · 매일 출석 → 추첨 선물</span>
     </span>
     <span class="ev-arr" aria-hidden="true">›</span>
   </button>
@@ -961,7 +1023,7 @@ body[data-view="store"] .tcat{display:block}
       <button type="button" class="evm-x" id="evClose" data-ev-close aria-label="이벤트 안내 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
       <p class="evm-kick">🎁 Open Event</p>
       <h2 id="evmTitle">오픈 기념 이벤트</h2>
-      <p class="evm-lead">담아의 새 공간이 열렸어요. 지금 두 가지 오픈 기념 이벤트가 함께 진행 중이에요.</p>
+      <p class="evm-lead">담아의 새 공간이 열렸어요. 지금 세 가지 오픈 기념 이벤트가 함께 진행 중이에요.</p>
 
       <section class="ev-card">
         <span class="ev-kick">Event 01 · 담백한곳간</span>
@@ -982,7 +1044,41 @@ body[data-view="store"] .tcat{display:block}
           <li>인스타그램 <b>@dama_harunote</b> 팔로우 + <b>구매 인증 DM</b>을 보내주시면</li>
           <li><b>매주 추첨</b>을 통해 <b>아메리카노 기프티콘</b> / <b>담아의 레시피북</b> 증정</li>
         </ul>
+        <div class="ev-bonus" id="eventBonus">
+          <p class="ev-bonus-t">💌 친구 초대(공유) 보너스</p>
+          <p class="ev-bonus-s">상단 <b>🔗 쇼룸 링크 복사</b> 버튼으로 친구·단톡방에 공유한 화면이나 인스타그램 스토리(<b>@dama_harunote</b> 태그)를 DM으로 보내주시면 <b>매주 추첨 당첨 확률 2배(추가 응모)</b>!</p>
+        </div>
         <a class="ev-cta" href="https://www.instagram.com/dama_harunote/" target="_blank" rel="noopener">@dama_harunote 인스타그램 가기 <span class="arr">→</span></a>
+      </section>
+
+      <section class="ev-card ev-attend" id="attendCard" aria-labelledby="attTitle">
+        <span class="ev-kick">Event 03 · 매일 출석체크</span>
+        <h3 id="attTitle">📅 매일 출석체크 이벤트</h3>
+        <p class="att-lead">매일 한 번, 출석 도장을 촍어 7일을 채워 주세요. 7일을 채우면 추첨 선물을 드려요!</p>
+        <div class="att-top">
+          <div class="att-count" aria-live="polite"><span class="att-count-lbl">출석 도장</span><b id="attStampCount">0</b><span class="att-count-max">/7</span></div>
+          <div class="att-meta">
+            <span class="att-chip">🔥 연속 <b id="attStreak">0</b>일</span>
+            <span class="att-chip">📅 누적 <b id="attTotal">0</b>일</span>
+          </div>
+        </div>
+        <ol class="att-board" id="attBoard" aria-label="7일 출석 스탬프 판">
+          <li class="att-cell" data-day="1"><span class="att-day">1</span><span class="att-check" aria-hidden="true">담</span></li>
+          <li class="att-cell" data-day="2"><span class="att-day">2</span><span class="att-check" aria-hidden="true">담</span></li>
+          <li class="att-cell" data-day="3"><span class="att-day">3</span><span class="att-check" aria-hidden="true">담</span></li>
+          <li class="att-cell" data-day="4"><span class="att-day">4</span><span class="att-check" aria-hidden="true">담</span></li>
+          <li class="att-cell" data-day="5"><span class="att-day">5</span><span class="att-check" aria-hidden="true">담</span></li>
+          <li class="att-cell" data-day="6"><span class="att-day">6</span><span class="att-check" aria-hidden="true">담</span></li>
+          <li class="att-cell" data-day="7"><span class="att-day">7</span><span class="att-check" aria-hidden="true">담</span></li>
+        </ol>
+        <button type="button" class="att-btn" id="attBtn">📅 오늘 출석 도장 찍기</button>
+        <div class="att-done" id="attDone" hidden>
+          <span class="att-medal" aria-hidden="true">🏆</span>
+          <p class="att-done-t">🎉 7일 출석 달성!</p>
+          <p class="att-done-s">이 화면을 캡처해서 인스타그램 @dama_harunote 로 DM 보내주시면 추첨 선물을 드려요</p>
+          <a class="ev-cta" href="https://www.instagram.com/dama_harunote/" target="_blank" rel="noopener">@dama_harunote 인스타그램으로 DM 보내기 <span class="arr">→</span></a>
+        </div>
+        <p class="att-note">출석 기록은 현재 브라우저에 저장됩니다.</p>
       </section>
 
       <p class="evm-note">이벤트 내용과 기간은 사정에 따라 바뀔 수 있어요.</p>
@@ -1419,6 +1515,7 @@ body[data-view="store"] .tcat{display:block}
     evLastFocus=document.activeElement;
     evModal.hidden=false;
     document.body.classList.add('ev-open');
+    attRender();
     if(evCloseBtn) evCloseBtn.focus();
   }
   function closeEvent(){
@@ -1505,6 +1602,87 @@ body[data-view="store"] .tcat{display:block}
     copyShareUrl();
   }
   $$('[data-share]').forEach(function(b){ b.addEventListener('click', shareSite); });
+
+  /* ── 📅 Event 03 · 매일 출석체크 (localStorage 7일 스탬프 판) ── */
+  var ATT_KEY='dama-showroom-attendance-v1';
+  var attBtn=$('#attBtn'), attBoard=$('#attBoard'), attCount=$('#attStampCount'), attStreak=$('#attStreak'),
+      attTotal=$('#attTotal'), attDone=$('#attDone');
+  function attPad(n){ return (n<10?'0':'')+n; }
+  function attYmd(d){ return d.getFullYear()+'-'+attPad(d.getMonth()+1)+'-'+attPad(d.getDate()); }
+  function attToday(){ return attYmd(new Date()); }
+  function attShift(ymd, delta){
+    var p=String(ymd).split('-');
+    var d=new Date(+p[0], +p[1]-1, +p[2]);
+    d.setDate(d.getDate()+delta);
+    return attYmd(d);
+  }
+  function attLoad(){
+    try{
+      var raw=localStorage.getItem(ATT_KEY);
+      if(!raw) return [];
+      var o=JSON.parse(raw);
+      var arr=(o && Array.isArray(o.dates)) ? o.dates : (Array.isArray(o) ? o : []);
+      var seen={}, out=[];
+      arr.forEach(function(x){ if(/^\d{4}-\d{2}-\d{2}$/.test(x) && !seen[x]){ seen[x]=1; out.push(x); } });
+      return out;
+    }catch(e){ return []; }
+  }
+  function attSave(dates){
+    try{ localStorage.setItem(ATT_KEY, JSON.stringify({dates:dates})); return true; }catch(e){ return false; }
+  }
+  function attStats(dates){
+    var set={}, uniq=[];
+    dates.forEach(function(d){ if(!set[d]){ set[d]=1; uniq.push(d); } });
+    uniq.sort();
+    var today=attToday();
+    var cursor=set[today] ? today : attShift(today,-1);
+    var streak=0;
+    while(set[cursor]){ streak++; cursor=attShift(cursor,-1); }
+    return {total:uniq.length, streak:streak, today:!!set[today], unlocked:uniq.length>=7};
+  }
+  function attRender(){
+    if(!attBoard) return;
+    var st=attStats(attLoad());
+    var capped=Math.min(st.total,7);
+    if(attCount) attCount.textContent=String(capped);
+    if(attStreak) attStreak.textContent=String(st.streak);
+    if(attTotal) attTotal.textContent=String(st.total);
+    $$('.att-cell',attBoard).forEach(function(cell,i){
+      var on=i<capped;
+      cell.classList.toggle('on',on);
+      cell.setAttribute('aria-label',(i+1)+'일차 '+(on?'출석 도장 완료':'미출석'));
+    });
+    if(!attBtn) return;
+    if(st.unlocked){
+      attBtn.hidden=true;
+      if(attDone) attDone.hidden=false;
+    }else{
+      if(attDone) attDone.hidden=true;
+      attBtn.hidden=false;
+      if(st.today){
+        attBtn.disabled=true;
+        attBtn.textContent='✅ 오늘 출석 완료! 내일 또 만나요';
+      }else{
+        attBtn.disabled=false;
+        attBtn.textContent='📅 오늘 출석 도장 찍기';
+      }
+    }
+  }
+  function attStamp(){
+    if(!attBtn||attBtn.disabled) return;
+    var today=attToday();
+    var dates=attLoad();
+    if(dates.indexOf(today)>=0){ attRender(); return; }
+    dates.push(today);
+    var saved=attSave(dates);
+    attRender();
+    var st=attStats(dates);
+    if(!saved){ showToast('브라우저에 저장하지 못했어요. 저장 공간 설정을 확인해 주세요'); return; }
+    /* 7일 달성 순간에는 안내 패널이 바로 열리므로 토스트로 가리지 않는다 (캡처용 화면) */
+    if(!st.unlocked) showToast('📅 오늘 출석 완료! '+Math.min(st.total,7)+'/7');
+  }
+  if(attBtn) attBtn.addEventListener('click', attStamp);
+  attRender();
 
   /* 시작: 전체 286종 (가격 낮은 순) */
   renderView();
