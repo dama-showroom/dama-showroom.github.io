@@ -1014,6 +1014,103 @@ main#secTop{border-top:0;margin-top:0}
 @media (prefers-reduced-motion:reduce){.hero-track{scroll-behavior:auto}}
 /* 카드 렌더 비용 절감: 화면 밖 카드는 그리지 않음 */
 .card{content-visibility:auto;contain-intrinsic-size:auto 320px}
+
+/* ══════════════════════════════════════════════════════════════
+   📱 2026-12-19 컴팩트 첫 화면 개편 — 모바일 390×844 첫 화면에 상품 카드 노출
+   요소 순서(히어로 → 검색 → SNS → 이벤트 배너 → 큰 분류/직영특가 → 세부 카테고리 → 상품 카드)와
+   기능(캐러셀 4장·검색·탭 전환·이벤트 모달)은 그대로, 위 영역들의 높이·여백만 슬림하게 줄인다.
+   ══════════════════════════════════════════════════════════════ */
+.theme-tab .tshort{display:none}
+.ev-tshort,.ev-sshort{display:none}
+
+@media (max-width:639px){
+  html{scroll-padding-top:96px}
+
+  /* 1) 히어로: 236 → 162px (아바타 36px·배지·제목·부제·CTA·1/4 네비 겹침 없이) */
+  .shot{height:162px}
+  .shot-inner{padding:0 20px 8px}
+  .hero-avatar{top:8px;left:12px;width:36px;height:36px}
+  .share-btn{top:8px;right:10px;height:28px;padding:0 10px 0 8px;font-size:10.5px}
+  .share-btn .sh-ic{font-size:11px}
+  .xmas-badge{margin:0 0 3px;padding:2px 8px 2px 6px;font-size:8.5px;letter-spacing:.1em}
+  .xmas-badge .xb-ic{font-size:10px}
+  .hero-latin{display:none}
+  .hero h1,.hero-h{margin-top:2px;font-size:22px;line-height:1.08}
+  .hero-sub{margin-top:2px;padding-right:0;font-size:10.5px;line-height:1.36}
+  .hero-cta{height:27px;margin-top:5px;padding:0 12px;font-size:11px}
+  .hero-ctrl{right:10px;bottom:8px;gap:3px;padding:3px 5px}
+  .hero-arrow{width:18px;height:18px;font-size:13px}
+  .hero-dot{width:5px;height:5px}
+  .hero-dot.active{width:14px}
+  .hero-count{font-size:9.5px;min-width:22px}
+
+  /* 2) 구분 밴드 슬림 (36 → 18px) */
+  .rule{height:6px;margin:6px 0}
+
+  /* 3) 검색창 56 → 44px, 상하 패딩 축소 (2.5px 딥그린 테두리·검색 버튼·sticky 유지) */
+  .controls{padding:8px 14px 6px}
+  .search-box{height:44px;gap:6px;padding:0 5px;border-radius:14px}
+  .search-box .ico-wrap{width:32px;height:32px;border-radius:10px}
+  .search-box .ico{width:18px;height:18px}
+  .search-box input{font-size:14px}
+  .search-box input::placeholder{font-size:12.5px}
+  .search-btn{height:34px;padding:0 12px;border-radius:10px;font-size:12.5px}
+  .clear{width:26px;height:26px}
+
+  /* 4) SNS 3칸: 2줄 세로 카드(80px) → 패딩 최소 슬림 바 */
+  .ch-links{gap:6px;padding:6px 14px 0}
+  .ch-card{flex-direction:row;align-items:center;justify-content:flex-start;gap:4px;min-height:30px;padding:4px 5px;border-radius:12px}
+  .ch-ic{font-size:13px}
+  .ch-tx{align-items:flex-start;width:auto;flex:1;min-width:0;line-height:1.2;text-align:left}
+  .ch-tx b{font-size:10px;letter-spacing:-.03em}
+  .ch-tx small{font-size:8px;line-height:1.2;letter-spacing:-.02em}
+
+  /* 5) 이벤트 배너: 4줄 설명(119px) → 제목 + 핵심 혜택 1줄 슬림 배너 */
+  .event-banner{gap:8px;margin:6px 14px 0;padding:7px 9px;border-radius:14px}
+  .ev-ico{width:30px;height:30px;border-radius:10px;font-size:15px}
+  .ev-tx{gap:0}
+  .ev-kick{display:none}
+  .ev-title{font-size:11.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ev-sub{font-size:9.5px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ev-arr{font-size:15px;padding:0}
+  .ev-tfull,.ev-sfull{display:none}
+  .ev-tshort,.ev-sshort{display:inline}
+
+  /* 6) 픽커: 2×2 큰 탭(188px) → 1줄 컴팩트 칩 + 슬림 직영특가 바, 세부 카테고리 1줄 슬림 */
+  .picker{margin:6px 11px 0;border-radius:16px}
+  .pick-theme{padding:4px 0}
+  .pick-cat{padding:0}
+  .pick-rule{margin:0 10px}
+  .pick-theme .themes{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:3px 8px 4px}
+  .theme-tab{flex-direction:row;align-items:center;justify-content:center;gap:2px;min-height:30px;height:30px;padding:0 3px;border-radius:10px}
+  .theme-tab .tt{justify-content:center;gap:3px;min-width:0;font-size:10px;letter-spacing:-.03em;overflow:hidden}
+  .theme-tab .tic{font-size:11px}
+  .theme-tab .tfull{display:none}
+  .theme-tab .tshort{display:inline}
+  .theme-tab .tc{flex:0 0 auto;font-size:8.5px;letter-spacing:-.02em;line-height:1}
+  .theme-tab.store-tab{grid-column:1/-1;justify-content:space-between;gap:6px;height:28px;min-height:28px;padding:0 10px;border-radius:10px}
+  .theme-tab.store-tab .tt{justify-content:flex-start;font-size:11px}
+  .theme-tab.store-tab .tc{font-size:9.5px}
+  .pick-cat .tabs{margin-top:0;padding:0 2px}
+  .tab{height:30px;padding:0 9px;font-size:12px}
+  .tab .cnt{margin-left:3px;font-size:9px}
+  .tab.active::after{left:9px;right:9px;height:2px}
+
+  /* 7) 섹션 헤드: 172px → ~52px (제목·개수·정렬 한 줄, 설명은 1줄 말줄임) */
+  .sec-head{align-items:center;gap:8px;padding:7px 14px 6px}
+  .sec-head-main{flex:1 1 auto;min-width:0}
+  .sec-kicker{display:none}
+  .sec-head h2{font-size:18px;line-height:1.25}
+  .sec-sub{margin-top:2px;font-size:10.5px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sec-side{flex-direction:row;align-items:center;gap:6px}
+  .sec-count{font-size:10px}
+  .sec-count b{font-size:14px}
+  .sort-btn{height:28px;padding:0 9px;font-size:10.5px}
+
+  /* 8) 스토어 바로가기 pill 슬림 */
+  .pills{margin:3px 14px 6px}
+  .pills .store-mini{height:28px;margin:0;padding:0 11px;font-size:10.5px}
+}
 </style>
 </head>
 <body data-view="all" data-theme="all" data-share-url="https://dama-showroom.github.io">
@@ -1111,8 +1208,8 @@ main#secTop{border-top:0;margin-top:0}
     <span class="ev-ico" aria-hidden="true">🎁</span>
     <span class="ev-tx">
       <span class="ev-kick">🎄🧸 CHRISTMAS &amp; 2027 · 연말·새해 준비 특집</span>
-      <span class="ev-title">🎁 크리스마스·2027 새해 준비 특집 + 오픈 기념 이벤트</span>
-      <span class="ev-sub">🎄 크리스마스·🧸 장난감·📓 2027 다이어리·🍷 연말 안주 새 상품 · 구매 인증 → 배민 쿠폰·네이버페이·카카오페이 상품권 추첨 · 초대만 해도 사은품 증정!</span>
+      <span class="ev-title"><span class="ev-tfull">🎁 크리스마스·2027 새해 준비 특집 + 오픈 기념 이벤트</span><span class="ev-tshort">🎁 크리스마스·2027 특집 + 오픈 기념 이벤트</span></span>
+      <span class="ev-sub"><span class="ev-sfull">🎄 크리스마스·🧸 장난감·📓 2027 다이어리·🍷 연말 안주 새 상품 · 구매 인증 → 배민 쿠폰·네이버페이·카카오페이 상품권 추첨 · 초대만 해도 사은품 증정!</span><span class="ev-sshort">구매 인증 → 배민 쿠폰·네이버페이·카카오페이 상품권 추첨</span></span>
     </span>
     <span class="ev-arr" aria-hidden="true">›</span>
   </button>
@@ -1121,11 +1218,11 @@ main#secTop{border-top:0;margin-top:0}
   <section class="picker" aria-label="상품 분류 선택">
     <div class="pick-block pick-theme">
       <nav class="themes" id="themes" aria-label="큰 분류(테마)" role="tablist">
-        <button type="button" class="theme-tab active" data-theme="all" role="tab" aria-selected="true"><span class="tt"><span class="tic" aria-hidden="true">🛍️</span>전체</span><span class="tc">3072종</span></button>
-    <button type="button" class="theme-tab" data-theme="living" role="tab" aria-selected="false"><span class="tt"><span class="tic" aria-hidden="true">🧺</span>살림·겨울</span><span class="tc">2291종</span></button>
-    <button type="button" class="theme-tab" data-theme="mealkit" role="tab" aria-selected="false"><span class="tt"><span class="tic" aria-hidden="true">🍲</span>밀키트·간편식</span><span class="tc">533종</span></button>
-    <button type="button" class="theme-tab" data-theme="health" role="tab" aria-selected="false"><span class="tt"><span class="tic" aria-hidden="true">🥤</span>건강·다이어트·간식</span><span class="tc">248종</span></button>
-    <button type="button" class="theme-tab store-tab" data-theme="store" role="tab" aria-selected="false"><span class="tt"><span class="tic" aria-hidden="true">🍊</span>담백한곳간 직영특가</span><span class="tc">10종 · 할인 중 →</span></button>
+        <button type="button" class="theme-tab active" data-theme="all" role="tab" aria-selected="true" aria-label="전체 3072종"><span class="tt"><span class="tic" aria-hidden="true">🛍️</span><span class="tfull">전체</span><span class="tshort">전체</span></span><span class="tc">3072종</span></button>
+    <button type="button" class="theme-tab" data-theme="living" role="tab" aria-selected="false" aria-label="살림·겨울 2291종"><span class="tt"><span class="tic" aria-hidden="true">🧺</span><span class="tfull">살림·겨울</span><span class="tshort">살림</span></span><span class="tc">2291종</span></button>
+    <button type="button" class="theme-tab" data-theme="mealkit" role="tab" aria-selected="false" aria-label="밀키트·간편식 533종"><span class="tt"><span class="tic" aria-hidden="true">🍲</span><span class="tfull">밀키트·간편식</span><span class="tshort">밀키트</span></span><span class="tc">533종</span></button>
+    <button type="button" class="theme-tab" data-theme="health" role="tab" aria-selected="false" aria-label="건강·다이어트·간식 248종"><span class="tt"><span class="tic" aria-hidden="true">🥤</span><span class="tfull">건강·다이어트·간식</span><span class="tshort">건강</span></span><span class="tc">248종</span></button>
+    <button type="button" class="theme-tab store-tab" data-theme="store" role="tab" aria-selected="false" aria-label="담백한곳간 직영특가 10종 · 할인 중"><span class="tt"><span class="tic" aria-hidden="true">🍊</span><span class="tfull">담백한곳간 직영특가</span><span class="tshort">담백한곳간 직영특가</span></span><span class="tc">10종 · 할인 중 →</span></button>
       </nav>
     </div>
 
