@@ -969,9 +969,7 @@ footer::before{content:"✦ ✦ ✦";display:block;margin:0 0 12px;font-size:8px
 .pick-step{display:inline-flex;align-items:center;height:21px;padding:0 8px;border-radius:999px;background:var(--char);color:var(--char-fg);
   font-size:10.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
 .pick-hint{font-size:10.5px;font-weight:600;color:var(--ink3);letter-spacing:-.01em}
-.pick-rule{display:flex;align-items:center;justify-content:center;padding:0;height:0;border-top:2px solid var(--ink)}
-.pick-rule span{position:relative;top:-1px;padding:3px 9px;border-radius:0 0 10px 10px;background:var(--ink);color:#fff;
-  font-size:10px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.pick-rule{height:0;border:0;border-top:1px solid var(--soft-line);margin:0 12px}
 .pick-theme .themes{padding:8px 12px 2px;background:transparent}
 .pick-cat .tabs{margin-top:6px}
 /* 섹션 경계를 확실히: picker 아래 · 상품목록 위 */
@@ -1154,7 +1152,7 @@ main#secTop{border-top:0;margin-top:0}
   <section class="picker" aria-label="상품 분류 선택">
     <div class="curate">
       <p class="curate-t"><span class="curate-ic" aria-hidden="true">📊</span><b>리뷰·평점 4.5+ 데이터로 뽑은 요즘 인기템</b></p>
-      <p class="curate-s">평점 4.5 이상·리뷰 300개 이상만 모아 <b>2,529종</b>을 담았어요. <b>1단계 큰 분류</b>로 크게 고르고, <b>2단계 세부 카테고리</b>로 좁혀 보세요.</p>
+      <p class="curate-s">평점 4.5 이상·리뷰 300개 이상만 모아 <b>2,529종</b>을 담았어요.</p>
       <div class="curate-tags" id="curateTags" aria-label="빠른 태그">
         <button type="button" class="ctag" data-jump="top">🔥 오늘의 특가</button>
         <button type="button" class="ctag" data-jump="reel">🎬 릴스 살림템</button>
@@ -1165,7 +1163,6 @@ main#secTop{border-top:0;margin-top:0}
     </div>
 
     <div class="pick-block pick-theme">
-      <p class="pick-label"><span class="pick-step">📂 1단계</span><b>큰 분류</b><span class="pick-hint">테마로 크게 묶어 보기</span></p>
       <nav class="themes" id="themes" aria-label="큰 분류(테마)" role="tablist">
         <button type="button" class="theme-tab active" data-theme="all" role="tab" aria-selected="true"><span class="tt"><span class="tic" aria-hidden="true">🛍️</span>전체</span><span class="tc">2529종</span></button>
     <button type="button" class="theme-tab" data-theme="living" role="tab" aria-selected="false"><span class="tt"><span class="tic" aria-hidden="true">🧺</span>살림·겨울</span><span class="tc">1828종</span></button>
@@ -1175,10 +1172,9 @@ main#secTop{border-top:0;margin-top:0}
       </nav>
     </div>
 
-    <div class="pick-rule" aria-hidden="true"><span>🏷️ 아래는 세부 카테고리</span></div>
+    <div class="pick-rule" aria-hidden="true"></div>
 
     <div class="pick-block pick-cat">
-      <p class="pick-label"><span class="pick-step">🏷️ 2단계</span><b>세부 카테고리</b><span class="pick-hint">고른 큰 분류 안에서 좁히기</span></p>
       <nav class="tabs" id="tabs" aria-label="세부 카테고리" role="tablist">
       </nav>
     </div>
