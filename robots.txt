@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dama-showroom.github.io/sitemap.xml
