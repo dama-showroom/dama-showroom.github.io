@@ -1968,10 +1968,11 @@ main#secTop{border-top:0;margin-top:0}
     renderView();
   });
 
-  /* ── 히어로 배너 캐러셀 (터치 스와이프 + 자동 4.5초) ── */
+  /* ── 히어로 배너 캐러셀 (터치 스와이프 + 자동 3초 왕복: 1→2→3→4→3→2→1) ── */
   var heroCarousel=$('#heroCarousel'), heroTrack=$('#heroTrack'), heroCountEl=$('#heroCount');
   var heroDotsEl=$('#heroDots'), heroPrev=$('#heroPrev'), heroNext=$('#heroNext');
-  var heroIdx=0, heroN=0, heroTimer=null, heroPaused=false;
+  var heroIdx=0, heroN=0, heroTimer=null, heroPaused=false, heroDir=1, heroHoldTimer=null;
+  var HERO_MS=3000;   /* 자동 전환 간격 */
   function heroPaint(){
     if(heroDotsEl){
       $$('.hero-dot',heroDotsEl).forEach(function(d,i){
@@ -1982,42 +1983,88 @@ main#secTop{border-top:0;margin-top:0}
     }
     if(heroCountEl) heroCountEl.textContent=(heroIdx+1)+' / '+(heroN||1);
   }
+  function heroReduced(){
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  var heroTarget=-1, heroTargetTimer=null;
   function heroGo(i,smooth){
     if(!heroTrack) return;
     var n=heroN||1;
     heroIdx=((i%n)+n)%n;
     var x=heroIdx*heroTrack.clientWidth;
-    if(smooth===false) heroTrack.scrollLeft=x;
+    heroTarget=heroIdx;
+    if(heroTargetTimer) clearTimeout(heroTargetTimer);
+    heroTargetTimer=setTimeout(function(){ heroTarget=-1; heroTargetTimer=null; },900);
+    if(smooth===false || heroReduced()){ heroTrack.scrollLeft=x; }
     else if(heroTrack.scrollTo) heroTrack.scrollTo({left:x,behavior:'smooth'});
+    else heroTrack.scrollLeft=x;
     heroPaint();
+  }
+  /* 방향을 반영해 다음 칸을 고른다: 4번에서는 3번으로, 1번에서는 2번으로 (왕복) */
+  function heroStepIdx(){
+    var n=heroN||1;
+    if(n<=1) return 0;
+    var next=heroIdx+heroDir;
+    if(next>n-1){ heroDir=-1; next=n-2; }
+    else if(next<0){ heroDir=1; next=(n>1?1:0); }
+    return next;
+  }
+  /* 사용자가 직접 이동한 경우: 움직인 방향으로 다음 자동 전환도 이어 간다 */
+  function heroMoveTo(i){
+    var n=heroN||1;
+    if(!n) return;
+    i=((i%n)+n)%n;
+    if(i!==heroIdx){ heroDir = (i>heroIdx) ? 1 : -1; }
+    heroGo(i);
   }
   function heroAuto(){
     if(heroTimer){clearTimeout(heroTimer); heroTimer=null;}
     if(!heroTrack || heroPaused) return;
-    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     heroTimer=setTimeout(function(){
-      if(!document.hidden) heroGo(heroIdx+1);
+      heroTimer=null;
+      if(!document.hidden){ heroGo(heroStepIdx()); }
       heroAuto();
-    },4500);
+    },HERO_MS);
+  }
+  /* 잠깐 멈췄다가 확실히 다시 도는 안전장치 (터치 후 paused 가 남지 않도록 5초) */
+  function heroPause(){
+    heroPaused=true;
+    if(heroTimer){clearTimeout(heroTimer); heroTimer=null;}
+    if(heroHoldTimer) clearTimeout(heroHoldTimer);
+    heroHoldTimer=setTimeout(function(){ heroHoldTimer=null; heroPaused=false; heroAuto(); },5000);
+  }
+  function heroResume(){
+    heroPaused=false;
+    if(heroHoldTimer){clearTimeout(heroHoldTimer); heroHoldTimer=null;}
+    heroAuto();
   }
   if(heroCarousel && heroTrack){
     heroN=$$('.hero-slide',heroTrack).length;
     heroTrack.addEventListener('scroll',function(){
       var w=heroTrack.clientWidth||1;
       var i=Math.round(heroTrack.scrollLeft/w);
-      if(i!==heroIdx && i>=0 && i<heroN){ heroIdx=i; heroPaint(); }
+      if(i<0 || i>=heroN) return;
+      if(heroTarget>=0){                      /* 자동·버튼 이동 중: 도착하면 목표 해제 */
+        if(i===heroTarget){
+          if(heroIdx!==i){ heroIdx=i; heroPaint(); }
+          heroTarget=-1;
+          if(heroTargetTimer){ clearTimeout(heroTargetTimer); heroTargetTimer=null; }
+        }
+        return;
+      }
+      if(i!==heroIdx){ heroDir = (i>heroIdx) ? 1 : -1; heroIdx=i; heroPaint(); }  /* 손으로 넘긴 경우: 그 방향으로 이어서 */
     },{passive:true});
     ['pointerdown','touchstart'].forEach(function(ev){
-      heroTrack.addEventListener(ev,function(){ heroPaused=true; if(heroTimer){clearTimeout(heroTimer);heroTimer=null;} },{passive:true});
+      heroTrack.addEventListener(ev,heroPause,{passive:true});
     });
-    ['pointerup','pointercancel','touchend','touchcancel'].forEach(function(ev){
-      heroTrack.addEventListener(ev,function(){ heroPaused=false; heroAuto(); },{passive:true});
+    ['pointerup','pointercancel','touchend','touchcancel','mouseleave'].forEach(function(ev){
+      heroTrack.addEventListener(ev,heroResume,{passive:true});
     });
-    if(heroPrev) heroPrev.addEventListener('click',function(){ heroGo(heroIdx-1); heroAuto(); });
-    if(heroNext) heroNext.addEventListener('click',function(){ heroGo(heroIdx+1); heroAuto(); });
+    if(heroPrev) heroPrev.addEventListener('click',function(){ heroResume(); heroMoveTo(heroIdx-1); heroAuto(); });
+    if(heroNext) heroNext.addEventListener('click',function(){ heroResume(); heroMoveTo(heroIdx+1); heroAuto(); });
     if(heroDotsEl) heroDotsEl.addEventListener('click',function(e){
       var d=e.target.closest('.hero-dot'); if(!d) return;
-      heroGo(+d.dataset.slide); heroAuto();
+      heroResume(); heroMoveTo(+d.dataset.slide); heroAuto();
     });
     heroCarousel.addEventListener('click',function(e){
       var b=e.target.closest('[data-hero-go]'); if(!b) return;
