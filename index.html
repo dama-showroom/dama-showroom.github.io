@@ -36,6 +36,7 @@ html{scroll-behavior:smooth;scroll-padding-top:150px}
   --char:#18181B;--char-fg:#FAFAFA;--mark-bg:#E4E4E7;--ship:#15803D;
   --shadow:0 1px 2px rgba(24,24,27,.04),0 8px 22px rgba(24,24,27,.05);
   --font:Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --soft-line:rgba(0,0,0,.08);
 }
 @media (prefers-color-scheme:dark){
   :root{
@@ -43,6 +44,7 @@ html{scroll-behavior:smooth;scroll-padding-top:150px}
     --hair:#2A2A2E;--hair2:#232327;--soft:#232327;--ctrl:rgba(16,16,18,.95);
     --char:#F4F4F5;--char-fg:#18181B;--mark-bg:#3F3F46;--ship:#4ADE80;
     --shadow:0 1px 2px rgba(0,0,0,.32),0 8px 22px rgba(0,0,0,.28);
+    --soft-line:rgba(255,255,255,.09);
   }
 }
 html,body{margin:0;padding:0}
@@ -410,7 +412,7 @@ footer{padding:22px 22px calc(32px + env(safe-area-inset-bottom));text-align:cen
     --ev-card:#1D1813;--ev-hi-bg:#F1E1C6;--ev-hi-fg:#2A2016;--ev-ico:#3B2F22}
 }
 .event-banner{display:flex;align-items:center;gap:11px;width:calc(100% - 28px);margin:12px 14px 0;padding:11px 12px;
-  border:1px solid var(--ev-bd);border-radius:16px;text-align:left;color:var(--ev-ink);
+  border:1px solid var(--soft-line);border-radius:22px;text-align:left;color:var(--ev-ink);
   background:linear-gradient(135deg,var(--ev-bg1) 0%,var(--ev-bg2) 100%);
   box-shadow:0 1px 2px rgba(58,45,32,.05),0 8px 20px rgba(58,45,32,.06);transition:transform .12s}
 .event-banner:active{transform:scale(.99)}
@@ -485,16 +487,24 @@ body.ev-open{overflow:hidden}
 
 /* ── 상단 공식 채널 링크 ── */
 .ch-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 14px 0;background:var(--bg)}
-.ch-card{display:flex;align-items:center;gap:6px;min-width:0;padding:8px 7px;border:1px solid var(--hair);border-radius:12px;
+.ch-card{display:flex;align-items:center;gap:6px;min-width:0;padding:9px 8px;border:1px solid var(--soft-line);border-radius:16px;
   background:var(--card);color:var(--ink);text-decoration:none;box-shadow:var(--shadow);transition:background .15s,transform .12s}
 .ch-card:active{transform:scale(.98);background:var(--soft)}
 .ch-ic{flex:0 0 auto;font-size:13.5px;line-height:1}
 .ch-tx{display:flex;flex-direction:column;min-width:0;line-height:1.25}
 .ch-tx b{font-size:10.5px;font-weight:700;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ch-tx small{font-size:9px;font-weight:500;color:var(--ink3);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:520px){
+  .ch-links{gap:7px;padding:14px 12px 0}
+  .ch-card{flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 6px;text-align:center}
+  .ch-ic{font-size:17px}
+  .ch-tx{align-items:center;width:100%;line-height:1.3}
+  .ch-tx b{font-size:10.5px;letter-spacing:-.03em;max-width:100%}
+  .ch-tx small{font-size:8.5px;letter-spacing:-.02em;max-width:100%}
+}
 @media (min-width:640px){
   .ch-links{gap:10px;padding:14px 24px 0}
-  .ch-card{padding:10px 12px;gap:9px;border-radius:14px}
+  .ch-card{padding:10px 12px;gap:9px;border-radius:18px}
   .ch-ic{font-size:17px}
   .ch-tx b{font-size:12.5px}
   .ch-tx small{font-size:10.5px}
@@ -949,7 +959,7 @@ footer::before{content:"✦ ✦ ✦";display:block;margin:0 0 12px;font-size:8px
 }
 
 /* ── 2026-12-19 UI 위계 정리: 1단계 큰 분류 / 2단계 세부 카테고리 ── */
-.picker{margin:14px 16px 0;border:1.5px solid var(--hair);border-radius:18px;background:var(--card);overflow:hidden;
+.picker{margin:14px 16px 0;border:1px solid var(--soft-line);border-radius:22px;background:var(--card);overflow:hidden;
   box-shadow:0 2px 0 rgba(24,24,27,.05)}
 .pick-block{padding:12px 0 6px}
 .pick-theme{background:var(--soft)}
@@ -999,14 +1009,38 @@ main#secTop{border-top:0;margin-top:0}
   .curate-tags{margin:9px -11px 0;padding:0 11px 2px}
 }
 /* 섹션 사이 은은한 회색 구분 밴드 (네이버 스타일: 위아래 여백 + 두 줄 느낌) */
-.rule{height:8px;border:0;margin:8px 0;background:rgba(0,0,0,.045);
-  border-top:1px solid rgba(0,0,0,.08);border-bottom:1px solid rgba(0,0,0,.08)}
+.rule{height:8px;border:0;margin:14px 0;background:rgba(0,0,0,.045);
+  border-top:1px solid var(--soft-line);border-bottom:1px solid var(--soft-line)}
 .rule.hero-rule{background:rgba(255,255,255,.06);
   border-top-color:rgba(255,255,255,.09);border-bottom-color:rgba(255,255,255,.09)}
 @media (prefers-color-scheme:dark){
   .rule{background:rgba(255,255,255,.06);border-top-color:rgba(255,255,255,.09);border-bottom-color:rgba(255,255,255,.09)}
   .rule.hero-rule{background:rgba(255,255,255,.06);border-top-color:rgba(255,255,255,.09);border-bottom-color:rgba(255,255,255,.09)}
 }
+/* ── 히어로 배너 캐러셀 (터치 스와이프 + 자동 슬라이드) ── */
+.hero-carousel{position:relative;height:100%}
+.hero-track{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none}
+.hero-track::-webkit-scrollbar{display:none}
+.hero-slide{position:relative;flex:0 0 100%;min-width:100%;height:100%;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
+.hero-slide .hs-bg{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.hero-slide .scrim{position:absolute;inset:0;z-index:1}
+.hero-slide .shot-inner{z-index:2}
+.hero-slide .hero-sub{padding-right:56px}
+.hero-h{margin:6px 0 0;font-size:28px;font-weight:800;line-height:1.12;letter-spacing:-.03em;color:#FFFFFF;text-shadow:0 2px 14px rgba(12,10,8,.45)}
+@media (min-width:640px){.hero-h{font-size:38px}}
+.hero-cta + .hero-cta{margin-left:5px}
+.hero-ctrl{position:absolute;right:12px;bottom:12px;z-index:4;display:flex;align-items:center;gap:5px;padding:4px 6px;border-radius:999px;
+  background:rgba(10,16,12,.46);border:1px solid rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hero-arrow{display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;color:#FFE7A3;
+  font-size:15px;line-height:1;opacity:.92}
+.hero-arrow:active{background:rgba(255,231,163,.22)}
+.hero-dots{display:flex;align-items:center;gap:4px}
+.hero-dot{width:6px;height:6px;border-radius:50%;padding:0;background:rgba(255,255,255,.45);transition:width .2s,background .2s}
+.hero-dot.active{width:16px;border-radius:999px;background:#FFE7A3}
+.hero-count{font-size:10px;font-weight:700;color:#FFF2D2;letter-spacing:.02em;min-width:24px;text-align:center;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.hero-track{scroll-behavior:auto}}
 /* 카드 렌더 비용 절감: 화면 밖 카드는 그리지 않음 */
 .card{content-visibility:auto;contain-intrinsic-size:auto 320px}
 </style>
@@ -1015,20 +1049,67 @@ main#secTop{border-top:0;margin-top:0}
 <div class="wrap">
   <header class="hero" id="hero" data-hero="all">
     <div class="shot">
-      <div class="hero-imgs" aria-hidden="true">
-        <img class="hi hi-living" src="assets/hero-living.jpg" alt="">
-        <img class="hi hi-mealkit" src="assets/hero-mealkit.jpg" alt="">
-        <img class="hi hi-health" src="assets/hero-health.jpg" alt="">
-        <img class="hi hi-store" src="assets/store/hero-store.jpg" alt="">
-      </div>
-      <div class="scrim"></div>
-      <div class="xmas-lights" aria-hidden="true"></div>
-      <div class="shot-inner">
-        <p class="xmas-badge"><span class="xb-ic" aria-hidden="true">🎄</span>CHRISTMAS &amp; 2027<span class="xb-dot">·</span>연말·새해 준비 특집</p>
-        <p class="hero-latin" id="heroLatin">Dama Showroom · 2529 Picks</p>
-        <h1 id="heroH1">담아 쇼룸</h1>
-        <p class="hero-sub" id="heroSub">장난감·크리스마스·2027 다이어리,<br>연말·새해 준비 2529종을 담았어요</p>
-        <button type="button" class="hero-cta" id="heroCta">쇼룸 둘러보기</button>
+      <div class="hero-carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="담아 쇼룸 소개 배너">
+        <div class="hero-track" id="heroTrack">
+          <section class="hero-slide" data-slide="0" aria-label="1 / 4 · 크리스마스·연말 특집">
+            <img class="hs-bg" src="assets/hero-living.jpg" alt="" aria-hidden="true" fetchpriority="high">
+            <div class="scrim"></div>
+            <div class="shot-inner">
+              <p class="xmas-badge"><span class="xb-ic" aria-hidden="true">🎄</span>CHRISTMAS &amp; 2027<span class="xb-dot">·</span>연말·새해 준비 특집</p>
+              <p class="hero-latin">Dama Showroom · 2529 Picks</p>
+              <h1 class="hero-h">담아 쇼룸</h1>
+              <p class="hero-sub">크리스마스·장난감·2027 다이어리·연말 안주<br>연말·새해 준비 2529종을 담았어요</p>
+              <button type="button" class="hero-cta" data-hero-go="browse">쇼룸 둘러보기</button>
+            </div>
+          </section>
+          <section class="hero-slide" data-slide="1" aria-label="2 / 4 · 오늘의 특가·릴스 살림템">
+            <img class="hs-bg" src="assets/hero-health.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <div class="scrim"></div>
+            <div class="shot-inner">
+              <p class="xmas-badge"><span class="xb-ic" aria-hidden="true">🔥</span>오늘의 특가 · 릴스 살림템</p>
+              <p class="hero-latin">Hot Deals &amp; Living Reels</p>
+              <p class="hero-h">오늘의 특가 · 릴스 살림템</p>
+              <p class="hero-sub">리뷰·평점 4.5+ 검증 인기템만 모은 쇼룸 2529종</p>
+              <button type="button" class="hero-cta" data-hero-go="top">오늘의 특가</button>
+              <button type="button" class="hero-cta hero-cta-2" data-hero-go="reel">릴스 살림템</button>
+            </div>
+          </section>
+          <section class="hero-slide" data-slide="2" aria-label="3 / 4 · 밀키트·로켓프레시">
+            <img class="hs-bg" src="assets/hero-mealkit.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <div class="scrim"></div>
+            <div class="shot-inner">
+              <p class="xmas-badge"><span class="xb-ic" aria-hidden="true">🍲</span>밀키트 · 로켓프레시</p>
+              <p class="hero-latin">Meal Kit &amp; Rocket Fresh</p>
+              <p class="hero-h">밀키트 · 로켓프레시</p>
+              <p class="hero-sub">내일 새벽 도착 신선·간편식, 밀키트·로켓프레시 총 2529종</p>
+              <button type="button" class="hero-cta" data-hero-go="mealkit">밀키트·간편식</button>
+              <button type="button" class="hero-cta hero-cta-2" data-hero-go="kw" data-kw="로켓프레시">로켓프레시</button>
+            </div>
+          </section>
+          <section class="hero-slide" data-slide="3" aria-label="4 / 4 · 오픈 기념 이벤트">
+            <img class="hs-bg" src="assets/store/hero-store.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <div class="scrim"></div>
+            <div class="shot-inner">
+              <p class="xmas-badge"><span class="xb-ic" aria-hidden="true">🎁</span>오픈 기념 이벤트</p>
+              <p class="hero-latin">Open Launch Event</p>
+              <p class="hero-h">오픈 기념 이벤트</p>
+              <p class="hero-sub">배민·네이버페이·카카오페이 상품권 추첨 + 초대 사은품 증정</p>
+              <button type="button" class="hero-cta" data-hero-go="event">🎁 이벤트 보러가기</button>
+            </div>
+          </section>
+        </div>
+        <div class="xmas-lights" aria-hidden="true"></div>
+        <div class="hero-ctrl">
+          <button type="button" class="hero-arrow hero-prev" id="heroPrev" aria-label="이전 배너">‹</button>
+          <div class="hero-dots" id="heroDots" role="tablist" aria-label="배너 선택">
+            <button type="button" class="hero-dot active" data-slide="0" role="tab" aria-selected="true" aria-label="1번 배너"></button>
+            <button type="button" class="hero-dot" data-slide="1" role="tab" aria-selected="false" aria-label="2번 배너"></button>
+            <button type="button" class="hero-dot" data-slide="2" role="tab" aria-selected="false" aria-label="3번 배너"></button>
+            <button type="button" class="hero-dot" data-slide="3" role="tab" aria-selected="false" aria-label="4번 배너"></button>
+          </div>
+          <span class="hero-count" id="heroCount">1 / 4</span>
+          <button type="button" class="hero-arrow hero-next" id="heroNext" aria-label="다음 배너">›</button>
+        </div>
       </div>
       <button type="button" class="share-btn" id="shareBtn" data-share aria-label="쇼룸 링크 복사하기"><span class="sh-ic" aria-hidden="true">🔗</span><span class="sh-tx">쇼룸 링크 복사</span></button>
     </div>
@@ -3917,7 +3998,7 @@ main#secTop{border-top:0;margin-top:0}
   var themesEl=$('#themes'), tabsEl=$('#tabs')||document.createElement('nav'), hotEl=$('#hotChips'), ctrl=$('#controls');
   var crumbThemeEl=$('#crumbTheme'), crumbCatEl=$('#crumbCat');
   var emptyEl=$('#empty'), emptyTitle=$('#emptyTitle'), emptySub=$('#emptySub'), emptyChips=$('#emptyChips');
-  var heroEl=$('#hero'), heroLatin=$('#heroLatin'), heroSub=$('#heroSub'), taglineEl=$('#tagline'), heroCta=$('#heroCta');
+  var heroEl=$('#hero'), taglineEl=$('#tagline');
   var sortBtn=$('#sortBtn'), sortLabel=$('#sortLabel');
 
   var state={theme:'all',cat:'',sort:'asc',searching:false};
@@ -3927,8 +4008,6 @@ main#secTop{border-top:0;margin-top:0}
   function setHero(theme){
     heroEl.dataset.hero=theme;
     var H=CFG.hero[theme]||CFG.hero.all;
-    heroLatin.textContent=H.latin;
-    heroSub.innerHTML=H.sub;
     taglineEl.innerHTML=H.tagline;
   }
 
@@ -4279,12 +4358,73 @@ main#secTop{border-top:0;margin-top:0}
     renderView();
   });
 
-  if(heroCta){
-    heroCta.addEventListener('click',function(){
-      var t=$('#themes'); if(!t) return;
-      var y=t.getBoundingClientRect().top+window.pageYOffset-8;
-      window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+  /* ── 히어로 배너 캐러셀 (터치 스와이프 + 자동 4.5초) ── */
+  var heroCarousel=$('#heroCarousel'), heroTrack=$('#heroTrack'), heroCountEl=$('#heroCount');
+  var heroDotsEl=$('#heroDots'), heroPrev=$('#heroPrev'), heroNext=$('#heroNext');
+  var heroIdx=0, heroN=0, heroTimer=null, heroPaused=false;
+  function heroPaint(){
+    if(heroDotsEl){
+      $$('.hero-dot',heroDotsEl).forEach(function(d,i){
+        var on=i===heroIdx;
+        d.classList.toggle('active',on);
+        d.setAttribute('aria-selected',on?'true':'false');
+      });
+    }
+    if(heroCountEl) heroCountEl.textContent=(heroIdx+1)+' / '+(heroN||1);
+  }
+  function heroGo(i,smooth){
+    if(!heroTrack) return;
+    var n=heroN||1;
+    heroIdx=((i%n)+n)%n;
+    var x=heroIdx*heroTrack.clientWidth;
+    if(smooth===false) heroTrack.scrollLeft=x;
+    else if(heroTrack.scrollTo) heroTrack.scrollTo({left:x,behavior:'smooth'});
+    heroPaint();
+  }
+  function heroAuto(){
+    if(heroTimer){clearTimeout(heroTimer); heroTimer=null;}
+    if(!heroTrack || heroPaused) return;
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    heroTimer=setTimeout(function(){
+      if(!document.hidden) heroGo(heroIdx+1);
+      heroAuto();
+    },4500);
+  }
+  if(heroCarousel && heroTrack){
+    heroN=$$('.hero-slide',heroTrack).length;
+    heroTrack.addEventListener('scroll',function(){
+      var w=heroTrack.clientWidth||1;
+      var i=Math.round(heroTrack.scrollLeft/w);
+      if(i!==heroIdx && i>=0 && i<heroN){ heroIdx=i; heroPaint(); }
+    },{passive:true});
+    ['pointerdown','touchstart'].forEach(function(ev){
+      heroTrack.addEventListener(ev,function(){ heroPaused=true; if(heroTimer){clearTimeout(heroTimer);heroTimer=null;} },{passive:true});
     });
+    ['pointerup','pointercancel','touchend','touchcancel'].forEach(function(ev){
+      heroTrack.addEventListener(ev,function(){ heroPaused=false; heroAuto(); },{passive:true});
+    });
+    if(heroPrev) heroPrev.addEventListener('click',function(){ heroGo(heroIdx-1); heroAuto(); });
+    if(heroNext) heroNext.addEventListener('click',function(){ heroGo(heroIdx+1); heroAuto(); });
+    if(heroDotsEl) heroDotsEl.addEventListener('click',function(e){
+      var d=e.target.closest('.hero-dot'); if(!d) return;
+      heroGo(+d.dataset.slide); heroAuto();
+    });
+    heroCarousel.addEventListener('click',function(e){
+      var b=e.target.closest('[data-hero-go]'); if(!b) return;
+      var a=b.dataset.heroGo;
+      if(a==='browse'){
+        var t=$('#themes'); if(!t) return;
+        var y=t.getBoundingClientRect().top+window.pageYOffset-8;
+        window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+      }
+      else if(a==='top'){ selectTheme('all'); state.cat='top'; renderView(); ensureHeadVisible(); }
+      else if(a==='reel'){ selectTheme('living'); state.cat='reel'; renderView(); ensureHeadVisible(); }
+      else if(a==='mealkit'){ selectTheme('mealkit'); ensureHeadVisible(); }
+      else if(a==='event'){ openEvent(); }
+      else if(a==='kw'){ applyKeyword(b.dataset.kw||'로켓프레시'); }
+    });
+    heroPaint(); heroAuto();
+    window.addEventListener('resize',function(){ heroGo(heroIdx,false); });
   }
 
   window.addEventListener('scroll',function(){
