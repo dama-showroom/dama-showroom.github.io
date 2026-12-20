@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>
 /* 🕒 2026-12-21 낮/밤 자동 테마 — 첫 페인트 전에 즉시 적용(FOUC 없음): 낮 07:00~18:59=light · 밤 19:00~06:59=dark · 수동 선택(localStorage dama-theme-manual-v1) 우선 */
-(function(){try{var d=document.documentElement;var t=null;try{var m=localStorage.getItem("dama-theme-manual-v1");if(m==="light"||m==="dark")t=m;}catch(e){}if(!t){var h=(new Date()).getHours();t=(h>=7&&h<19)?"light":"dark";}d.setAttribute("data-theme",t);d.style.colorScheme=t;var mc=document.getElementById("themeColorMeta");if(mc)mc.setAttribute("content",t==="dark"?"#0D1411":"#F7F3E9");}catch(e){try{document.documentElement.setAttribute("data-theme","light");}catch(e2){}}})();
+(function(){try{var d=document.documentElement;var t=null;var h=(new Date()).getHours();var a=(h>=7&&h<19)?"light":"dark";try{var m=localStorage.getItem("dama-theme-manual-v1");if(m==="light"||m==="dark"){if(m===a){try{localStorage.removeItem("dama-theme-manual-v1");}catch(e0){}t=null;}else{t=m;}}}catch(e){}if(!t)t=a;d.setAttribute("data-theme",t);d.style.colorScheme=t;var mc=document.getElementById("themeColorMeta");if(mc)mc.setAttribute("content",t==="dark"?"#0D1411":"#F7F3E9");}catch(e){try{document.documentElement.setAttribute("data-theme","light");}catch(e2){}}})();
 </script>
 <title>🥬🧴✏️👶 담아 쇼룸 김치·샤인머스캣·주방세제·지우개·아기간식 | 비비고·종가 김치, 샤인머스캣·손질브로콜리·오이, 주방세제·섬유유연제·고무장갑·건전지, 지우개·단어장, 아기치즈·요구르트·유기농주스 | 살림·겨울 2354 · 밀키트·간편식 661 · 건강·다이어트·간식 305 (총 3320종) + 담백한곳간 직영특가 10종</title>
 <meta name="description" content="🥬🧴✏️👶 담아 쇼룸 — 비비고 썰은 배추김치·종가 맛김치·포기김치·곰곰 썰은 배추김치, 중화농협 상주 고당도 샤인머스캣·과일진심 샤인머스캣, 국내산 손질브로콜리·친환경 브로콜리, 아삭오이·취청오이, 순샘 구연산 주방세제·액츠 퍼펙트 실내건조 세탁세제·스너글 섬유유연제·에너자이저 맥스 AA 건전지·스카치브라이트 고무장갑·자연그램 과일채소 세척제, 스테들러·화랑·펜텔·투코비 지우개·투영 단어장·뮤니드 단어 암기장, 상하치즈 아기치즈·상하목장 요구르트·요미요미 유기농주스·빙그레 뽀로로 요구르트·서울우유 뽀로로 칼슘왕 치즈까지 36종을 새로 담았어요. 살림·겨울 2354종, 로켓프레시 신선식품 351종 포함 밀키트·간편식 661종, 건강·다이어트·간식 305종. 총 3320종의 상품과 담백한곳간 스마트스토어 직영특가 10종을 만나보세요.">
@@ -2716,6 +2716,12 @@ main#secTop{border-top:0;margin-top:0}
   function themeManual(){
     try{ var m=localStorage.getItem(THEME_KEY); return (m==='light'||m==='dark')?m:null; }catch(e){ return null; }
   }
+  /* 수동 선택이 지금 시간대의 자동 테마와 같아지면(예: 밤에 고른 라이트가 낮이 됨) 수동 표시를 지워 자동으로 복귀 */
+  function themeDropStaleManual(){
+    var m=themeManual();
+    if(m && m===themeAutoNow()){ try{ localStorage.removeItem(THEME_KEY); }catch(e){} return null; }
+    return m;
+  }
   function themePaintBtn(){
     if(!themeToggleBtn) return;
     var cur=document.documentElement.getAttribute('data-theme')||themeAutoNow();
@@ -2747,13 +2753,14 @@ main#secTop{border-top:0;margin-top:0}
       else { themeApply(nxt,nxt); showToast(nxt==='dark'?'🌙 밤 테마로 바꿨어요':'☀️ 낮 테마로 바꿨어요'); }
     });
   }
+  themeDropStaleManual();
   themePaintBtn();
   /* 자동 모드일 때 07시·19시가 지나면 자동 전환 · 수동 선택 중에는 유지 */
   setInterval(function(){
-    if(!themeManual()){ var a=themeAutoNow(); if(document.documentElement.getAttribute('data-theme')!==a) themeApply(a); }
+    if(!themeDropStaleManual()){ var a=themeAutoNow(); if(document.documentElement.getAttribute('data-theme')!==a) themeApply(a); else themePaintBtn(); }
   },60000);
   window.addEventListener('pageshow',function(){
-    if(!themeManual()){ var a=themeAutoNow(); if(document.documentElement.getAttribute('data-theme')!==a) themeApply(a); }
+    if(!themeDropStaleManual()){ var a=themeAutoNow(); if(document.documentElement.getAttribute('data-theme')!==a) themeApply(a); }
     themePaintBtn();
   });
 
