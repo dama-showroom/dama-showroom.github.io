@@ -14,6 +14,14 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<!-- 📲 PWA: 홈 화면에 쇼룸 추가 (2026-12-20) -->
+<meta name="theme-color" content="#14532D">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="담아 쇼룸">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#F7F3E9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0A1310" media="(prefers-color-scheme: dark)">
 <title>🎄🧸 담아 쇼룸 Christmas &amp; 2027 New Year | 동지 팥죽·장난감·크리스마스·2027 다이어리 | 살림·겨울 2316 · 밀키트·간편식 588 · 건강·다이어트·간식 257 (총 3161종) + 담백한곳간 직영특가 10종</title>
@@ -1111,6 +1119,43 @@ main#secTop{border-top:0;margin-top:0}
   .pills{margin:3px 14px 6px}
   .pills .store-mini{height:28px;margin:0;padding:0 11px;font-size:10.5px}
 }
+
+/* ══════════════════════════════════════════════════════════════
+   📲 2026-12-20 PWA — 이벤트 칸 안 '홈 화면에 쇼룸 추가' + 2단계 안내 모달
+   ══════════════════════════════════════════════════════════════ */
+.ev-pwa{border-color:#B9DCC7;background:linear-gradient(150deg,#EAF5EE 0%,var(--ev-card) 78%)}
+.ev-pwa-s{margin:5px 0 0;font-size:12px;line-height:1.6;color:var(--ev-ink2);letter-spacing:-.01em;word-break:keep-all}
+.ev-pwa-btn,.wc-pwa-btn{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;margin-top:9px;
+  min-height:42px;padding:8px 12px;border-radius:12px;border:2px solid #14532D;background:#14532D;color:#FFFFFF;
+  font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;text-align:center;cursor:pointer;
+  box-shadow:0 2px 0 rgba(20,83,45,.28);word-break:keep-all}
+.ev-pwa-btn:active,.wc-pwa-btn:active{background:#0F3D22;transform:translateY(1px)}
+.ev-pwa-note{margin:6px 0 0;font-size:10.5px;line-height:1.5;color:var(--ink3);letter-spacing:-.01em;word-break:keep-all;text-align:center}
+.wc-pwa{margin-top:7px;padding:8px 10px 9px;border-radius:12px}
+.wc-pwa .wc-body{margin:0}
+.wc-pwa-btn{min-height:38px;margin-top:7px;padding:6px 10px;font-size:12px}
+@media (min-width:640px){
+  .ev-pwa-btn,.wc-pwa-btn{font-size:13px}
+}
+@media (prefers-color-scheme:dark){
+  .ev-pwa{border-color:rgba(231,195,106,.45);background:linear-gradient(150deg,rgba(20,83,45,.42) 0%,var(--ev-card) 78%)}
+  .ev-pwa-btn,.wc-pwa-btn{border-color:#E7C36A;background:rgba(231,195,106,.2);color:#F7EBD5;box-shadow:none}
+  .ev-pwa-btn:active,.wc-pwa-btn:active{background:rgba(231,195,106,.32)}
+}
+/* 2단계 안내 모달 */
+.pwa-modal{z-index:110}
+.pwa-sheet{max-width:430px}
+.pwa-steps{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pwa-steps li{display:flex;gap:10px;align-items:flex-start;padding:10px 11px;border:1px solid var(--ev-bd);border-radius:14px;background:var(--ev-card)}
+.pwa-num{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#14532D;color:#FFFFFF;font-size:12px;font-weight:800}
+.pwa-steps b{display:block;font-size:13px;font-weight:800;line-height:1.4;letter-spacing:-.02em;color:var(--ev-ink)}
+.pwa-steps p{margin:3px 0 0;font-size:11.5px;line-height:1.55;color:var(--ev-ink2);letter-spacing:-.01em;word-break:keep-all}
+.pwa-share{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:20px;padding:0 5px;margin:0 2px;border-radius:6px;background:#14532D;color:#FFFFFF;font-size:11px;font-weight:800;vertical-align:1px}
+.pwa-guide-note{margin:9px 0 0;font-size:10.5px;line-height:1.55;color:var(--ink3);text-align:center;word-break:keep-all}
+@media (prefers-color-scheme:dark){
+  .pwa-num,.pwa-share{background:#E7C36A;color:#14261B}
+  .pwa-steps li{border-color:var(--ev-bd);background:var(--ev-card)}
+}
 </style>
 </head>
 <body data-view="all" data-theme="all" data-share-url="https://dama-showroom.github.io">
@@ -1312,6 +1357,12 @@ main#secTop{border-top:0;margin-top:0}
         <p class="wc-body">쇼룸에서 물건 구매 후 블로그에 <b>#내돈내산 #담아 #담아쇼룸 #담백한곳간 #추천템</b> 태그 <b>5개 이상</b> 달고 후기 작성 + <b>@dama_harunote</b> DM/링크 공유 → <b>동일하게 경품 추첨 응모</b>!</p>
       </section>
 
+      <section class="ev-card wc-pwa" id="wcPwaCard" aria-label="홈 화면에 쇼룸 추가">
+        <span class="ev-kick wc-kick">📲 앱처럼 한눈에 보기 · 홈 화면 추가</span>
+        <p class="wc-body">홈 화면에 <b>담아 쇼룸</b> 바로가기를 저장하면 앱처럼 한 번에 열려요.</p>
+        <button type="button" class="wc-pwa-btn" data-pwa-install>📲 홈 화면에 쇼룸 추가 (앱처럼 한눈에 보기)</button>
+      </section>
+
       <div class="wc-actions">
         <button type="button" class="wc-btn wc-today" id="wcHideToday">오늘 하루 안 보기</button>
         <button type="button" class="wc-btn wc-week" id="wcHideWeek">일주일 동안 안 보기</button>
@@ -1396,7 +1447,31 @@ main#secTop{border-top:0;margin-top:0}
         <p class="att-note">출석 기록은 현재 브라우저에 저장됩니다.</p>
       </section>
 
+      <section class="ev-card ev-pwa" id="pwaCard" aria-labelledby="pwaTitle">
+        <span class="ev-kick">📲 앱처럼 한눈에 보기 · 홈 화면 추가</span>
+        <h3 id="pwaTitle">📲 홈 화면에 쇼룸 추가</h3>
+        <p class="ev-pwa-s">바탕화면에 바로가기를 저장하면 앱처럼 한 번에 열려요. QR로 다시 찾지 않아도 돼요.</p>
+        <button type="button" class="ev-pwa-btn" data-pwa-install>📲 홈 화면에 쇼룸 추가 (앱처럼 한눈에 보기)</button>
+        <p class="ev-pwa-note">아이폰은 하단 공유 버튼(□↑) → '홈 화면에 추가' 순서로 누르면 돼요.</p>
+      </section>
+
       <p class="evm-note">이벤트 내용과 기간은 사정에 따라 바뀔 수 있어요.</p>
+    </div>
+  </div>
+
+  <div class="ev-modal pwa-modal" id="pwaGuideModal" hidden role="dialog" aria-modal="true" aria-labelledby="pwaGuideTitle">
+    <div class="ev-backdrop" data-pwa-close></div>
+    <div class="ev-sheet pwa-sheet" role="document">
+      <button type="button" class="evm-x" id="pwaGuideX" data-pwa-close aria-label="홈 화면 추가 안내 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
+      <p class="evm-kick">📲 Add to Home Screen</p>
+      <h2 id="pwaGuideTitle">홈 화면에 쇼룸 추가</h2>
+      <p class="evm-lead">두 단계면 돼요. 바탕화면에 담아 쇼룸 아이콘이 생겨요.</p>
+      <ol class="pwa-steps">
+        <li><span class="pwa-num" aria-hidden="true">1</span><div><b>하단 공유 버튼 <span class="pwa-share" aria-hidden="true">□↑</span> 누르기</b><p>아이폰 사파리는 화면 아래 가운데 공유 버튼이에요.</p></div></li>
+        <li><span class="pwa-num" aria-hidden="true">2</span><div><b>'홈 화면에 추가' 누르기</b><p>목록에서 '홈 화면에 추가'를 누르고 '추가'를 누르면 끝!</p></div></li>
+      </ol>
+      <p class="pwa-guide-note" id="pwaGuideNote">안드로이드 크롬은 오른쪽 위 ⋮ 메뉴 → '홈 화면에 추가' 또는 '앱 설치', PC는 주소창 오른쪽 설치 아이콘을 눌러도 돼요.</p>
+      <button type="button" class="wc-close" data-pwa-close>확인</button>
     </div>
   </div>
 
@@ -2111,7 +2186,7 @@ main#secTop{border-top:0;margin-top:0}
       if(e.target.closest('[data-ev-close]')){ e.preventDefault(); closeEvent(); }
     });
     document.addEventListener('keydown',function(e){
-      if(evModal.hidden) return;
+      if(evModal.hidden || ($('#pwaGuideModal') && !$('#pwaGuideModal').hidden)) return;
       if(e.key==='Escape'){ e.preventDefault(); closeEvent(); return; }
       if(e.key==='Tab'){
         var f=$$('button, a[href]',evModal).filter(function(x){return x.offsetParent!==null;});
@@ -2159,7 +2234,7 @@ main#secTop{border-top:0;margin-top:0}
       if(t.closest('#wcClose')||t.closest('#wcX')||t.closest('[data-wc-close]')){ e.preventDefault(); wcCloseFn(); }
     });
     document.addEventListener('keydown',function(e){
-      if(wcModal.hidden) return;
+      if(wcModal.hidden || ($('#pwaGuideModal') && !$('#pwaGuideModal').hidden)) return;
       if(e.key==='Escape'){ e.preventDefault(); wcCloseFn(); return; }
       if(e.key==='Tab'){
         var f=$$('button, a[href]',wcModal).filter(function(x){return x.offsetParent!==null;});
@@ -2338,6 +2413,104 @@ main#secTop{border-top:0;margin-top:0}
       }
       host.innerHTML=html;
     }catch(e){}
+  })();
+
+  /* ── 📲 PWA: 이벤트 칸의 '홈 화면에 쇼룸 추가' (beforeinstallprompt + 2단계 안내 모달) ── */
+  (function pwaInit(){
+    var deferred=null;
+    var guide=$('#pwaGuideModal'), guideLastFocus=null;
+    var isStandalone=false;
+    try{
+      isStandalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+    }catch(e){}
+    function pwaHideCards(){ $$('.ev-pwa, .wc-pwa').forEach(function(el){ el.hidden=true; }); }
+    function anyModalOpen(){
+      var em=$('#eventModal'), wm=$('#welcomeModal');
+      return !!((em&&!em.hidden)||(wm&&!wm.hidden)||(guide&&!guide.hidden));
+    }
+    function openGuide(){
+      if(!guide||!guide.hidden) return;
+      guideLastFocus=document.activeElement;
+      guide.hidden=false;
+      document.body.classList.add('ev-open');
+      var note=$('#pwaGuideNote');
+      if(note){
+        var ua=navigator.userAgent||'';
+        if(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)){
+          note.textContent='아이폰 사파리 기준 안내예요. 홈 화면에 추가한 뒤에는 앱 아이콘을 눌러 바로 열 수 있어요.';
+        }else if(/Android/i.test(ua)){
+          note.textContent='안드로이드 크롬은 오른쪽 위 ⋮ 메뉴 → \'홈 화면에 추가\' 또는 \'앱 설치\'를 눌러도 돼요.';
+        }else{
+          note.textContent='PC 크롬·엣지는 주소창 오른쪽 설치 아이콘을 눌러도 설치할 수 있어요.';
+        }
+      }
+      var b=$('#pwaGuideX');
+      if(b&&b.focus) b.focus();
+    }
+    function closeGuide(){
+      if(!guide||guide.hidden) return;
+      guide.hidden=true;
+      if(!anyModalOpen()) document.body.classList.remove('ev-open');
+      if(guideLastFocus&&guideLastFocus.focus) guideLastFocus.focus();
+    }
+    if(guide){
+      guide.addEventListener('click',function(e){
+        if(e.target.closest('[data-pwa-close]')){ e.preventDefault(); closeGuide(); }
+      });
+      document.addEventListener('keydown',function(e){
+        if(guide.hidden) return;
+        if(e.key==='Escape'){ e.preventDefault(); closeGuide(); return; }
+        if(e.key==='Tab'){
+          var f=$$('button, a[href]',guide).filter(function(x){return x.offsetParent!==null;});
+          if(!f.length) return;
+          var first=f[0], last=f[f.length-1];
+          if(e.shiftKey&&document.activeElement===first){ e.preventDefault(); last.focus(); }
+          else if(!e.shiftKey&&document.activeElement===last){ e.preventDefault(); first.focus(); }
+        }
+      });
+    }
+    if(isStandalone) pwaHideCards();
+    window.addEventListener('beforeinstallprompt',function(e){
+      e.preventDefault();
+      deferred=e;
+      isStandalone=false;
+      document.documentElement.classList.add('pwa-ready');
+    });
+    window.addEventListener('appinstalled',function(){
+      deferred=null;
+      pwaHideCards();
+      showToast('📲 홈 화면에 쇼룸이 추가되었어요!');
+    });
+    $$('[data-pwa-install]').forEach(function(btn){
+      btn.addEventListener('click',function(e){
+        e.preventDefault();
+        if(deferred&&typeof deferred.prompt==='function'){
+          var ev0=deferred;
+          deferred=null;
+          try{
+            ev0.prompt();
+            if(ev0.userChoice&&ev0.userChoice.then){
+              ev0.userChoice.then(function(choice){
+                if(choice&&choice.outcome==='accepted'){
+                  pwaHideCards();
+                  showToast('📲 홈 화면에 쇼룸이 추가되었어요!');
+                  var em=$('#eventModal'); if(em&&!em.hidden) closeEvent();
+                  var wm=$('#welcomeModal'); if(wm&&!wm.hidden) wcCloseFn();
+                }
+              });
+            }
+          }catch(err){ openGuide(); }
+          return;
+        }
+        openGuide();
+      });
+    });
+    /* 서비스워커 등록 — 최신 상품·할인가를 항상 네트워크에서 받도록 네트워크 우선 SW */
+    if('serviceWorker' in navigator){
+      window.addEventListener('load',function(){
+        navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){});
+      });
+    }
   })();
 
   /* 시작: 전체 3161종 (가격 낮은 순) */
