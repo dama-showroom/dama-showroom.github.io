@@ -1185,6 +1185,9 @@ main#secTop{border-top:0;margin-top:0}
   .pwa-top-btn .ptb-short{display:none}
 }
 @media (prefers-reduced-motion:reduce){.toast{transition:none}.share-btn{transition:none}.pwa-top-btn{transition:none}}
+/* 📲 2026-12-20 QR 보완: beforeinstallprompt 최대 2.5초 대기 중 버튼 표시 */
+.pwa-waiting{cursor:progress;opacity:.92}
+.ev-pwa-btn.pwa-waiting,.wc-pwa-btn.pwa-waiting,.pwa-top-btn.pwa-waiting{pointer-events:none}
 </style>
 </head>
 <body data-view="all" data-theme="all" data-share-url="https://dama-showroom.github.io">
@@ -2464,24 +2467,42 @@ main#secTop{border-top:0;margin-top:0}
       var em=$('#eventModal'), wm=$('#welcomeModal');
       return !!((em&&!em.hidden)||(wm&&!wm.hidden)||(guide&&!guide.hidden));
     }
+    /* 인앱·QR WebView 감지 (2026-12-20 보완): 카톡·인스타·네이버·페이스북·라인·다음·밴드·토스·웨일·카카오스토리·스레드
+       + Android WebView 표준 토큰(wv). 일반 Android Chrome·SamsungBrowser는 wv 토큰이 없어 인앱으로 잡히지 않는다. */
+    var INAPP_TOKENS=[
+      [/KAKAOTALK/i,'카카오톡'],
+      [/KAKAOSTORY/i,'카카오스토리'],
+      [/Instagram/i,'인스타그램'],
+      [/Threads/i,'스레드'],
+      [/FBAN|FBAV|FB_IAB/i,'페이스북'],
+      [/Line/i,'라인'],
+      [/DaumApps/i,'다음'],
+      [/\bBand\b|bandapp|NAVER[_ ]?Band/i,'밴드'],
+      [/\bToss\b/i,'토스'],
+      [/\bWhale\b/i,'웨일'],
+      [/NAVER/i,'네이버']
+    ];
+    function detectInApp(ua){
+      if(/SamsungBrowser\//i.test(ua)) return {inApp:false,name:''};
+      for(var i=0;i<INAPP_TOKENS.length;i++){ if(INAPP_TOKENS[i][0].test(ua)) return {inApp:true,name:INAPP_TOKENS[i][1]}; }
+      if(/(?:^|[;(\s])wv\b/i.test(ua)) return {inApp:true,name:''};
+      return {inApp:false,name:''};
+    }
     /* 기기·브라우저별 안내 (2026-12-20): 안드로이드 인앱 / 안드로이드 / 아이폰 인앱 / 아이폰 사파리 / PC */
     function pwaGuideCase(){
       var ua=navigator.userAgent||'';
       var iOS=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
       var android=/Android/i.test(ua);
-      var inAppRe=/KAKAOTALK|Instagram|NAVER|FBAN|FBAV|Line|DaumApps/i;
-      var appName='';
-      if(/KAKAOTALK/i.test(ua)) appName='카카오톡';
-      else if(/Instagram/i.test(ua)) appName='인스타그램';
-      else if(/NAVER/i.test(ua)) appName='네이버';
-      else if(/FBAN|FBAV/i.test(ua)) appName='페이스북';
-      else if(/Line/i.test(ua)) appName='라인';
-      else if(/DaumApps/i.test(ua)) appName='다음';
-      var inApp=inAppRe.test(ua);
+      var inAppInfo=detectInApp(ua);
+      var inApp=inAppInfo.inApp, appName=inAppInfo.name;
+      var named=!!appName&&appName!=='카카오톡'&&appName!=='인스타그램';
+      var inAppTitle=named?(appName+' 안에서는 바로 추가가 안 돼요'):(appName?'카톡·인스타 안에서는 바로 추가가 안 돼요':'지금 보는 앱 안에서는 바로 추가가 안 돼요');
+      var inAppCardNote=named?(appName+' 안에서는 크롬으로 열어야 홈 화면에 추가돼요.'):(appName?'카톡·인스타 안에서는 크롬으로 열어야 홈 화면에 추가돼요.':'지금 보는 앱에서는 크롬으로 열어야 홈 화면에 추가돼요.');
+      var inAppIosCardNote=named?(appName+' 안에서는 사파리로 연 뒤 추가해야 해요.'):(appName?'카톡·인스타 안에서는 사파리로 연 뒤 추가해야 해요.':'지금 보는 앱에서는 사파리로 연 뒤 추가해야 해요.');
       var SH='<span class="pwa-share" aria-hidden="true">□↑</span>';
       var where=appName?'지금 '+appName+' 안에서 보고 있어요. ':'';
       if(android&&inApp) return {
-        key:'android-inapp', title:'카톡·인스타 안에서는 바로 추가가 안 돼요',
+        key:'android-inapp', title:inAppTitle,
         lead:where+'크롬으로 열면 홈 화면에 추가할 수 있어요.',
         chrome:true,
         steps:[
@@ -2489,7 +2510,7 @@ main#secTop{border-top:0;margin-top:0}
           {b:"크롬에서 '홈 화면에 추가' 또는 '앱 설치' 누르기", p:"크롬 오른쪽 위 ⋮ 메뉴 → '홈 화면에 추가' 또는 '앱 설치'를 누르면 끝!"}
         ],
         note:'크롬 앱이 없다면 플레이스토어에서 Chrome을 설치해 주세요.',
-        cardNote:'카톡·인스타 안에서는 크롬으로 열어야 홈 화면에 추가돼요.'
+        cardNote:inAppCardNote
       };
       if(android) return {
         key:'android', title:'홈 화면에 쇼룸 추가',
@@ -2503,7 +2524,7 @@ main#secTop{border-top:0;margin-top:0}
         cardNote:"⋮ 메뉴 → '홈 화면에 추가' 또는 '앱 설치'를 누르면 돼요."
       };
       if(iOS&&inApp) return {
-        key:'ios-inapp', title:'카톡·인스타 안에서는 바로 추가가 안 돼요',
+        key:'ios-inapp', title:inAppTitle,
         lead:where+'사파리로 열어야 홈 화면에 추가할 수 있어요.',
         chrome:false,
         steps:[
@@ -2511,7 +2532,7 @@ main#secTop{border-top:0;margin-top:0}
           {b:"사파리 하단 "+SH+"(공유) → '홈 화면에 추가' 누르기", p:"'추가'를 누르면 홈 화면에 담아 쇼룸 아이콘이 생겨요."}
         ],
         note:'아이폰은 사파리에서만 홈 화면에 추가할 수 있어요.',
-        cardNote:'카톡·인스타 안에서는 사파리로 연 뒤 추가해야 해요.'
+        cardNote:inAppIosCardNote
       };
       if(iOS) return {
         key:'ios', title:'홈 화면에 쇼룸 추가',
@@ -2584,36 +2605,83 @@ main#secTop{border-top:0;margin-top:0}
       });
     }
     if(isStandalone) pwaHideCards();
+    /* beforeinstallprompt 지연 대기 (2026-12-20 보완): 페이지 열자마자 눌렀는데 이벤트가 아직 안 왔으면 최대 2.5초 기다렸다가
+       오면 즉시 네이티브 설치 창(prompt), 끝내 안 오면 #pwaGuideModal을 연다. (인앱·아이폰은 이벤트가 없으므로 바로 안내 모달) */
+    var BIP_WAIT_MS=2500;
+    var installWait=null;
+    function runPrompt(){
+      if(!deferred||typeof deferred.prompt!=='function') return false;
+      var ev0=deferred;
+      deferred=null;
+      try{
+        ev0.prompt();
+        if(ev0.userChoice&&ev0.userChoice.then){
+          ev0.userChoice.then(function(choice){
+            if(choice&&choice.outcome==='accepted'){
+              pwaHideCards();
+              showToast('📲 홈 화면에 쇼룸이 추가되었어요!');
+              var em=$('#eventModal'); if(em&&!em.hidden) closeEvent();
+              var wm=$('#welcomeModal'); if(wm&&!wm.hidden) wcCloseFn();
+            }
+          });
+        }
+        return true;
+      }catch(err){ return false; }
+    }
+    function setWaitState(btn,on){
+      if(!btn) return;
+      if(on){
+        if(btn.__pwaOrig==null) btn.__pwaOrig=btn.innerHTML;
+        btn.classList.add('pwa-waiting');
+        btn.setAttribute('aria-busy','true');
+        btn.innerHTML='<span aria-hidden="true">⏳</span> 설치 창 여는 중...';
+      }else{
+        btn.classList.remove('pwa-waiting');
+        btn.removeAttribute('aria-busy');
+        if(btn.__pwaOrig!=null){ btn.innerHTML=btn.__pwaOrig; btn.__pwaOrig=null; }
+      }
+    }
+    function finishWait(){
+      if(!installWait) return null;
+      var w=installWait;
+      installWait=null;
+      clearTimeout(w.timer);
+      setWaitState(w.btn,false);
+      return w;
+    }
     window.addEventListener('beforeinstallprompt',function(e){
       e.preventDefault();
       deferred=e;
       isStandalone=false;
       document.documentElement.classList.add('pwa-ready');
+      if(installWait){
+        finishWait();
+        if(!runPrompt()) openGuide();
+      }
     });
     window.addEventListener('appinstalled',function(){
       deferred=null;
+      if(installWait) finishWait();
       pwaHideCards();
       showToast('📲 홈 화면에 쇼룸이 추가되었어요!');
     });
     $$('[data-pwa-install]').forEach(function(btn){
       btn.addEventListener('click',function(e){
         e.preventDefault();
+        if(installWait) return;
         if(deferred&&typeof deferred.prompt==='function'){
-          var ev0=deferred;
-          deferred=null;
-          try{
-            ev0.prompt();
-            if(ev0.userChoice&&ev0.userChoice.then){
-              ev0.userChoice.then(function(choice){
-                if(choice&&choice.outcome==='accepted'){
-                  pwaHideCards();
-                  showToast('📲 홈 화면에 쇼룸이 추가되었어요!');
-                  var em=$('#eventModal'); if(em&&!em.hidden) closeEvent();
-                  var wm=$('#welcomeModal'); if(wm&&!wm.hidden) wcCloseFn();
-                }
-              });
-            }
-          }catch(err){ openGuide(); }
+          if(!runPrompt()) openGuide();
+          return;
+        }
+        var c=pwaGuideCase();
+        if(c.key==='android'||c.key==='pc'){
+          installWait={btn:btn,timer:null};
+          setWaitState(btn,true);
+          installWait.timer=setTimeout(function(){
+            if(!installWait) return;
+            finishWait();
+            if(!runPrompt()) openGuide();
+          },BIP_WAIT_MS);
           return;
         }
         openGuide();
