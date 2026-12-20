@@ -2669,12 +2669,13 @@ main#secTop{border-top:0;margin-top:0}
       btn.addEventListener('click',function(e){
         e.preventDefault();
         if(installWait) return;
-        if(deferred&&typeof deferred.prompt==='function'){
-          if(!runPrompt()) openGuide();
-          return;
-        }
         var c=pwaGuideCase();
+        /* 네이티브 설치(beforeinstallprompt)는 안드로이드 일반 브라우저·PC 크롬/엣지에서만. 인앱(QR WebView·카톡 등)·아이폰은 바로 안내 모달 */
         if(c.key==='android'||c.key==='pc'){
+          if(deferred&&typeof deferred.prompt==='function'){
+            if(!runPrompt()) openGuide();
+            return;
+          }
           installWait={btn:btn,timer:null};
           setWaitState(btn,true);
           installWait.timer=setTimeout(function(){
