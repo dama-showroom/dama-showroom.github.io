@@ -13,17 +13,16 @@
 </script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <!-- 📲 PWA: 홈 화면에 쇼룸 추가 (2026-12-20) -->
-<meta name="theme-color" content="#14532D">
+<meta name="theme-color" content="#0D1411">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="담아 쇼룸">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#F7F3E9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0A1310" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0D1411">
 <title>🥬🧴✏️👶 담아 쇼룸 김치·샤인머스캣·주방세제·지우개·아기간식 | 비비고·종가 김치, 샤인머스캣·손질브로콜리·오이, 주방세제·섬유유연제·고무장갑·건전지, 지우개·단어장, 아기치즈·요구르트·유기농주스 | 살림·겨울 2354 · 밀키트·간편식 661 · 건강·다이어트·간식 305 (총 3320종) + 담백한곳간 직영특가 10종</title>
 <meta name="description" content="🥬🧴✏️👶 담아 쇼룸 — 비비고 썰은 배추김치·종가 맛김치·포기김치·곰곰 썰은 배추김치, 중화농협 상주 고당도 샤인머스캣·과일진심 샤인머스캣, 국내산 손질브로콜리·친환경 브로콜리, 아삭오이·취청오이, 순샘 구연산 주방세제·액츠 퍼펙트 실내건조 세탁세제·스너글 섬유유연제·에너자이저 맥스 AA 건전지·스카치브라이트 고무장갑·자연그램 과일채소 세척제, 스테들러·화랑·펜텔·투코비 지우개·투영 단어장·뮤니드 단어 암기장, 상하치즈 아기치즈·상하목장 요구르트·요미요미 유기농주스·빙그레 뽀로로 요구르트·서울우유 뽀로로 칼슘왕 치즈까지 36종을 새로 담았어요. 살림·겨울 2354종, 로켓프레시 신선식품 351종 포함 밀키트·간편식 661종, 건강·다이어트·간식 305종. 총 3320종의 상품과 담백한곳간 스마트스토어 직영특가 10종을 만나보세요.">
 <link rel="canonical" href="https://dama-showroom.github.io/">
@@ -35,11 +34,12 @@
 <meta property="og:image" content="https://dama-showroom.github.io/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2715%27%20fill%3D%27%2318181B%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2745%27%20font-size%3D%2736%27%20font-weight%3D%27800%27%20text-anchor%3D%27middle%27%20fill%3D%27%23FAFAFA%27%20font-family%3D%27Pretendard%2Csans-serif%27%3E%EB%8B%B4%3C/text%3E%3C/svg%3E">
-<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+<style>/* 2026-12-20 🌙 담아 쇼룸 다크 테마 기본 적용 — prefers-color-scheme 과 무관하게 딥 다크 그린/차콜 테마로 항상 표시 */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none !important}
 html{scroll-behavior:smooth;scroll-padding-top:150px}
 :root{
-  color-scheme:light dark;
+  color-scheme:dark;
   --bg:#F6F6F4;--card:#FFFFFF;--ink:#18181B;--ink2:#52525B;--ink3:#71717A;
   --hair:#E5E5E2;--hair2:#EFEFEC;--soft:#F4F4F5;--ctrl:rgba(246,246,244,.95);
   --char:#18181B;--char-fg:#FAFAFA;--mark-bg:#E4E4E7;--ship:#15803D;
@@ -47,14 +47,12 @@ html{scroll-behavior:smooth;scroll-padding-top:150px}
   --font:Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --soft-line:rgba(0,0,0,.08);
 }
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#101012;--card:#1A1A1D;--ink:#F4F4F5;--ink2:#D4D4D8;--ink3:#A1A1AA;
-    --hair:#2A2A2E;--hair2:#232327;--soft:#232327;--ctrl:rgba(16,16,18,.95);
-    --char:#F4F4F5;--char-fg:#18181B;--mark-bg:#3F3F46;--ship:#4ADE80;
-    --shadow:0 1px 2px rgba(0,0,0,.32),0 8px 22px rgba(0,0,0,.28);
-    --soft-line:rgba(255,255,255,.09);
-  }
+:root{
+  --bg:#101012;--card:#1A1A1D;--ink:#F4F4F5;--ink2:#D4D4D8;--ink3:#A1A1AA;
+  --hair:#2A2A2E;--hair2:#232327;--soft:#232327;--ctrl:rgba(16,16,18,.95);
+  --char:#F4F4F5;--char-fg:#18181B;--mark-bg:#3F3F46;--ship:#4ADE80;
+  --shadow:0 1px 2px rgba(0,0,0,.32),0 8px 22px rgba(0,0,0,.28);
+  --soft-line:rgba(255,255,255,.09);
 }
 html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.45;
@@ -116,7 +114,7 @@ mark{background:var(--mark-bg);color:var(--ink);font-weight:800;padding:0 1px;bo
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:box-shadow .2s}
 .controls{border-bottom:1px solid rgba(0,0,0,.08);box-shadow:0 6px 18px rgba(24,24,27,.06)}
 .controls.stuck{box-shadow:0 1px 0 rgba(0,0,0,.08),0 14px 30px rgba(24,24,27,.18)}
-@media (prefers-color-scheme:dark){.controls{border-bottom-color:rgba(255,255,255,.09)}}
+.controls{border-bottom-color:rgba(255,255,255,.09)}
 .crumb{display:flex;align-items:center;gap:5px;margin:8px -16px 0;padding:7px 16px 1px;font-size:11.5px;letter-spacing:-.01em;color:var(--ink2);
   border-top:1px dashed var(--hair)}
 .crumb .cr-k{font-size:11px;line-height:1;opacity:.9}
@@ -142,15 +140,14 @@ mark{background:var(--mark-bg);color:var(--ink);font-weight:800;padding:0 1px;bo
 .clear{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   background:var(--soft);color:var(--ink2)}
 .clear svg{width:12px;height:12px}
-@media (prefers-color-scheme:dark){
-  .search-box{background:#1A1A1D;border-color:#F4F4F5;box-shadow:0 4px 0 -1px rgba(0,0,0,.55),0 12px 24px rgba(0,0,0,.5)}
-  .search-box:focus-within{border-color:#FB923C;box-shadow:0 0 0 4px rgba(251,146,60,.3),0 12px 24px rgba(0,0,0,.5)}
-  .search-box .ico-wrap{background:#F97316;color:#1A1208}
-  .search-box input{color:#F4F4F5}
-  .search-box input::placeholder{color:#D4D4D8}
-  .search-btn{background:#F97316;color:#1A1208;box-shadow:0 2px 10px rgba(249,115,22,.4)}
-  .search-btn:active{background:#FB923C}
-}
+.search-box{background:#1A1A1D;border-color:#F4F4F5;box-shadow:0 4px 0 -1px rgba(0,0,0,.55),0 12px 24px rgba(0,0,0,.5)}
+.search-box:focus-within{border-color:#FB923C;box-shadow:0 0 0 4px rgba(251,146,60,.3),0 12px 24px rgba(0,0,0,.5)}
+.search-box .ico-wrap{background:#F97316;color:#1A1208}
+.search-box input{color:#F4F4F5}
+.search-box input::placeholder{color:#D4D4D8}
+.search-btn{background:#F97316;color:#1A1208;box-shadow:0 2px 10px rgba(249,115,22,.4)}
+.search-btn:active{background:#FB923C}
+
 
 .hot{display:flex;align-items:center;gap:6px;overflow-x:auto;margin:9px -16px 0;padding:0 16px 1px;
   scrollbar-width:none;-webkit-overflow-scrolling:touch;
@@ -260,7 +257,7 @@ body[data-view="all"] .tcat,body[data-view="search"] .tcat{display:block}
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);white-space:nowrap}
 .pick .st{display:none}
 .card.pick-card{border-color:#D4D4D8}
-@media (prefers-color-scheme:dark){.card.pick-card{border-color:#3F3F46}}
+.card.pick-card{border-color:#3F3F46}
 
 /* ── 구분 라벨 (대표 추천 / 전체) ── */
 .sep{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:10px 2px 2px;min-width:0}
@@ -409,10 +406,9 @@ footer{padding:22px 22px calc(32px + env(safe-area-inset-bottom));text-align:cen
 /* ── 오픈 기념 이벤트 배너 · 모달 (2026-12-18 추가) ── */
 :root{--ev-bg1:#FCF6EA;--ev-bg2:#F3E6D0;--ev-bd:#E8D8BC;--ev-ink:#3A2D20;--ev-ink2:#75634E;--ev-acc:#A9712F;
   --ev-card:#FFFDF8;--ev-hi-bg:#3A2D20;--ev-hi-fg:#FFF6E6;--ev-ico:#F1DFC1}
-@media (prefers-color-scheme:dark){
-  :root{--ev-bg1:#2A2219;--ev-bg2:#1F1A14;--ev-bd:#44382A;--ev-ink:#F4E7D1;--ev-ink2:#C2B199;--ev-acc:#E0B57A;
-    --ev-card:#1D1813;--ev-hi-bg:#F1E1C6;--ev-hi-fg:#2A2016;--ev-ico:#3B2F22}
-}
+:root{--ev-bg1:#2A2219;--ev-bg2:#1F1A14;--ev-bd:#44382A;--ev-ink:#F4E7D1;--ev-ink2:#C2B199;--ev-acc:#E0B57A;
+  --ev-card:#1D1813;--ev-hi-bg:#F1E1C6;--ev-hi-fg:#2A2016;--ev-ico:#3B2F22}
+
 .event-banner{display:flex;align-items:center;gap:11px;width:calc(100% - 28px);margin:12px 14px 0;padding:11px 12px;
   border:1px solid var(--soft-line);border-radius:22px;text-align:left;color:var(--ev-ink);
   background:linear-gradient(135deg,var(--ev-bg1) 0%,var(--ev-bg2) 100%);
@@ -472,9 +468,8 @@ body.ev-open{overflow:hidden}
    2026-12-18 3종 업그레이드 — ① 담백한곳간 직영특가 ② 공식 채널 링크 ③ 링크 복사·공유
    ══════════════════════════════════════════════════════════════ */
 :root{--st-bg:#FFF4E6;--st-bg2:#FFE8CF;--st-bd:#FFD6AA;--st-ink:#7C2D12;--st-acc:#EA580C;--st-acc2:#C2410C;--st-soft:#FEE9D7}
-@media (prefers-color-scheme:dark){
-  :root{--st-bg:#2A1D12;--st-bg2:#332415;--st-bd:#5A3A1F;--st-ink:#FFE4C7;--st-acc:#FB923C;--st-acc2:#F97316;--st-soft:#3A2817}
-}
+:root{--st-bg:#2A1D12;--st-bg2:#332415;--st-bd:#5A3A1F;--st-ink:#FFE4C7;--st-acc:#FB923C;--st-acc2:#F97316;--st-soft:#3A2817}
+
 
 /* ── 히어로: 직영특가 전용 이미지 + 링크 복사 버튼 ── */
 .hero[data-hero="all"] .hero-imgs .hi-store{display:none}
@@ -575,14 +570,13 @@ body[data-view="store"] .tcat{display:block}
 .store-card .go{margin-top:9px;border:0;background:#EA580C;color:#FFFFFF;font-weight:700}
 .store-card .go .arr{color:#FFFFFF;opacity:.85}
 .store-card:active .go{background:#C2410C}
-@media (prefers-color-scheme:dark){
-  .st-deal .was{color:var(--ink3)}
-  .st-badge{background:#F97316;color:#1A1208;box-shadow:0 2px 8px rgba(0,0,0,.35)}
-  .st-badge-plain{background:var(--char);color:var(--char-fg)}
-  .store-card .go{background:#F97316;color:#1A1208}
-  .store-card .go .arr{color:#1A1208}
-  .store-card:active .go{background:#EA580C}
-}
+.st-deal .was{color:var(--ink3)}
+.st-badge{background:#F97316;color:#1A1208;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.st-badge-plain{background:var(--char);color:var(--char-fg)}
+.store-card .go{background:#F97316;color:#1A1208}
+.store-card .go .arr{color:#1A1208}
+.store-card:active .go{background:#EA580C}
+
 @media (max-width:359px){
   .store-card .price{font-size:16px}
   .st-opt{font-size:9.5px}
@@ -684,17 +678,16 @@ body[data-view="store"] .tcat{display:block}
   --x-red:#B3261E;--x-red-2:#7F1D1D;--x-green:#14532D;--x-green-2:#1E6B45;--x-pine:#0B3B24;
   --x-line:rgba(185,133,43,.45);
 }
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#0A1310;--card:#13211A;--ink:#F7F1E3;--ink2:#D2CBB8;--ink3:#9F9B88;
-    --hair:#24362C;--hair2:#1A2A21;--soft:#1A2B22;--ctrl:rgba(10,19,15,.95);
-    --char:#E7C36A;--char-fg:#132019;--mark-bg:#4A3D1C;--ship:#6EE7A0;
-    --shadow:0 1px 2px rgba(0,0,0,.42),0 10px 26px rgba(0,0,0,.38);
-    --x-gold:#E7C36A;--x-gold-2:#F4D991;--x-gold-soft:#3A311C;
-    --x-red:#E0655F;--x-red-2:#B3261E;--x-green:#3FA36F;--x-green-2:#57BD88;--x-pine:#0E3020;
-    --x-line:rgba(231,195,106,.42);
-  }
+:root{
+  --bg:#0D1411;--card:#14211A;--ink:#F5F7F3;--ink2:#CBD3CC;--ink3:#98A39B;
+  --hair:#26362E;--hair2:#1B2822;--soft:#1B2B23;--ctrl:rgba(13,20,17,.95);
+  --char:#E7C36A;--char-fg:#132019;--mark-bg:#4A3D1C;--ship:#BCC7C0;
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 10px 26px rgba(0,0,0,.40);
+  --x-gold:#E7C36A;--x-gold-2:#F4D991;--x-gold-soft:#3A311C;
+  --x-red:#E0655F;--x-red-2:#B3261E;--x-green:#3FA36F;--x-green-2:#57BD88;--x-pine:#0E3020;
+  --x-line:rgba(231,195,106,.42);
 }
+
 
 /* ── 히어로: 홀리데이 그라데이션 · 조명 가랜드 · 에디션 배지 ── */
 .hero{background:var(--bg)}
@@ -739,10 +732,9 @@ body[data-view="store"] .tcat{display:block}
   box-shadow:0 8px 20px rgba(11,44,28,.26),inset 0 0 0 1px rgba(231,195,106,.30)}
 .theme-tab.active .tc,.theme-tab.store-tab.active .tc{color:#F3D58C;opacity:.95}
 .theme-tab.store-tab.active .tt{color:#FFF7E6}
-@media (prefers-color-scheme:dark){
-  .theme-tab.active,.theme-tab.store-tab.active{
-    box-shadow:0 0 0 1px rgba(231,195,106,.38),0 0 24px rgba(231,195,106,.16),0 8px 20px rgba(0,0,0,.42)}
-}
+.theme-tab.active,.theme-tab.store-tab.active{
+  box-shadow:0 0 0 1px rgba(231,195,106,.38),0 0 24px rgba(231,195,106,.16),0 8px 20px rgba(0,0,0,.42)}
+
 
 /* ── 검색창: 2.5px 선명한 테두리(딥그린) · sticky 유지 · 크리스마스 레드/골드 버튼 ── */
 .controls{background:var(--ctrl)}
@@ -756,18 +748,17 @@ body[data-view="store"] .tcat{display:block}
 .search-btn{background:linear-gradient(135deg,#C62A23 0%,#8F1414 100%);color:#FFF7E6;
   box-shadow:0 2px 10px rgba(179,38,30,.35),inset 0 1px 0 rgba(255,255,255,.18)}
 .search-btn:active{background:#7F1D1D}
-@media (prefers-color-scheme:dark){
-  .controls.stuck{box-shadow:0 1px 0 var(--x-line),0 14px 30px rgba(0,0,0,.5)}
-  .search-box{background:#13211A;border-color:#E7C36A;
-    box-shadow:0 4px 0 -1px rgba(0,0,0,.55),0 12px 24px rgba(0,0,0,.5),0 0 24px rgba(231,195,106,.16)}
-  .search-box:focus-within{border-color:#F4D991;box-shadow:0 0 0 4px rgba(244,217,145,.28),0 12px 24px rgba(0,0,0,.5),0 0 24px rgba(231,195,106,.20)}
-  .search-box .ico-wrap{background:linear-gradient(135deg,#F0D184 0%,#C89A3C 100%);color:#14231B}
-  .search-box input{color:#F7F1E3}
-  .search-box input::placeholder{color:#CFC8B6}
-  .search-btn{background:linear-gradient(135deg,#F0D184 0%,#D2A447 100%);color:#14231B;
-    box-shadow:0 2px 12px rgba(231,195,106,.35),inset 0 1px 0 rgba(255,255,255,.35)}
-  .search-btn:active{background:#F4D991}
-}
+.controls.stuck{box-shadow:0 1px 0 var(--x-line),0 14px 30px rgba(0,0,0,.5)}
+.search-box{background:#14211A;border-color:#E7C36A;
+  box-shadow:0 4px 0 -1px rgba(0,0,0,.55),0 12px 24px rgba(0,0,0,.5),0 0 24px rgba(231,195,106,.16)}
+.search-box:focus-within{border-color:#F4D991;box-shadow:0 0 0 4px rgba(244,217,145,.28),0 12px 24px rgba(0,0,0,.5),0 0 24px rgba(231,195,106,.20)}
+.search-box .ico-wrap{background:linear-gradient(135deg,#F0D184 0%,#C89A3C 100%);color:#14231B}
+.search-box input{color:#F5F7F3}
+.search-box input::placeholder{color:#CFC8B6}
+.search-btn{background:linear-gradient(135deg,#F0D184 0%,#D2A447 100%);color:#14231B;
+  box-shadow:0 2px 12px rgba(231,195,106,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.search-btn:active{background:#F4D991}
+
 
 /* ── 인기 검색어 칩 · 세부 카테고리 탭 ── */
 .hot-label{color:var(--x-red);letter-spacing:.08em}
@@ -792,7 +783,7 @@ body[data-view="store"] .tcat{display:block}
 .sec-count b{color:var(--x-green)}
 .sort-btn{border-color:var(--x-line);color:var(--ink2)}
 .sort-btn:active{background:var(--x-gold-soft);border-color:var(--x-gold-2)}
-@media (prefers-color-scheme:dark){.sec-count b{color:var(--x-gold)}}
+.sec-count b{color:var(--x-gold)}
 
 /* ── 상품 카드: 선물 리본 상단 스트라이프 · 골드/파인 배지 ── */
 .card{position:relative;background:var(--card);border:1px solid var(--hair)}
@@ -812,12 +803,11 @@ body[data-view="store"] .tcat{display:block}
 .reeltag{background:rgba(11,59,36,.86);color:#FFEBC0;border:1px solid rgba(231,195,106,.35)}
 .feat .kicker{color:var(--x-red)}
 .store-mini{border-color:var(--x-line)}
-@media (prefers-color-scheme:dark){
-  .num{background:rgba(10,19,15,.8);color:#F7F1E3}
-  .pick{background:linear-gradient(135deg,#F0D184 0%,#C89A3C 100%);color:#14231B;border-color:rgba(255,255,255,.25)}
-  .go,.card.coupang .go{color:#F7F1E3}
-  .feat .kicker{color:var(--x-gold)}
-}
+.num{background:rgba(10,17,14,.82);color:#F5F7F3}
+.pick{background:linear-gradient(135deg,#F0D184 0%,#C89A3C 100%);color:#14231B;border-color:rgba(255,255,255,.25)}
+.go,.card.coupang .go{color:#F5F7F3}
+.feat .kicker{color:var(--x-gold)}
+
 
 /* ── 스토어 CTA · 푸터 오너먼트 ── */
 .store-cta{background:linear-gradient(135deg,#0B3B24 0%,#14532D 52%,#7F1D1D 135%);
@@ -835,12 +825,11 @@ footer::before{content:"✦ ✦ ✦";display:block;margin:0 0 12px;font-size:8px
 /* ── 이벤트 배너 · 모달 · 출석체크: 크리스마스 카드 무드 ── */
 :root{--ev-bg1:#FFF7E8;--ev-bg2:#F6E7CD;--ev-bd:#E6CE9C;--ev-ink:#33241C;--ev-ink2:#76604A;--ev-acc:#A3261F;
   --ev-card:#FFFDF6;--ev-hi-bg:#14532D;--ev-hi-fg:#FFF3D2;--ev-ico:#F3E1C2}
-@media (prefers-color-scheme:dark){
-  :root{--ev-bg1:#1A2A22;--ev-bg2:#111C16;--ev-bd:#41503F;--ev-ink:#F7EBD5;--ev-ink2:#CBBBA0;--ev-acc:#E7C36A;
-    --ev-card:#16231C;--ev-hi-bg:#E7C36A;--ev-hi-fg:#132019;--ev-ico:#2A3C30}
-}
+:root{--ev-bg1:#1A2A22;--ev-bg2:#111C16;--ev-bd:#41503F;--ev-ink:#F7EBD5;--ev-ink2:#CBBBA0;--ev-acc:#E7C36A;
+  --ev-card:#16231C;--ev-hi-bg:#E7C36A;--ev-hi-fg:#132019;--ev-ico:#2A3C30}
+
 .event-banner{border:1px solid rgba(231,195,106,.6);
-  background:linear-gradient(120deg,#7F1D1D 0%,#A31D24 36%,#14532D 100%);
+  background:linear-gradient(115deg,#7F1D1D 0%,#982026 30%,#5E3424 58%,#1E4A2B 100%);
   color:#FFF6E2;box-shadow:0 10px 26px rgba(127,29,29,.22),inset 0 1px 0 rgba(255,255,255,.14)}
 .event-banner .ev-kick{color:#F3D58C}
 .event-banner .ev-title{color:#FFF9EC}
@@ -855,13 +844,12 @@ footer::before{content:"✦ ✦ ✦";display:block;margin:0 0 12px;font-size:8px
   box-shadow:0 4px 12px rgba(179,38,30,.32)}
 .att-btn{background:linear-gradient(135deg,#1E6B45 0%,#0B3B24 100%);color:#FFF7E6;box-shadow:0 6px 16px rgba(11,59,36,.30)}
 .att-medal{box-shadow:0 4px 12px rgba(185,133,43,.22)}
-@media (prefers-color-scheme:dark){
-  .event-banner{box-shadow:0 0 26px rgba(231,195,106,.18),0 10px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.10)}
-  .ev-sheet{background:linear-gradient(180deg,#17261E 0%,var(--bg) 26%)}
-  .att-cell.on{border-color:#E7C36A;background:linear-gradient(135deg,#F0D184 0%,#C89A3C 100%);color:#132019;
-    box-shadow:0 4px 12px rgba(0,0,0,.35),0 0 14px rgba(231,195,106,.25)}
-  .att-btn{background:linear-gradient(135deg,#F0D184 0%,#D2A447 100%);color:#132019;box-shadow:0 6px 16px rgba(0,0,0,.35)}
-}
+.event-banner{box-shadow:0 0 26px rgba(231,195,106,.18),0 10px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.10)}
+.ev-sheet{background:linear-gradient(180deg,#17261E 0%,var(--bg) 26%)}
+.att-cell.on{border-color:#E7C36A;background:linear-gradient(135deg,#F0D184 0%,#C89A3C 100%);color:#132019;
+  box-shadow:0 4px 12px rgba(0,0,0,.35),0 0 14px rgba(231,195,106,.25)}
+.att-btn{background:linear-gradient(135deg,#F0D184 0%,#D2A447 100%);color:#132019;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+
 
 /* ── 🎄 눈 내리는 효과 (pointer-events:none · CSS transform 애니메이션) ── */
 .snow{position:fixed;inset:0;z-index:55;overflow:hidden;pointer-events:none;contain:layout paint}
@@ -880,7 +868,7 @@ footer::before{content:"✦ ✦ ✦";display:block;margin:0 0 12px;font-size:8px
   75%{transform:translate3d(calc(var(--drift,20px) * -.4),80vh,0)}
   100%{transform:translate3d(0,112vh,0)}
 }
-@media (prefers-color-scheme:dark){.snowflake{box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 9px rgba(255,255,255,.85)}}
+.snowflake{box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 9px rgba(255,255,255,.85)}
 @media (prefers-reduced-motion:reduce){
   .xmas-lights,.snowflake{animation:none}
   .snow{display:none}
@@ -905,8 +893,8 @@ footer::before{content:"✦ ✦ ✦";display:block;margin:0 0 12px;font-size:8px
   padding:3px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(255,90,0,.45);letter-spacing:-.01em}
 .card.deal .price{color:#D93300}
 .card.deal .pick{background:linear-gradient(90deg,#FF3D00,#FF8A00)}
-@media (prefers-color-scheme:dark){.card.deal{background:linear-gradient(180deg,#2B1610 0%,var(--card) 55%)}
-  .card.deal .price{color:#FF8A50}}
+.card.deal{background:linear-gradient(180deg,#2B1610 0%,var(--card) 55%)}
+  .card.deal .price{color:#FF8A50}
 
 /* ── 🎁 첫 접속 이벤트 공지 팝업 (오늘 하루 / 일주일 동안 안 보기) ── */
 .wc-modal .wc-sheet{max-width:440px}
@@ -917,10 +905,9 @@ footer::before{content:"✦ ✦ ✦";display:block;margin:0 0 12px;font-size:8px
 .wc-close{display:block;width:100%;height:38px;margin-top:8px;border-radius:12px;border:0;background:var(--char);color:var(--char-fg);
   font-size:12.5px;font-weight:700;letter-spacing:-.01em;cursor:pointer}
 .wc-close:active{opacity:.88}
-@media (prefers-color-scheme:dark){
-  .wc-btn{background:var(--ev-card);color:var(--ev-ink);border-color:var(--ev-bd)}
-  .wc-btn:active{background:var(--ev-bg1)}
-}
+.wc-btn{background:var(--ev-card);color:var(--ev-ink);border-color:var(--ev-bd)}
+.wc-btn:active{background:var(--ev-bg1)}
+
 
 /* ── 🎁 이벤트 공지 팝업 v2: 4개 박스 컴팩트 + 고대비 소제목 + 시인성 버튼 ── */
 .wc-modal .wc-sheet{padding:16px 14px calc(14px + env(safe-area-inset-bottom));max-height:92vh}
@@ -946,20 +933,18 @@ footer::before{content:"✦ ✦ ✦";display:block;margin:0 0 12px;font-size:8px
   .wc-kick{font-size:14px}
   .wc-body{font-size:12.5px}
 }
-@media (prefers-color-scheme:dark){
-  .wc-modal .ev-card .ev-kick,.wc-kick{color:#F3D58C;background:rgba(231,195,106,.16);border-left-color:#E7C36A}
-  .wc-modal .wc-btn{border-color:#E7C36A;background:rgba(231,195,106,.16);color:#F7EBD5;box-shadow:none}
-  .wc-modal .wc-btn.wc-week{border-color:#F0A093;background:rgba(163,38,31,.28);color:#FFE3DC}
-}
+.wc-modal .ev-card .ev-kick,.wc-kick{color:#F3D58C;background:rgba(231,195,106,.16);border-left-color:#E7C36A}
+.wc-modal .wc-btn{border-color:#E7C36A;background:rgba(231,195,106,.16);color:#F7EBD5;box-shadow:none}
+.wc-modal .wc-btn.wc-week{border-color:#F0A093;background:rgba(163,38,31,.28);color:#FFE3DC}
+
 /* ── 이벤트 상세 모달: 이벤트 1~4 스텝 블록 ── */
 .ev-step{margin-top:8px;padding:8px 10px 9px;border-radius:11px;background:rgba(20,83,45,.06);border:1px solid var(--ev-bd)}
 .ev-step-t{margin:0;font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4;color:#0B3B24}
 .ev-step-s{margin:3px 0 0;font-size:11.5px;font-weight:500;line-height:1.6;color:var(--ev-ink2);word-break:keep-all}
 .ev-step-s b{color:var(--ev-ink);font-weight:800}
-@media (prefers-color-scheme:dark){
-  .ev-step{background:rgba(231,195,106,.10)}
-  .ev-step-t{color:#F3D58C}
-}
+.ev-step{background:rgba(231,195,106,.10)}
+.ev-step-t{color:#F3D58C}
+
 
 /* ── 2026-12-19 UI 위계 정리: 1단계 큰 분류 / 2단계 세부 카테고리 ── */
 .picker{margin:14px 16px 0;border:1px solid var(--soft-line);border-radius:22px;background:var(--card);overflow:hidden;
@@ -995,9 +980,8 @@ main#secTop{border-top:0;margin-top:0}
 /* 섹션 사이 은은한 구분 밴드 */
 .rule{height:8px;border:0;margin:14px 0;background:rgba(0,0,0,.045);
   border-top:1px solid var(--soft-line);border-bottom:1px solid var(--soft-line)}
-@media (prefers-color-scheme:dark){
-  .rule{background:rgba(255,255,255,.06);border-top-color:rgba(255,255,255,.09);border-bottom-color:rgba(255,255,255,.09)}
-}
+.rule{background:rgba(255,255,255,.06);border-top-color:rgba(255,255,255,.09);border-bottom-color:rgba(255,255,255,.09)}
+
 /* ── 히어로 배너 캐러셀 (터치 스와이프 + 자동 슬라이드) ── */
 .hero-carousel{position:relative;height:100%}
 .hero-track{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;
@@ -1140,11 +1124,10 @@ main#secTop{border-top:0;margin-top:0}
 @media (min-width:640px){
   .ev-pwa-btn,.wc-pwa-btn{font-size:13px}
 }
-@media (prefers-color-scheme:dark){
-  .ev-pwa{border-color:rgba(231,195,106,.45);background:linear-gradient(150deg,rgba(20,83,45,.42) 0%,var(--ev-card) 78%)}
-  .ev-pwa-btn,.wc-pwa-btn{border-color:#E7C36A;background:rgba(231,195,106,.2);color:#F7EBD5;box-shadow:none}
-  .ev-pwa-btn:active,.wc-pwa-btn:active{background:rgba(231,195,106,.32)}
-}
+.ev-pwa{border-color:rgba(231,195,106,.45);background:linear-gradient(150deg,rgba(20,83,45,.42) 0%,var(--ev-card) 78%)}
+.ev-pwa-btn,.wc-pwa-btn{border-color:#E7C36A;background:rgba(231,195,106,.2);color:#F7EBD5;box-shadow:none}
+.ev-pwa-btn:active,.wc-pwa-btn:active{background:rgba(231,195,106,.32)}
+
 /* 2단계 안내 모달 */
 .pwa-modal{z-index:110}
 .pwa-sheet{max-width:430px}
@@ -1159,13 +1142,12 @@ main#secTop{border-top:0;margin-top:0}
 .pwa-open{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:44px;padding:10px 14px;border-radius:12px;background:#14532D;color:#FFFFFF;font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;text-decoration:none;box-shadow:0 2px 0 rgba(20,83,45,.28)}
 .pwa-open:active{background:#0F3D22;transform:translateY(1px)}
 .pwa-inapp-s{margin:7px 0 0;font-size:10.5px;line-height:1.5;color:var(--ev-ink2);letter-spacing:-.01em;word-break:keep-all}
-@media (prefers-color-scheme:dark){
-  .pwa-num,.pwa-share{background:#E7C36A;color:#14261B}
-  .pwa-steps li{border-color:var(--ev-bd);background:var(--ev-card)}
-  .pwa-inapp{border-color:rgba(231,195,106,.55);background:rgba(20,83,45,.42)}
-  .pwa-open{border:2px solid #E7C36A;background:rgba(231,195,106,.2);color:#F7EBD5;box-shadow:none}
-  .pwa-open:active{background:rgba(231,195,106,.32)}
-}
+.pwa-num,.pwa-share{background:#E7C36A;color:#14261B}
+.pwa-steps li{border-color:var(--ev-bd);background:var(--ev-card)}
+.pwa-inapp{border-color:rgba(231,195,106,.55);background:rgba(20,83,45,.42)}
+.pwa-open{border:2px solid #E7C36A;background:rgba(231,195,106,.2);color:#F7EBD5;box-shadow:none}
+.pwa-open:active{background:rgba(231,195,106,.32)}
+
 /* 📲 2026-12-20 상단 상시 '앱 추가' 버튼 — 히어로 우측 상단(🔗 쇼룸 링크 복사 왼쪽)에서 팝업을 닫은 뒤에도 언제든 바로 누름 */
 .pwa-top-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:32px;padding:0 12px 0 10px;
   border-radius:999px;border:1.5px solid #F3D58C;background:linear-gradient(135deg,#1B6B3D 0%,#14532D 100%);color:#FFF4D6;
