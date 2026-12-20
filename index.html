@@ -1152,9 +1152,16 @@ main#secTop{border-top:0;margin-top:0}
 .pwa-steps p{margin:3px 0 0;font-size:11.5px;line-height:1.55;color:var(--ev-ink2);letter-spacing:-.01em;word-break:keep-all}
 .pwa-share{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:20px;padding:0 5px;margin:0 2px;border-radius:6px;background:#14532D;color:#FFFFFF;font-size:11px;font-weight:800;vertical-align:1px}
 .pwa-guide-note{margin:9px 0 0;font-size:10.5px;line-height:1.55;color:var(--ink3);text-align:center;word-break:keep-all}
+.pwa-inapp{margin:10px 0 0;padding:11px 12px 10px;border:1.5px solid #14532D;border-radius:14px;background:#EAF5EE;text-align:center}
+.pwa-open{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:44px;padding:10px 14px;border-radius:12px;background:#14532D;color:#FFFFFF;font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;text-decoration:none;box-shadow:0 2px 0 rgba(20,83,45,.28)}
+.pwa-open:active{background:#0F3D22;transform:translateY(1px)}
+.pwa-inapp-s{margin:7px 0 0;font-size:10.5px;line-height:1.5;color:var(--ev-ink2);letter-spacing:-.01em;word-break:keep-all}
 @media (prefers-color-scheme:dark){
   .pwa-num,.pwa-share{background:#E7C36A;color:#14261B}
   .pwa-steps li{border-color:var(--ev-bd);background:var(--ev-card)}
+  .pwa-inapp{border-color:rgba(231,195,106,.55);background:rgba(20,83,45,.42)}
+  .pwa-open{border:2px solid #E7C36A;background:rgba(231,195,106,.2);color:#F7EBD5;box-shadow:none}
+  .pwa-open:active{background:rgba(231,195,106,.32)}
 }
 </style>
 </head>
@@ -1452,7 +1459,7 @@ main#secTop{border-top:0;margin-top:0}
         <h3 id="pwaTitle">📲 홈 화면에 쇼룸 추가</h3>
         <p class="ev-pwa-s">바탕화면에 바로가기를 저장하면 앱처럼 한 번에 열려요. QR로 다시 찾지 않아도 돼요.</p>
         <button type="button" class="ev-pwa-btn" data-pwa-install>📲 홈 화면에 쇼룸 추가 (앱처럼 한눈에 보기)</button>
-        <p class="ev-pwa-note">아이폰은 하단 공유 버튼(□↑) → '홈 화면에 추가' 순서로 누르면 돼요.</p>
+        <p class="ev-pwa-note" id="pwaCardNote">아이폰은 하단 공유 버튼(□↑) → '홈 화면에 추가' 순서로 누르면 돼요.</p>
       </section>
 
       <p class="evm-note">이벤트 내용과 기간은 사정에 따라 바뀔 수 있어요.</p>
@@ -1465,12 +1472,16 @@ main#secTop{border-top:0;margin-top:0}
       <button type="button" class="evm-x" id="pwaGuideX" data-pwa-close aria-label="홈 화면 추가 안내 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
       <p class="evm-kick">📲 Add to Home Screen</p>
       <h2 id="pwaGuideTitle">홈 화면에 쇼룸 추가</h2>
-      <p class="evm-lead">두 단계면 돼요. 바탕화면에 담아 쇼룸 아이콘이 생겨요.</p>
-      <ol class="pwa-steps">
+      <p class="evm-lead" id="pwaGuideLead">두 단계면 돼요. 바탕화면에 담아 쇼룸 아이콘이 생겨요.</p>
+      <div class="pwa-inapp" id="pwaInAppBox" hidden>
+        <a class="pwa-open" id="pwaOpenChrome" href="intent://dama-showroom.github.io/#Intent;scheme=https;package=com.android.chrome;end" rel="noopener">🌐 크롬으로 열기</a>
+        <p class="pwa-inapp-s">버튼이 안 되면 아래처럼 메뉴에서 '다른 브라우저로 열기'를 눌러 주세요.</p>
+      </div>
+      <ol class="pwa-steps" id="pwaGuideSteps">
         <li><span class="pwa-num" aria-hidden="true">1</span><div><b>하단 공유 버튼 <span class="pwa-share" aria-hidden="true">□↑</span> 누르기</b><p>아이폰 사파리는 화면 아래 가운데 공유 버튼이에요.</p></div></li>
         <li><span class="pwa-num" aria-hidden="true">2</span><div><b>'홈 화면에 추가' 누르기</b><p>목록에서 '홈 화면에 추가'를 누르고 '추가'를 누르면 끝!</p></div></li>
       </ol>
-      <p class="pwa-guide-note" id="pwaGuideNote">안드로이드 크롬은 오른쪽 위 ⋮ 메뉴 → '홈 화면에 추가' 또는 '앱 설치', PC는 주소창 오른쪽 설치 아이콘을 눌러도 돼요.</p>
+      <p class="pwa-guide-note" id="pwaGuideNote">아이폰 사파리 기준 안내예요. 홈 화면에 추가한 뒤에는 앱 아이콘을 눌러 바로 열 수 있어요.</p>
       <button type="button" class="wc-close" data-pwa-close>확인</button>
     </div>
   </div>
@@ -2428,22 +2439,100 @@ main#secTop{border-top:0;margin-top:0}
       var em=$('#eventModal'), wm=$('#welcomeModal');
       return !!((em&&!em.hidden)||(wm&&!wm.hidden)||(guide&&!guide.hidden));
     }
+    /* 기기·브라우저별 안내 (2026-12-20): 안드로이드 인앱 / 안드로이드 / 아이폰 인앱 / 아이폰 사파리 / PC */
+    function pwaGuideCase(){
+      var ua=navigator.userAgent||'';
+      var iOS=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+      var android=/Android/i.test(ua);
+      var inAppRe=/KAKAOTALK|Instagram|NAVER|FBAN|FBAV|Line|DaumApps/i;
+      var appName='';
+      if(/KAKAOTALK/i.test(ua)) appName='카카오톡';
+      else if(/Instagram/i.test(ua)) appName='인스타그램';
+      else if(/NAVER/i.test(ua)) appName='네이버';
+      else if(/FBAN|FBAV/i.test(ua)) appName='페이스북';
+      else if(/Line/i.test(ua)) appName='라인';
+      else if(/DaumApps/i.test(ua)) appName='다음';
+      var inApp=inAppRe.test(ua);
+      var SH='<span class="pwa-share" aria-hidden="true">□↑</span>';
+      var where=appName?'지금 '+appName+' 안에서 보고 있어요. ':'';
+      if(android&&inApp) return {
+        key:'android-inapp', title:'카톡·인스타 안에서는 바로 추가가 안 돼요',
+        lead:where+'크롬으로 열면 홈 화면에 추가할 수 있어요.',
+        chrome:true,
+        steps:[
+          {b:"메뉴 ⋮ (또는 ≡) 누르기", p:"'다른 브라우저로 열기' 또는 '크롬으로 열기'를 눌러요."},
+          {b:"크롬에서 '홈 화면에 추가' 또는 '앱 설치' 누르기", p:"크롬 오른쪽 위 ⋮ 메뉴 → '홈 화면에 추가' 또는 '앱 설치'를 누르면 끝!"}
+        ],
+        note:'크롬 앱이 없다면 플레이스토어에서 Chrome을 설치해 주세요.',
+        cardNote:'카톡·인스타 안에서는 크롬으로 열어야 홈 화면에 추가돼요.'
+      };
+      if(android) return {
+        key:'android', title:'홈 화면에 쇼룸 추가',
+        lead:'두 단계면 돼요. 바탕화면에 담아 쇼룸 아이콘이 생겨요.',
+        chrome:false,
+        steps:[
+          {b:'오른쪽 위(또는 아래) ⋮ / ≡ 메뉴 누르기', p:'크롬은 오른쪽 위 ⋮, 삼성 인터넷은 아래쪽 ≡ 메뉴예요.'},
+          {b:"'홈 화면에 추가' 또는 '앱 설치' 누르기", p:"'추가'를 누르면 홈 화면에 담아 쇼룸 아이콘이 생겨요."}
+        ],
+        note:'크롬은 주소창 오른쪽의 설치 아이콘을 눌러도 바로 설치할 수 있어요.',
+        cardNote:"⋮ 메뉴 → '홈 화면에 추가' 또는 '앱 설치'를 누르면 돼요."
+      };
+      if(iOS&&inApp) return {
+        key:'ios-inapp', title:'카톡·인스타 안에서는 바로 추가가 안 돼요',
+        lead:where+'사파리로 열어야 홈 화면에 추가할 수 있어요.',
+        chrome:false,
+        steps:[
+          {b:"오른쪽 아래(또는 위) 사파리(나침반) / '다른 브라우저로 열기' 누르기", p:'공유·메뉴에서 사파리로 열 수 있어요.'},
+          {b:"사파리 하단 "+SH+"(공유) → '홈 화면에 추가' 누르기", p:"'추가'를 누르면 홈 화면에 담아 쇼룸 아이콘이 생겨요."}
+        ],
+        note:'아이폰은 사파리에서만 홈 화면에 추가할 수 있어요.',
+        cardNote:'카톡·인스타 안에서는 사파리로 연 뒤 추가해야 해요.'
+      };
+      if(iOS) return {
+        key:'ios', title:'홈 화면에 쇼룸 추가',
+        lead:'두 단계면 돼요. 바탕화면에 담아 쇼룸 아이콘이 생겨요.',
+        chrome:false,
+        steps:[
+          {b:'하단 공유 버튼 '+SH+' 누르기', p:'아이폰 사파리는 화면 아래 가운데 공유 버튼이에요.'},
+          {b:"'홈 화면에 추가' 누르기", p:"목록에서 '홈 화면에 추가'를 누르고 '추가'를 누르면 끝!"}
+        ],
+        note:'아이폰 사파리 기준 안내예요. 홈 화면에 추가한 뒤에는 앱 아이콘을 눌러 바로 열 수 있어요.',
+        cardNote:"아이폰은 하단 공유 버튼(□↑) → '홈 화면에 추가' 순서로 누르면 돼요."
+      };
+      return {
+        key:'pc', title:'홈 화면에 쇼룸 추가',
+        lead:'PC에서는 주소창 오른쪽 설치 아이콘으로 앱처럼 설치할 수 있어요.',
+        chrome:false,
+        steps:[
+          {b:'주소창 오른쪽 설치 아이콘 누르기', p:'크롬·엣지 주소창 오른쪽의 설치(모니터↓) 아이콘이에요.'},
+          {b:"'설치' 누르기", p:'설치하면 바탕화면·작업 표시줄에서 바로 열 수 있어요.'}
+        ],
+        note:'아이폰·안드로이드는 해당 기기의 브라우저에서 열면 홈 화면에 추가할 수 있어요.',
+        cardNote:'PC는 주소창 오른쪽 설치 아이콘을 누르면 돼요.'
+      };
+    }
+    var pwaCase=pwaGuideCase();
+    var pwaCardNoteEl=$('#pwaCardNote');
+    if(pwaCardNoteEl&&pwaCase.cardNote) pwaCardNoteEl.textContent=pwaCase.cardNote;
+    function paintGuide(){
+      var g=pwaCase||pwaGuideCase();
+      var t=$('#pwaGuideTitle'); if(t) t.textContent=g.title;
+      var l=$('#pwaGuideLead'); if(l) l.textContent=g.lead;
+      var box=$('#pwaInAppBox'); if(box) box.hidden=!g.chrome;
+      var st=$('#pwaGuideSteps');
+      if(st){
+        st.innerHTML=g.steps.map(function(s,i){
+          return '<li><span class="pwa-num" aria-hidden="true">'+(i+1)+'</span><div><b>'+s.b+'</b><p>'+s.p+'</p></div></li>';
+        }).join('');
+      }
+      var n=$('#pwaGuideNote'); if(n) n.textContent=g.note;
+    }
     function openGuide(){
       if(!guide||!guide.hidden) return;
       guideLastFocus=document.activeElement;
+      paintGuide();
       guide.hidden=false;
       document.body.classList.add('ev-open');
-      var note=$('#pwaGuideNote');
-      if(note){
-        var ua=navigator.userAgent||'';
-        if(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)){
-          note.textContent='아이폰 사파리 기준 안내예요. 홈 화면에 추가한 뒤에는 앱 아이콘을 눌러 바로 열 수 있어요.';
-        }else if(/Android/i.test(ua)){
-          note.textContent='안드로이드 크롬은 오른쪽 위 ⋮ 메뉴 → \'홈 화면에 추가\' 또는 \'앱 설치\'를 눌러도 돼요.';
-        }else{
-          note.textContent='PC 크롬·엣지는 주소창 오른쪽 설치 아이콘을 눌러도 설치할 수 있어요.';
-        }
-      }
       var b=$('#pwaGuideX');
       if(b&&b.focus) b.focus();
     }
