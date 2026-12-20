@@ -479,13 +479,15 @@ body.ev-open{overflow:hidden}
 /* ── 히어로: 직영특가 전용 이미지 + 링크 복사 버튼 ── */
 .hero[data-hero="all"] .hero-imgs .hi-store{display:none}
 .hero[data-hero="store"] .hero-imgs .hi:not(.hi-store){display:none}
-.share-btn{position:absolute;top:12px;right:12px;z-index:3;display:inline-flex;align-items:center;gap:5px;
+/* 히어로 우측 상단: 📲 앱 추가 + 🔗 쇼룸 링크 복사 (2026-12-20) */
+.hero-top-act{position:absolute;top:12px;right:12px;z-index:5;display:flex;align-items:center;justify-content:flex-end;gap:6px}
+.share-btn{display:inline-flex;align-items:center;gap:5px;
   height:32px;padding:0 12px 0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.55);
-  background:rgba(24,24,27,.48);color:#FFFFFF;font-size:11.5px;font-weight:700;letter-spacing:-.01em;
+  background:rgba(24,24,27,.48);color:#FFFFFF;font-size:11.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(12,10,8,.22);transition:transform .12s,background .15s}
 .share-btn:active{transform:scale(.96);background:rgba(24,24,27,.68)}
 .share-btn .sh-ic{font-size:12.5px;line-height:1}
-@media (min-width:640px){.share-btn{top:16px;right:20px;height:34px;padding:0 14px 0 12px;font-size:12px}}
+@media (min-width:640px){.hero-top-act{top:16px;right:20px;gap:8px}.share-btn{height:34px;padding:0 14px 0 12px;font-size:12px}}
 /* 담아 캐릭터 아이콘: 히어로 배너 왼쪽 위 빈 공간에 고정 (슬라이드해도 그대로) */
 .hero-avatar{position:absolute;top:12px;left:14px;z-index:4;width:40px;height:40px;border-radius:50%;object-fit:cover;
   background:var(--soft);border:2px solid var(--x-gold-2);
@@ -1038,7 +1040,8 @@ main#secTop{border-top:0;margin-top:0}
   .shot{height:162px}
   .shot-inner{padding:0 20px 8px}
   .hero-avatar{top:8px;left:12px;width:36px;height:36px}
-  .share-btn{top:8px;right:10px;height:28px;padding:0 10px 0 8px;font-size:10.5px}
+  .hero-top-act{top:8px;right:10px;gap:5px}
+  .share-btn{height:28px;padding:0 10px 0 8px;font-size:10.5px}
   .share-btn .sh-ic{font-size:11px}
   .xmas-badge{margin:0 0 3px;padding:2px 8px 2px 6px;font-size:8.5px;letter-spacing:.1em}
   .xmas-badge .xb-ic{font-size:10px}
@@ -1163,6 +1166,25 @@ main#secTop{border-top:0;margin-top:0}
   .pwa-open{border:2px solid #E7C36A;background:rgba(231,195,106,.2);color:#F7EBD5;box-shadow:none}
   .pwa-open:active{background:rgba(231,195,106,.32)}
 }
+/* 📲 2026-12-20 상단 상시 '앱 추가' 버튼 — 히어로 우측 상단(🔗 쇼룸 링크 복사 왼쪽)에서 팝업을 닫은 뒤에도 언제든 바로 누름 */
+.pwa-top-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:32px;padding:0 12px 0 10px;
+  border-radius:999px;border:1.5px solid #F3D58C;background:linear-gradient(135deg,#1B6B3D 0%,#14532D 100%);color:#FFF4D6;
+  font-size:11.5px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;cursor:pointer;
+  box-shadow:0 4px 14px rgba(12,10,8,.28),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .12s,background .15s}
+.pwa-top-btn:active{transform:scale(.96);background:#0F3D22}
+.pwa-top-btn .ptb-ic{font-size:12.5px;line-height:1}
+.pwa-top-btn .ptb-full{display:none}
+@media (max-width:639px){
+  .pwa-top-btn{height:28px;padding:0 10px 0 8px;font-size:10.5px}
+  .pwa-top-btn .ptb-ic{font-size:11px}
+}
+@media (min-width:640px){
+  .pwa-top-btn{height:34px;padding:0 14px 0 12px;font-size:12px}
+  .pwa-top-btn .ptb-ic{font-size:13.5px}
+  .pwa-top-btn .ptb-full{display:inline}
+  .pwa-top-btn .ptb-short{display:none}
+}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}.share-btn{transition:none}.pwa-top-btn{transition:none}}
 </style>
 </head>
 <body data-view="all" data-theme="all" data-share-url="https://dama-showroom.github.io">
@@ -1232,7 +1254,10 @@ main#secTop{border-top:0;margin-top:0}
         </div>
       </div>
       <img class="hero-avatar" src="assets/avatar.jpg" alt="담아 프로필" width="44" height="44">
-      <button type="button" class="share-btn" id="shareBtn" data-share aria-label="쇼룸 링크 복사하기"><span class="sh-ic" aria-hidden="true">🔗</span><span class="sh-tx">쇼룸 링크 복사</span></button>
+      <div class="hero-top-act">
+        <button type="button" class="pwa-top-btn" data-pwa-install aria-label="담아 쇼룸을 홈 화면에 앱처럼 추가"><span class="ptb-ic" aria-hidden="true">📲</span><span class="ptb-tx"><span class="ptb-short">앱 추가</span><span class="ptb-full">홈 화면 추가</span></span></button>
+        <button type="button" class="share-btn" id="shareBtn" data-share aria-label="쇼룸 링크 복사하기"><span class="sh-ic" aria-hidden="true">🔗</span><span class="sh-tx">쇼룸 링크 복사</span></button>
+      </div>
     </div>
   </header>
 
@@ -2434,7 +2459,7 @@ main#secTop{border-top:0;margin-top:0}
     try{
       isStandalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
     }catch(e){}
-    function pwaHideCards(){ $$('.ev-pwa, .wc-pwa').forEach(function(el){ el.hidden=true; }); }
+    function pwaHideCards(){ $$('.ev-pwa, .wc-pwa, .pwa-top-btn').forEach(function(el){ el.hidden=true; }); }
     function anyModalOpen(){
       var em=$('#eventModal'), wm=$('#welcomeModal');
       return !!((em&&!em.hidden)||(wm&&!wm.hidden)||(guide&&!guide.hidden));
