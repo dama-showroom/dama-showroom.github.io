@@ -2515,7 +2515,7 @@ main#secTop{border-top:0;margin-top:0}
     var pwaCardNoteEl=$('#pwaCardNote');
     if(pwaCardNoteEl&&pwaCase.cardNote) pwaCardNoteEl.textContent=pwaCase.cardNote;
     function paintGuide(){
-      var g=pwaCase||pwaGuideCase();
+      var g=pwaGuideCase();
       var t=$('#pwaGuideTitle'); if(t) t.textContent=g.title;
       var l=$('#pwaGuideLead'); if(l) l.textContent=g.lead;
       var box=$('#pwaInAppBox'); if(box) box.hidden=!g.chrome;
