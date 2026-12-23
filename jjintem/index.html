@@ -264,7 +264,7 @@
       <span class="bm-kicker">TODAY'S PICK</span>
       <span class="bm-title">🔥 오늘의 담아 특가 찐템 모음</span>
       <span class="bm-sub">최대 69% 할인 · 엄선한 식품 18종 한눈에</span>
-      <span class="bm-btn">전체 3,381종 쇼룸 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <span class="bm-btn">전체 3,368종 쇼룸 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
     <a class="banner-sub" href="https://smartstore.naver.com/dambaek_food" target="_blank" rel="noopener">
       <span class="bs-left">
@@ -454,7 +454,7 @@
 
   <!-- 푸터 -->
   <footer class="foot">
-    <a class="btn-all" href="https://dama-showroom.github.io/" target="_blank" rel="noopener">3,381종 담아 쇼룸 전체 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn-all" href="https://dama-showroom.github.io/" target="_blank" rel="noopener">3,368종 담아 쇼룸 전체 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <p class="foot-note">가격·할인율은 상품 등록 시점 기준이며, 실제 구매 시점에 달라질 수 있어요.</p>
     <p class="foot-disc">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     <p class="copy">© 담아의 찐템 · 담백한곳간</p>
@@ -506,19 +506,61 @@
   clearBtn.addEventListener('click', function(){ q.value = ''; apply(); q.focus(); });
   resetBtn.addEventListener('click', function(){ q.value = ''; apply(); q.focus(); });
 
-  /* GA4: 상품 카드 클릭 기록 */
+  /* GA4: 상품 카드 클릭 기록 (2026-12-24 파라미터 보강: page_variant·affiliate_platform·item_category·currency·price) */
   cards.forEach(function(card){
     card.addEventListener('click', function(){
       try{
         if(typeof gtag === 'function'){
+          var sec = card.closest('.cat');
+          var ct = sec ? sec.querySelector('.cat-title') : null;
+          var prEl = card.querySelector('.price');
+          var price = parseInt(((prEl ? prEl.textContent : '') + '').replace(/[^0-9]/g, ''), 10) || 0;
           gtag('event', 'select_item', {
             item_list_name: '담아의 찐템',
+            item_list_id: 'dama_jjintem',
+            page_variant: 'jjintem',
+            affiliate_platform: 'coupang',
             item_id: card.getAttribute('data-num'),
-            item_name: card.getAttribute('data-name')
+            item_name: card.getAttribute('data-name'),
+            item_category: ct ? ct.textContent.trim() : '',
+            currency: 'KRW',
+            price: price
           });
         }
       }catch(e){}
     });
+  });
+
+  /* GA4: 배너 · 채널 칩 · 전체 쇼룸 보기 클릭 기록 (2026-12-24) */
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if(!a || a.classList.contains('item')) return;
+    var href = a.getAttribute('href') || '';
+    try{
+      if(typeof gtag !== 'function') return;
+      var label = ((a.getAttribute('aria-label') || a.innerText || '').replace(/\s+/g, ' ').trim()).slice(0, 80) || href;
+      var name = a.classList.contains('banner-main') ? '상단 대표 배너 · 전체 쇼룸 보기'
+        : a.classList.contains('banner-sub') ? '상단 배너 · 담백한곳간 스마트스토어'
+        : a.classList.contains('btn-all') ? '푸터 · 전체 쇼룸 보기'
+        : a.classList.contains('chip') ? ('채널 칩 · ' + (a.textContent || '').replace(/\s+/g, ' ').trim())
+        : label;
+      if(a.classList.contains('banner-main') || a.classList.contains('banner-sub')){
+        gtag('event', 'select_promotion', { link_name: name, destination: href, page_variant: 'jjintem' });
+      } else if(/^https?:/i.test(href)){
+        gtag('event', 'click_outbound', { link_name: name, destination: href, page_variant: 'jjintem' });
+      }
+    }catch(e){}
+  });
+
+  /* GA4: 검색어 입력(디바운스 250ms) */
+  var jjSearchTimer = null;
+  q.addEventListener('input', function(){
+    if(jjSearchTimer) clearTimeout(jjSearchTimer);
+    var v = q.value.trim();
+    if(!v) return;
+    jjSearchTimer = setTimeout(function(){
+      try{ if(typeof gtag === 'function'){ gtag('event', 'search', { search_term: v, page_variant: 'jjintem' }); } }catch(e){}
+    }, 250);
   });
 })();
 </script>
