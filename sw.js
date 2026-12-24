@@ -2,8 +2,8 @@
  * 상품·할인가는 매일 바뀌므로 항상 네트워크에서 최신 화면을 받아온다.
  * 오프라인일 때만 마지막으로 받아 둔 첫 화면(index.html)을 보여 준다.
  */
-const CACHE_NAME = 'dama-showroom-shell-v2';
-const SHELL_URLS = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
+const CACHE_NAME = 'dama-showroom-shell-v3';
+const SHELL_URLS = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/open-chrome/'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -29,18 +29,21 @@ self.addEventListener('fetch', (event) => {
 
   const isNav = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
   if (isNav) {
+    // 별도 안내 화면이나 찐템 화면을 첫 화면 캐시에 덮어쓰지 않는다.
+    const cacheKey = url.pathname === '/' || url.pathname === '/index.html' ? '/' :
+      (url.pathname === '/open-chrome/' || url.pathname === '/open-chrome/index.html' ? '/open-chrome/' : null);
     // 네트워크 우선: 성공하면 최신 본문을 캐시에 덮어쓰고, 실패(오프라인) 시 캐시로 대체
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res && res.ok) {
+          if (res && res.ok && cacheKey) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put('/', copy)).catch(() => undefined);
+            caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, copy)).catch(() => undefined);
           }
           return res;
         })
         .catch(() =>
-          caches.match('/').then((cached) => cached || caches.match(req)).then((cached) =>
+          (cacheKey ? caches.match(cacheKey) : caches.match(req)).then((cached) => cached || caches.match('/')).then((cached) =>
             cached || new Response(
               '<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
               + '<title>담아 쇼룸</title><body style="font-family:sans-serif;text-align:center;padding:48px 20px">'

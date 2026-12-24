@@ -56,3 +56,7 @@
 - 기존 GA4 태그를 유지(자동 page_view). `select_item`(정식 items 배열), `product_click`(상품 선택), `purchase_link_click`(외부 구매 링크 클릭, 구매 완료 아님), `sticker_interest`(섹션/관심/소식 클릭)로 구분. Google Analytics 실시간 및 DebugView 수신 확인은 관리 계정에서 별도 필요.
 - OGQ 두 세트의 실제 신청용 ZIP 중 각 4장 미리보기. 승인·판매 미확정.
 - 새우 비스크 크림파스타 관련 기존 8종 추천, 미등록 식재료는 체크 목록만 표시.
+
+## 크롬으로 열기
+- 메인 상단에서 항상 접근 가능한 /open-chrome/ 안내 경로 추가. 안드로이드에서는 Chrome Intent를 사용자 탭으로 실행하고, 불가한 경우 주소 복사/외부 브라우저 안내. 기존 PWA 설치 버튼 및 manifest 유지.
+- 서비스 워커는 첫 화면과 접속 안내를 별개로 캐시.

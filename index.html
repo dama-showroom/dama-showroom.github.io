@@ -1338,6 +1338,15 @@ main#secTop{border-top:0;margin-top:0}
 html[data-theme="dark"] .pasta-sec{background:#18261f;border-color:#38564b;color:#e8efe8}html[data-theme="dark"] .trust-note{background:#203d34;color:#bdebd9}html[data-theme="dark"] .ogq-set{background:#233629;border-color:#596b48}html[data-theme="dark"] .ogq-set h3{color:#f2e6d1}
 @media(max-width:400px){.pasta-sec{padding:12px}.ogq-sets{grid-template-columns:1fr}.pasta-list{grid-template-columns:1fr 1fr}}
 body[data-view="search"] .pasta-sec,body[data-view="living"] .pasta-sec,body[data-view="mealkit"] .pasta-sec,body[data-view="health"] .pasta-sec,body[data-view="store"] .pasta-sec{display:none}@media(max-width:640px){.pasta-list{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(138px,44%);grid-template-columns:none;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}.pasta-list a{scroll-snap-align:start}.pasta-list img{height:92px}}
+/* 앱 내 브라우저에서도 언제든 찾을 수 있는 독립 접속 안내 */
+.chrome-route-wrap{padding:6px 14px 8px}
+.chrome-route{display:flex;align-items:center;min-height:44px;gap:8px;padding:7px 12px;border:1px solid var(--hair);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none}
+.chrome-route b{display:block;font-size:13px;line-height:1.3}
+.chrome-route small{display:block;font-size:11px;color:var(--ink2);line-height:1.35}
+.chrome-route-ic{font-size:19px}.chrome-route-arrow{font-size:23px;margin-left:auto;color:var(--ink2)}
+.chrome-route:focus-visible{outline:2px solid #4C956C;outline-offset:2px}
+@media(min-width:640px){.chrome-route-wrap{padding:8px 24px 10px}.chrome-route{max-width:360px}}
+
 </style>
 </head>
 <body data-view="all" data-theme="all" data-share-url="https://dama-showroom.github.io">
@@ -1415,6 +1424,13 @@ body[data-view="search"] .pasta-sec,body[data-view="living"] .pasta-sec,body[dat
       </div>
     </div>
   </header>
+  <div class="chrome-route-wrap">
+    <a class="chrome-route" href="/open-chrome/" aria-label="크롬으로 쇼룸 열기 및 홈 화면 설치 안내">
+      <span class="chrome-route-ic" aria-hidden="true">🌐</span>
+      <span><b>크롬으로 열기</b><small>홈 화면에 앱 추가하기</small></span>
+      <span class="chrome-route-arrow" aria-hidden="true">›</span>
+    </a>
+  </div>
 
   <div class="rule" aria-hidden="true"></div>
   <div class="controls" id="controls">
@@ -1699,7 +1715,7 @@ body[data-view="search"] .pasta-sec,body[data-view="living"] .pasta-sec,body[dat
       <h2 id="pwaGuideTitle">홈 화면에 쇼룸 추가</h2>
       <p class="evm-lead" id="pwaGuideLead">두 단계면 돼요. 바탕화면에 담아 쇼룸 아이콘이 생겨요.</p>
       <div class="pwa-inapp" id="pwaInAppBox" hidden>
-        <a class="pwa-open" id="pwaOpenChrome" href="intent://dama-showroom.github.io/#Intent;scheme=https;package=com.android.chrome;end" rel="noopener">🌐 크롬으로 열기</a>
+        <a class="pwa-open" id="pwaOpenChrome" href="intent://dama-showroom.github.io/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fdama-showroom.github.io%2Fopen-chrome%2F%3Ffallback%3D1;end" rel="noopener">🌐 크롬으로 열기</a>
         <p class="pwa-inapp-s">버튼이 안 되면 아래처럼 메뉴에서 '다른 브라우저로 열기'를 눌러 주세요.</p>
       </div>
       <ol class="pwa-steps" id="pwaGuideSteps">
