@@ -1,0 +1,74 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>담아 쇼룸 앱 설치</title><meta name="theme-color" content="#14532d">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="담아 쇼룸"><meta name="robots" content="noindex">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/icon-192.png">
+<script>
+window.damaInstallEvent=null;window.damaInstalled=false;
+window.addEventListener('beforeinstallprompt',function(e){
+ e.preventDefault();window.damaInstallEvent=e;window.dispatchEvent(new Event('dama-install-ready'));
+});
+window.addEventListener('appinstalled',function(){
+ window.damaInstallEvent=null;window.damaInstalled=true;window.dispatchEvent(new Event('dama-installed'));
+});
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 14px;background:linear-gradient(160deg,#e6f5ed,#fff9f0);color:#182631;font:16px/1.6 system-ui,-apple-system,sans-serif}
+main{width:min(100%,430px);padding:28px 22px;border:1px solid #d9e7df;border-radius:26px;background:#fff;box-shadow:0 14px 45px #153d2520;text-align:center}
+.app-icon{width:112px;height:112px;border-radius:26px;box-shadow:0 6px 18px #18263118}h1{margin:15px 0 3px;font-size:27px;letter-spacing:-.04em}p{margin:8px 0 15px;color:#526259;word-break:keep-all}.badge{font-size:13px;font-weight:700;color:#14532d}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;font:inherit;font-weight:800;font-size:16px;border:1px solid #b9d7c5;border-radius:13px;padding:12px 10px;margin:10px 0;background:#f5faf6;color:#14532d;text-decoration:none;cursor:pointer}.primary{background:#14532d;color:white;border-color:#14532d}.btn:disabled{opacity:.65;cursor:wait}.btn:focus-visible{outline:3px solid #53d5c4;outline-offset:2px}
+#status{min-height:1.7em;font-size:14px;color:#14532d;font-weight:700;margin:8px 0}.guide{padding:14px;background:#f2f7f3;border-radius:14px;text-align:left;margin-top:15px;font-size:14px}.guide h2{font-size:15px;margin:0 0 7px}.guide ol{padding-left:20px;margin:0}.guide li+li{margin-top:6px}.sub{font-size:13px}.url{overflow-wrap:anywhere;color:#526259;font-size:12px;user-select:all}.back{display:block;margin-top:15px;color:#41554a;font-size:14px;text-underline-offset:3px}
+[hidden]{display:none!important}
+</style></head><body><main>
+<img class="app-icon" src="/icon-192.png" alt="담아 쇼룸 앱 아이콘" width="112" height="112"><h1>담아 쇼룸</h1>
+<div class="badge">무료 웹앱 · 기존 담아 아이콘 그대로</div>
+<p>휴대폰 홈 화면에 담아 쇼룸을 설치하고 앱처럼 바로 열어 보세요.</p>
+<button type="button" class="btn primary" id="installApp">↓ 담아 쇼룸 앱 설치하기</button>
+<div id="status" role="status" aria-live="polite">설치 창이 열리면 ‘설치’를 누르세요.</div>
+<div id="manual" class="guide"><h2>설치 창이 안 열리나요?</h2>
+<ol id="steps"><li>Chrome 앱에서 이 페이지를 열어 주세요.</li><li>오른쪽 위 ⋮ → ‘홈 화면에 추가’ 또는 ‘앱 설치’를 눌러 주세요.</li><li>설치를 확인하면 홈 화면에 담아 아이콘이 생겨요.</li></ol>
+<a class="btn" id="chromeInstall" href="intent://dama-showroom.github.io/install/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fdama-showroom.github.io%2Finstall%2F%3Ffallback%3D1;end">🌐 크롬에서 설치 페이지 열기</a>
+<p class="url">https://dama-showroom.github.io/install/</p>
+<button type="button" class="btn" id="copyInstall">설치 링크 복사</button></div>
+<a class="back" href="/">쇼룸으로 돌아가기</a>
+</main>
+<script>
+(function(){
+ const btn=document.getElementById('installApp'),status=document.getElementById('status'),guide=document.getElementById('manual'),chrome=document.getElementById('chromeInstall');
+ const ua=navigator.userAgent||'', android=/Android/i.test(ua), ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
+ const inAndroidApp=android&&/KAKAOTALK|Instagram|FBAN|FBAV|NAVER|; wv|Version\/4\.0/i.test(ua);
+ const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ let busy=false;
+ function done(){window.damaInstalled=true;btn.textContent='쇼룸 앱 열기';btn.disabled=false;status.textContent='설치된 담아 쇼룸 앱을 이용하면 돼요.';guide.hidden=true;}
+ function ready(){if(!busy&&!standalone()&&!window.damaInstalled)status.textContent='설치 준비 완료! 위 설치 버튼을 눌러 주세요.';}
+ window.addEventListener('dama-install-ready',ready);
+ window.addEventListener('dama-installed',done);
+ if(!android){chrome.hidden=true;document.getElementById('steps').innerHTML=ios
+ ?'<li>Safari에서 이 페이지를 열어 주세요.</li><li>공유 버튼 → 홈 화면에 추가 → 추가를 누르세요.</li>'
+ :'<li>Chrome 또는 Edge에서 이 페이지를 열어 주세요.</li><li>주소창의 설치 아이콘이나 브라우저 메뉴에서 앱 설치를 선택하세요.</li>';}
+ if(new URLSearchParams(location.search).has('fallback'))status.textContent='크롬이 자동으로 열리지 않았어요. 설치 링크를 복사해 직접 열어 주세요.';
+ if(standalone()||window.damaInstalled)done();else if(window.damaInstallEvent)ready();else if(inAndroidApp){btn.textContent='↓ 크롬에서 앱 설치하기';status.textContent='카카오톡 등 앱 내부에서는 크롬을 열어 설치를 계속해 주세요.';}
+ btn.addEventListener('click',async function(){
+  if(window.damaInstalled||standalone()){location.href='/';return;}
+  if(busy)return;
+  const event=window.damaInstallEvent;
+  if(!event&&inAndroidApp){guide.hidden=false;status.textContent='크롬 연결을 시도했어요. 열리지 않으면 아래 안내를 따라 주세요.';location.href=chrome.href;return;}
+  if(!event){guide.hidden=false;status.textContent=ios?'Safari 공유 메뉴에서 홈 화면에 추가해 주세요.':'설치 창을 열 수 없는 브라우저이거나 이미 설치된 상태일 수 있어요. 아래 방법을 이용해 주세요.';return;}
+  window.damaInstallEvent=null;busy=true;btn.disabled=true;
+  try {
+   await event.prompt();
+   const choice=await event.userChoice;
+   if(choice&&choice.outcome==='accepted'){if(!window.damaInstalled)status.textContent='설치를 선택했어요. 홈 화면에서 담아 쇼룸 아이콘을 확인해 주세요.';}
+   else if(!window.damaInstalled)status.textContent='설치를 취소했어요. 브라우저 메뉴에서 다시 설치할 수 있어요.';
+  } catch(e){if(!window.damaInstalled){status.textContent='설치 창을 열지 못했어요. 아래 방법으로 설치해 주세요.';guide.hidden=false;}}
+  finally{busy=false;btn.disabled=false;}
+ });
+ document.getElementById('copyInstall').addEventListener('click',async function(){
+  try{await navigator.clipboard.writeText('https://dama-showroom.github.io/install/');status.textContent='설치 링크를 복사했어요.';}
+  catch(e){const range=document.createRange();range.selectNodeContents(document.querySelector('.url'));const select=window.getSelection();select.removeAllRanges();select.addRange(range);status.textContent='설치 링크를 선택했어요. 길게 눌러 복사해 주세요.';}
+ });
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>{});
+})();
+</script></body></html>

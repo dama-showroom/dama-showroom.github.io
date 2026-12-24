@@ -2,8 +2,8 @@
  * 상품·할인가는 매일 바뀌므로 항상 네트워크에서 최신 화면을 받아온다.
  * 오프라인일 때만 마지막으로 받아 둔 첫 화면(index.html)을 보여 준다.
  */
-const CACHE_NAME = 'dama-showroom-shell-v3';
-const SHELL_URLS = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/open-chrome/'];
+const CACHE_NAME = 'dama-showroom-shell-v4';
+const SHELL_URLS = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/open-chrome/', '/install/'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -31,7 +31,8 @@ self.addEventListener('fetch', (event) => {
   if (isNav) {
     // 별도 안내 화면이나 찐템 화면을 첫 화면 캐시에 덮어쓰지 않는다.
     const cacheKey = url.pathname === '/' || url.pathname === '/index.html' ? '/' :
-      (url.pathname === '/open-chrome/' || url.pathname === '/open-chrome/index.html' ? '/open-chrome/' : null);
+      (url.pathname === '/open-chrome/' || url.pathname === '/open-chrome/index.html' ? '/open-chrome/' :
+        (url.pathname === '/install/' || url.pathname === '/install/index.html' ? '/install/' : null));
     // 네트워크 우선: 성공하면 최신 본문을 캐시에 덮어쓰고, 실패(오프라인) 시 캐시로 대체
     event.respondWith(
       fetch(req)
