@@ -21,11 +21,6 @@
 <meta name="apple-mobile-web-app-title" content="담아 쇼룸">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="/manifest.webmanifest">
-<script>/* 설치 이벤트는 페이지 로딩 초기에 보관하고, 클릭에서만 실행한다. */
-window.__damaInstallPrompt=null;
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__damaInstallPrompt=e;});
-window.addEventListener('appinstalled',function(){window.__damaInstallPrompt=null;});
-</script>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>
 /* 🕒 2026-12-21 낮/밤 자동 테마 — 첫 페인트 전에 즉시 적용(FOUC 없음): 낮 07:00~18:59=light · 밤 19:00~06:59=dark · 수동 선택(localStorage dama-theme-manual-v1) 우선 */
@@ -1343,19 +1338,6 @@ main#secTop{border-top:0;margin-top:0}
 html[data-theme="dark"] .pasta-sec{background:#18261f;border-color:#38564b;color:#e8efe8}html[data-theme="dark"] .trust-note{background:#203d34;color:#bdebd9}html[data-theme="dark"] .ogq-set{background:#233629;border-color:#596b48}html[data-theme="dark"] .ogq-set h3{color:#f2e6d1}
 @media(max-width:400px){.pasta-sec{padding:12px}.ogq-sets{grid-template-columns:1fr}.pasta-list{grid-template-columns:1fr 1fr}}
 body[data-view="search"] .pasta-sec,body[data-view="living"] .pasta-sec,body[data-view="mealkit"] .pasta-sec,body[data-view="health"] .pasta-sec,body[data-view="store"] .pasta-sec{display:none}@media(max-width:640px){.pasta-list{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(138px,44%);grid-template-columns:none;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}.pasta-list a{scroll-snap-align:start}.pasta-list img{height:92px}}
-/* 앱 내 브라우저에서도 언제든 찾을 수 있는 독립 접속 안내 */
-.chrome-route-wrap{padding:6px 14px 8px}
-.chrome-route{display:flex;align-items:center;min-height:44px;gap:8px;padding:7px 12px;border:1px solid var(--hair);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none}
-.chrome-route b{display:block;font-size:13px;line-height:1.3}
-.chrome-route small{display:block;font-size:11px;color:var(--ink2);line-height:1.35}
-.chrome-route-ic{font-size:19px}.chrome-route-arrow{font-size:23px;margin-left:auto;color:var(--ink2)}
-.chrome-route:focus-visible{outline:2px solid #4C956C;outline-offset:2px}
-.install-route{background:#14532d;color:#fff;border-color:#14532d;min-height:58px;margin-bottom:6px}
-.install-route small,.install-route .chrome-route-arrow{color:#e7f5eb}
-.install-route-icon{border-radius:9px;flex:0 0 36px;background:#fff}
-
-@media(min-width:640px){.chrome-route-wrap{padding:8px 24px 10px}.chrome-route{max-width:360px}}
-
 </style>
 </head>
 <body data-view="all" data-theme="all" data-share-url="https://dama-showroom.github.io">
@@ -1433,18 +1415,6 @@ body[data-view="search"] .pasta-sec,body[data-view="living"] .pasta-sec,body[dat
       </div>
     </div>
   </header>
-  <div class="chrome-route-wrap">
-    <a class="chrome-route install-route" id="installRoute" href="/install/" aria-label="담아 쇼룸 웹앱 설치하기">
-      <img src="/icon-192.png" width="36" height="36" alt="" class="install-route-icon">
-      <span><b>담아 쇼룸 앱 설치하기</b><small>휴대폰 홈 화면에 담아 아이콘 추가</small></span>
-      <span class="chrome-route-arrow" aria-hidden="true">↓</span>
-    </a>
-    <a class="chrome-route" href="/open-chrome/" aria-label="크롬으로 쇼룸 열기 및 홈 화면 설치 안내">
-      <span class="chrome-route-ic" aria-hidden="true">🌐</span>
-      <span><b>크롬으로 열기</b><small>홈 화면에 앱 추가하기</small></span>
-      <span class="chrome-route-arrow" aria-hidden="true">›</span>
-    </a>
-  </div>
 
   <div class="rule" aria-hidden="true"></div>
   <div class="controls" id="controls">
@@ -1729,7 +1699,7 @@ body[data-view="search"] .pasta-sec,body[data-view="living"] .pasta-sec,body[dat
       <h2 id="pwaGuideTitle">홈 화면에 쇼룸 추가</h2>
       <p class="evm-lead" id="pwaGuideLead">두 단계면 돼요. 바탕화면에 담아 쇼룸 아이콘이 생겨요.</p>
       <div class="pwa-inapp" id="pwaInAppBox" hidden>
-        <a class="pwa-open" id="pwaOpenChrome" href="intent://dama-showroom.github.io/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fdama-showroom.github.io%2Fopen-chrome%2F%3Ffallback%3D1;end" rel="noopener">🌐 크롬으로 열기</a>
+        <a class="pwa-open" id="pwaOpenChrome" href="intent://dama-showroom.github.io/#Intent;scheme=https;package=com.android.chrome;end" rel="noopener">🌐 크롬으로 열기</a>
         <p class="pwa-inapp-s">버튼이 안 되면 아래처럼 메뉴에서 '다른 브라우저로 열기'를 눌러 주세요.</p>
       </div>
       <ol class="pwa-steps" id="pwaGuideSteps">
@@ -2743,7 +2713,7 @@ body[data-view="search"] .pasta-sec,body[data-view="living"] .pasta-sec,body[dat
 
   /* ── 📲 PWA: 이벤트 칸의 '홈 화면에 쇼룸 추가' (beforeinstallprompt + 2단계 안내 모달) ── */
   (function pwaInit(){
-    var deferred=window.__damaInstallPrompt||null;
+    var deferred=null;
     var guide=$('#pwaGuideModal'), guideLastFocus=null;
     var isStandalone=false;
     try{
@@ -2892,43 +2862,88 @@ body[data-view="search"] .pasta-sec,body[data-view="living"] .pasta-sec,body[dat
       });
     }
     if(isStandalone) pwaHideCards();
-    /* prompt()는 반드시 사용자의 실제 버튼 탭에서 호출한다. */
-    function runPrompt(fallback){
-      var ev0=deferred||window.__damaInstallPrompt;
-      if(!ev0||typeof ev0.prompt!=='function') return false;
-      deferred=null;window.__damaInstallPrompt=null;
+    /* beforeinstallprompt 지연 대기 (2026-12-20 보완): 페이지 열자마자 눌렀는데 이벤트가 아직 안 왔으면 최대 2.5초 기다렸다가
+       오면 즉시 네이티브 설치 창(prompt), 끝내 안 오면 #pwaGuideModal을 연다. (인앱·아이폰은 이벤트가 없으므로 바로 안내 모달) */
+    var BIP_WAIT_MS=2500;
+    var installWait=null;
+    function runPrompt(){
+      if(!deferred||typeof deferred.prompt!=='function') return false;
+      var ev0=deferred;
+      deferred=null;
       try{
-        var result=ev0.prompt();
-        if(result&&result.catch) result.catch(function(){if(fallback) fallback();});
+        ev0.prompt();
         if(ev0.userChoice&&ev0.userChoice.then){
           ev0.userChoice.then(function(choice){
             if(choice&&choice.outcome==='accepted'){
-              showToast('📲 설치를 선택했어요. 홈 화면에서 담아 쇼룸을 확인해 주세요.');
+              pwaHideCards();
+              showToast('📲 홈 화면에 쇼룸이 추가되었어요!');
+              var em=$('#eventModal'); if(em&&!em.hidden) closeEvent();
+              var wm=$('#welcomeModal'); if(wm&&!wm.hidden) wcCloseFn();
             }
-          }).catch(function(){});
+          });
         }
         return true;
-      }catch(err){return false;}
+      }catch(err){ return false; }
+    }
+    function setWaitState(btn,on){
+      if(!btn) return;
+      if(on){
+        if(btn.__pwaOrig==null) btn.__pwaOrig=btn.innerHTML;
+        btn.classList.add('pwa-waiting');
+        btn.setAttribute('aria-busy','true');
+        btn.innerHTML='<span aria-hidden="true">⏳</span> 설치 창 여는 중...';
+      }else{
+        btn.classList.remove('pwa-waiting');
+        btn.removeAttribute('aria-busy');
+        if(btn.__pwaOrig!=null){ btn.innerHTML=btn.__pwaOrig; btn.__pwaOrig=null; }
+      }
+    }
+    function finishWait(){
+      if(!installWait) return null;
+      var w=installWait;
+      installWait=null;
+      clearTimeout(w.timer);
+      setWaitState(w.btn,false);
+      return w;
     }
     window.addEventListener('beforeinstallprompt',function(e){
-      e.preventDefault();deferred=e;isStandalone=false;document.documentElement.classList.add('pwa-ready');
+      e.preventDefault();
+      deferred=e;
+      isStandalone=false;
+      document.documentElement.classList.add('pwa-ready');
+      if(installWait){
+        finishWait();
+        if(!runPrompt()) openGuide();
+      }
     });
     window.addEventListener('appinstalled',function(){
-      deferred=null;window.__damaInstallPrompt=null;pwaHideCards();
-      showToast('📲 쇼룸 앱이 설치되었어요!');
+      deferred=null;
+      if(installWait) finishWait();
+      pwaHideCards();
+      showToast('📲 홈 화면에 쇼룸이 추가되었어요!');
     });
     $$('[data-pwa-install]').forEach(function(btn){
       btn.addEventListener('click',function(e){
         e.preventDefault();
-        if(!isStandalone&&runPrompt(function(){location.href='/install/';})) return;
-        location.href='/install/';
+        if(installWait) return;
+        var c=pwaGuideCase();
+        /* 네이티브 설치(beforeinstallprompt)는 안드로이드 일반 브라우저·PC 크롬/엣지에서만. 인앱(QR WebView·카톡 등)·아이폰은 바로 안내 모달 */
+        if(c.key==='android'||c.key==='pc'){
+          if(deferred&&typeof deferred.prompt==='function'){
+            if(!runPrompt()) openGuide();
+            return;
+          }
+          installWait={btn:btn,timer:null};
+          setWaitState(btn,true);
+          installWait.timer=setTimeout(function(){
+            if(!installWait) return;
+            finishWait();
+            if(!runPrompt()) openGuide();
+          },BIP_WAIT_MS);
+          return;
+        }
+        openGuide();
       });
-    });
-    var installRoute=$('#installRoute');
-    if(installRoute) installRoute.addEventListener('click',function(e){
-      if(isStandalone) return;
-      if(runPrompt(function(){location.href='/install/';})) e.preventDefault();
-      // 설치 이벤트가 아직 없으면 기본 링크로 독립 설치 안내 페이지를 연다.
     });
     /* 서비스워커 등록 — 최신 상품·할인가를 항상 네트워크에서 받도록 네트워크 우선 SW */
     if('serviceWorker' in navigator){
