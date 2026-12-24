@@ -2,7 +2,7 @@
  * 상품·할인가는 매일 바뀌므로 항상 네트워크에서 최신 화면을 받아온다.
  * 오프라인일 때만 마지막으로 받아 둔 첫 화면(index.html)을 보여 준다.
  */
-const CACHE_NAME = 'dama-showroom-shell-v1';
+const CACHE_NAME = 'dama-showroom-shell-v2';
 const SHELL_URLS = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (event) => {

@@ -1320,6 +1320,24 @@ main#secTop{border-top:0;margin-top:0}
   .sticker-sec{margin:22px 12px 0;padding:16px 14px 14px}
   .sticker-title{font-size:18px}
 }
+
+/* 2026-12-24 trust, OGQ and pasta editorial */
+.trust-note{margin:12px 14px;padding:12px 14px;border:1px solid #a9d8ca;background:#e8f6f1;color:#174d41;border-radius:12px;font-size:13px;line-height:1.6}
+.price-row .price.unverified{font-size:13px;white-space:normal;color:var(--ink2);font-weight:750}
+.price-status{font-size:11px;color:var(--ink2);line-height:1.5;margin-top:6px}
+.pasta-sec{margin:16px 14px;padding:18px;border:1px solid #d6dcd2;border-radius:20px;background:var(--paper,#fff);color:var(--ink);scroll-margin-top:180px}
+.pasta-kicker{font-size:11px;font-weight:800;letter-spacing:.1em;color:#a56a42;margin:0 0 8px}
+.pasta-sec h2{font-size:22px;margin:0 0 6px}.pasta-sec p{font-size:13px;line-height:1.6}.pasta-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:8px;margin:15px 0}
+.pasta-list a{display:flex;flex-direction:column;border:1px solid #c3d7d0;border-radius:13px;overflow:hidden;text-decoration:none;color:inherit;min-width:0}
+.pasta-list img{width:100%;height:104px;object-fit:cover;background:#f1f5f2}.pasta-list span{padding:8px;font-size:13px;font-weight:750;line-height:1.4}.pasta-list small{padding:0 8px 9px;color:#227861;font-size:12px}
+.pasta-check,.pasta-disclaimer{margin:10px 0 0}.pasta-disclaimer{font-size:12px!important;opacity:.85}
+.ogq-sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.ogq-set{background:rgba(255,255,255,.55);border:1px solid #e4d8b7;border-radius:14px;padding:10px;min-width:0}
+.ogq-set h3{font-size:15px;margin:0 0 8px;color:#45321d}.ogq-samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.ogq-samples img{width:100%;height:auto;object-fit:contain;aspect-ratio:9/8}
+.ogq-interest{width:100%;margin-top:8px;min-height:42px;border:1px solid #ba894e;border-radius:10px;font-weight:750;font-size:12px;color:#684c2a;background:#fff5e5}
+html[data-theme="dark"] .pasta-sec{background:#18261f;border-color:#38564b;color:#e8efe8}html[data-theme="dark"] .trust-note{background:#203d34;color:#bdebd9}html[data-theme="dark"] .ogq-set{background:#233629;border-color:#596b48}html[data-theme="dark"] .ogq-set h3{color:#f2e6d1}
+@media(max-width:400px){.pasta-sec{padding:12px}.ogq-sets{grid-template-columns:1fr}.pasta-list{grid-template-columns:1fr 1fr}}
+body[data-view="search"] .pasta-sec,body[data-view="living"] .pasta-sec,body[data-view="mealkit"] .pasta-sec,body[data-view="health"] .pasta-sec,body[data-view="store"] .pasta-sec{display:none}@media(max-width:640px){.pasta-list{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(138px,44%);grid-template-columns:none;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}.pasta-list a{scroll-snap-align:start}.pasta-list img{height:92px}}
 </style>
 </head>
 <body data-view="all" data-theme="all" data-share-url="https://dama-showroom.github.io">
@@ -1413,7 +1431,7 @@ main#secTop{border-top:0;margin-top:0}
       <a class="qj qj-jj" href="/jjintem/" target="_blank" rel="noopener" data-qj="jjintem"><span class="qj-ic" aria-hidden="true">✨</span><span class="qj-tx">담아의 찐템<small>식품 18선</small></span></a>
       <button type="button" class="qj qj-kitchen" data-jump-cat="living:jajwi"><span class="qj-ic" aria-hidden="true">🧺</span><span class="qj-tx">자취 주방템<small>10종</small></span></button>
       <button type="button" class="qj qj-party" data-jump-cat="living:party"><span class="qj-ic" aria-hidden="true">🎄</span><span class="qj-tx">연말 홈파티<small>5종</small></span></button>
-      <button type="button" class="qj qj-sticker" data-jump-sticker><span class="qj-ic" aria-hidden="true">🎨</span><span class="qj-tx">스티커<small>출시 예정</small></span></button>
+      <button type="button" class="qj qj-sticker" data-jump-sticker><span class="qj-ic" aria-hidden="true">🎨</span><span class="qj-tx">스티커<small>OGQ 심사 중</small></span></button>
     </nav>
   </div>
 
@@ -1460,32 +1478,46 @@ main#secTop{border-top:0;margin-top:0}
       <div class="sec-head-main">
         <p class="sec-kicker" id="secKicker">Dama Showroom</p>
         <h2 id="secTitle">전체 상품</h2>
-        <p class="sec-sub" id="secSub">🧺 살림·겨울 2395종 · 🍲 밀키트·간편식 674종 · 🥤 건강·다이어트·간식 314종 — 자취 주방템·연말 홈파티 신상 추가, 세 테마 3383종을 가격이 낮은 순서로 모았어요</p>
+        <p class="sec-sub" id="secSub">🧺 살림·겨울 2395종 · 🍲 밀키트·간편식 674종 · 🥤 건강·다이어트·간식 314종 — 자취 주방템·연말 홈파티 신상 추가, 세 테마 3383종을 담아 추천순으로 소개해요</p>
       </div>
       <div class="sec-side">
         <span class="sec-count" id="secCount"><b>3383</b>종</span>
-        <button type="button" class="sort-btn" id="sortBtn" aria-label="정렬 순서 바꾸기"><span id="sortLabel">가격 낮은 순 ↑</span></button>
+        <button type="button" class="sort-btn" id="sortBtn" aria-label="정렬 순서 바꾸기"><span id="sortLabel">담아 추천순</span></button>
       </div>
     </div>
 
     <div class="pills">
-      <a class="jjintem-mini" href="/jjintem/" target="_blank" rel="noopener"><span>✨ 담아의 찐템 18선 →</span></a>
+      <a class="jjintem-mini" href="/jjintem/" target="_blank" rel="noopener"><span>✨ 담아의 찐템 33선 →</span></a>
       <a class="store-mini" href="https://smartstore.naver.com/dambaek_food" target="_blank" rel="noopener"><span>🍊 담백한곳간 스마트스토어 →</span></a>
 
-    <a class="mandu-spotlight" href="https://link.coupang.com/re/AFFSDP?lptag=AF6088873&amp;pageKey=8653104122&amp;itemId=25120616594&amp;traceid=V0-211-835d3fe2aa35bddf" target="_blank" rel="sponsored noopener" data-spotlight-id="8653104122" data-spotlight-name="한성기업 속찬만두 (냉동) 1kg" data-spotlight-price="5800" data-spotlight-cat="밀키트·간편식">
+    <a class="mandu-spotlight" href="https://link.coupang.com/re/AFFSDP?lptag=AF6088873&amp;pageKey=8653104122&amp;itemId=25120616594&amp;traceid=V0-211-835d3fe2aa35bddf" target="_blank" rel="sponsored noopener" data-spotlight-id="8653104122" data-spotlight-name="한성기업 속찬만두 (냉동) 1kg" data-spotlight-cat="밀키트·간편식">
       <div class="ms-img"><img src="assets/mealkit/sokchan_mandu.jpg" alt="한성기업 속찬만두 (냉동), 1kg, 1개" width="176" height="176" decoding="async"></div>
       <div class="ms-body">
         <span class="ms-badge">🔥 담아 오늘의 강추 · 떡만둣국 찰떡</span>
         <p class="ms-title">한성기업 속찬만두 (냉동) 1kg</p>
-        <p class="ms-sub">로켓프레시 · 1kg 대용량 · 당면·부추 꽉 찬 속</p>
+        <p class="ms-sub">1kg 대용량 · 최종 옵션은 판매처에서 확인</p>
         <div class="ms-row">
-          <span class="ms-price">5,800원<small>(100g당 580원)</small></span>
-          <span class="ms-cta">쿠팡에서 보기 →</span>
+          <span class="ms-price">가격·재고 확인 불가</span>
+          <span class="ms-cta">최종 가격 확인 →</span>
         </div>
       </div>
     </a>
     </div>
 
+    <div class="trust-note" role="note"><strong>가격·재고 실시간 확인 불가</strong> · 표시된 상품은 기존 등록 정보 기준입니다. 단위가와 옵션가가 다를 수 있으니 구매 페이지에서 최종 판매가·재고·배송비를 확인하세요.</div>
+    <section class="pasta-sec" id="pastaSec" aria-labelledby="pastaTitle">
+      <p class="pasta-kicker">DAMA'S KITCHEN · 크리스마스 디너 · 12월 24일 저녁 공개 예정</p>
+      <h2 id="pastaTitle">새우 비스크 크림파스타</h2>
+      <p>새우 머리로 풍미를 내고 생크림과 토마토소스를 1:1로. 오늘의 장보기와 주방템 추천이에요.</p>
+      <div class="pasta-list" id="pastaList"></div>
+      <p class="pasta-check"><strong>장보기 체크</strong> 새우(머리 있는 것) · 스파게티면 · 올리브오일 · 버터 · 생크림 · 토마토소스 · 치킨스톡 · 통후추 · 어린잎 채소. 쇼룸에 정확한 상품이 없는 재료는 장보기 목록만 제공해요.</p>
+      <h2 id="steakTitle" class="steak-title" style="margin-top:22px">크리스마스 스테이크</h2>
+      <p>스테이크 굽기와 레스팅, 홈파티 플레이팅에 어울리는 주방템을 함께 모았어요.</p>
+      <div class="pasta-list" id="steakList" aria-labelledby="steakTitle"></div>
+      <p class="pasta-check"><strong>스테이크 장보기 체크</strong> 스테이크용 소고기 · 버터 · 소금 · 통후추 · 마늘. 정확한 부위·용량이 등록되지 않은 식재료는 구매 링크 없이 목록으로만 안내해요.</p>
+      <p class="pasta-disclaimer">관련 상품 추천이며 실제 사용 브랜드로 확인된 것은 아닙니다. 쿠팡파트너스 활동으로 일정액의 수수료를 제공받을 수 있습니다.</p>
+      <p><a href="https://www.instagram.com/dama_harunote/" target="_blank" rel="noopener" data-christmas-content="instagram">담아 크리스마스 요리 영상 소식 보기</a></p>
+    </section>
     <div class="grid" id="grid" data-view="all"></div>
 
     <div class="more-wrap" id="moreWrap" hidden>
@@ -1507,18 +1539,12 @@ main#secTop{border-top:0;margin-top:0}
     </a>
 
     <section class="sticker-sec" id="stickerSec" aria-labelledby="stickerTitle">
-      <p class="sticker-kicker">Dama &amp; Dambaek · Coming Soon</p>
-      <h2 class="sticker-title" id="stickerTitle">🎨 담아·담백이 스티커 <span>출시 예정</span></h2>
-      <p class="sticker-sub">쌀알 머리 오빠 <b>담백이</b>와 물방울 머리 여동생 <b>담아</b> — 담백한곳간·담백한 하루노트·담아 채널에서 함께 쓰는 남매 캐릭터를 카카오톡 이모티콘·스티커로 준비하고 있어요.</p>
-      <div class="sticker-previews" aria-label="담아·담백이 캐릭터 미리보기">
-        <figure class="st-main"><img src="assets/sticker/sticker-duo.jpg" alt="웃으며 손인사하는 담백이와 담아 남매 캐릭터" width="640" height="568" loading="lazy" decoding="async"><figcaption>웃는 남매</figcaption></figure>
-        <figure class="st-sub"><img src="assets/sticker/sticker-wink.jpg" alt="윙크하고 장난치는 담백이와 담아" width="640" height="568" loading="lazy" decoding="async"><figcaption>윙크 · 장난</figcaption></figure>
-        <figure class="st-sub"><img src="assets/sticker/sticker-hanbok.jpg" alt="한복 입고 새해 인사하는 담백이와 담아" width="640" height="568" loading="lazy" decoding="async"><figcaption>한복 남매</figcaption></figure>
-      </div>
-      <div class="sticker-cta-row">
-        <a class="sticker-cta" href="https://www.instagram.com/dama_harunote/" target="_blank" rel="noopener" data-sticker-cta="1">출시 소식 보기 <small>@dama_harunote</small> <span class="arr" aria-hidden="true">→</span></a>
-        <p class="sticker-note">정확한 출시일은 아직 정해지지 않았어요. 출시 소식은 인스타그램 <b>@dama_harunote</b> 에서 가장 먼저 알려드려요. 사전 예약·결제는 없어요.</p>
-      </div>
+      <p class="sticker-kicker">DAMA &amp; DAMBAEK · OGQ</p>
+      <h2 class="sticker-title" id="stickerTitle">🎨 담아·담백이 스티커 <span>승인 대기</span></h2>
+      <p class="sticker-sub"><b>OGQ 스티커 심사 신청 완료</b> · 두 캐릭터 각각 24종, 총 48종으로 준비했어요. 아직 승인·판매가 확정된 것은 아니에요.</p>
+      <div class="ogq-sets"><article class="ogq-set"><h3>담아 24종</h3><div class="ogq-samples"><img src="assets/sticker/ogq-dama-1.webp" alt="담아 OGQ 제출용 스티커 1번" loading="lazy" width="360" height="320"><img src="assets/sticker/ogq-dama-4.webp" alt="담아 OGQ 제출용 스티커 4번" loading="lazy" width="360" height="320"><img src="assets/sticker/ogq-dama-9.webp" alt="담아 OGQ 제출용 스티커 9번" loading="lazy" width="360" height="320"><img src="assets/sticker/ogq-dama-13.webp" alt="담아 OGQ 제출용 스티커 13번" loading="lazy" width="360" height="320"></div><button type="button" class="ogq-interest" data-sticker-interest="dama">♡ 담아 스티커 관심 있어요</button></article><article class="ogq-set"><h3>담백이 24종</h3><div class="ogq-samples"><img src="assets/sticker/ogq-dambaek-1.webp" alt="담백이 OGQ 제출용 스티커 1번" loading="lazy" width="360" height="320"><img src="assets/sticker/ogq-dambaek-4.webp" alt="담백이 OGQ 제출용 스티커 4번" loading="lazy" width="360" height="320"><img src="assets/sticker/ogq-dambaek-9.webp" alt="담백이 OGQ 제출용 스티커 9번" loading="lazy" width="360" height="320"><img src="assets/sticker/ogq-dambaek-13.webp" alt="담백이 OGQ 제출용 스티커 13번" loading="lazy" width="360" height="320"></div><button type="button" class="ogq-interest" data-sticker-interest="dambaek">♡ 담백이 스티커 관심 있어요</button></article></div>
+      <div class="sticker-cta-row"><a class="sticker-cta" href="https://www.instagram.com/dama_harunote/" target="_blank" rel="noopener" data-sticker-cta="1">승인·출시 소식 보기 <small>@dama_harunote</small></a>
+      <p class="sticker-note">심사 승인 및 출시일 미확정 · 사전 예약·결제 없음. 위 이미지는 신청용 스티커 미리보기입니다.</p></div>
     </section>
 
     <footer>
@@ -1529,7 +1555,7 @@ main#secTop{border-top:0;margin-top:0}
       </nav>
       <button type="button" class="foot-share" data-share><span aria-hidden="true">🔗</span> 쇼룸 링크 복사 · 공유</button>
       <p class="brandline">담아 쇼룸 <span>·</span> 쿠팡 쇼룸 3383종 <span>·</span> 담백한곳간 직영특가 10종</p>
-      <p class="disclosure" id="footerDisclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>상품 가격·재고는 등록 시점 기준이며 구매 시점에 달라질 수 있습니다. (가격·재고 반영일 2026-12-24)</p>
+      <p class="disclosure" id="footerDisclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>실시간 가격·재고 확인 불가. 등록 가격은 참고용이며 단위·옵션이 다를 수 있어요. 최종 판매가·배송비·재고는 반드시 구매 페이지에서 확인해 주세요.</p>
     </footer>
   </main>
 
@@ -1698,7 +1724,7 @@ main#secTop{border-top:0;margin-top:0}
   var isCons=function(q){return /^[ㄱ-ㅎ]+$/.test(q);};
 
   /* 빌드 스크립트가 끼워 넣는 설정 (테마·카테고리·섹션 문구·히어로·인기 검색어) */
-  var CFG={"themes":{"living":{"emoji":"🧺","label":"살림·겨울","short":"살림","count":2395,"top":84,"cats":[{"id":"reel","label":"릴스 살림템","count":8},{"id":"kitchen","label":"주방·자취","count":196},{"id":"jajwi","label":"자취 주방템","count":10},{"id":"winter","label":"겨울·방한","count":92},{"id":"xmas","label":"크리스마스","count":47},{"id":"party","label":"연말 홈파티","count":5},{"id":"clean","label":"청소·수납","count":128},{"id":"deskcar","label":"데스크·차량","count":112},{"id":"study","label":"학업·문구","count":377},{"id":"daily","label":"생필품","count":192},{"id":"beauty","label":"뷰티·생활","count":280},{"id":"toy","label":"보드게임·완구","count":170},{"id":"digital","label":"디지털·모바일","count":161},{"id":"pet","label":"반려동물·애견","count":169},{"id":"fashion","label":"패션·잡화","count":58},{"id":"women","label":"여성의류","count":21},{"id":"fitness","label":"홈트·운동","count":17},{"id":"home","label":"홈인테리어·데코","count":70},{"id":"appliance","label":"가전·생활가전","count":67},{"id":"bath","label":"욕실·위생","count":41},{"id":"baby","label":"유아·출산","count":108},{"id":"sports","label":"스포츠·아웃도어","count":23},{"id":"camp","label":"캠핑·아웃도어","count":11},{"id":"golf","label":"골프·구기","count":15},{"id":"fishing","label":"낚시·레저","count":5},{"id":"garden","label":"가드닝·식물","count":6},{"id":"diy","label":"공구·철물","count":24}]},"mealkit":{"emoji":"🍲","label":"밀키트·간편식","short":"밀키트","count":674,"top":18,"cats":[{"id":"fresh","label":"로켓프레시","count":360},{"id":"stew","label":"찌개·전골","count":48},{"id":"noodle","label":"면·파스타","count":62},{"id":"rice","label":"밥·볶음밥","count":25},{"id":"snack","label":"떡볶이·만두·간식","count":107},{"id":"meat","label":"고기·별미","count":48},{"id":"anju","label":"안주·홈파티","count":24}]},"health":{"emoji":"🥤","label":"건강·다이어트·간식","short":"건강","count":314,"top":15,"cats":[{"id":"protein","label":"단백질·쉐이크","count":22},{"id":"drink","label":"제로·음료","count":36},{"id":"snack","label":"간식·과자","count":58},{"id":"gift","label":"과자·선물세트","count":40},{"id":"baby","label":"아기간식","count":51},{"id":"nut","label":"견과·건과","count":24},{"id":"tea","label":"차·커피","count":22},{"id":"vita","label":"영양·다이어트","count":11},{"id":"muscle","label":"근육·고단백","count":50}]},"store":{"emoji":"🍊","label":"담백한곳간 직영특가","short":"직영특가","count":10,"top":0,"cats":[{"id":"fruit","label":"제철 과일·채소","count":5},{"id":"seafood","label":"수산","count":2},{"id":"pantry","label":"건강·간식","count":2},{"id":"meat","label":"정육·선물","count":1}]}},"meta":{"allAll":{"kicker":"Dama Showroom","title":"전체 상품","sub":"🧺 살림·겨울 2395 · 🍲 밀키트·간편식 674 · 🥤 건강·다이어트·간식 314 — 자취 주방템·연말 홈파티 신상과 모던하우스·보쉬·메디필·가그린·아모스·센카·깨끗한나라·KitKat·신라면·오뚜기밥·과자 선물세트·장난감·크리스마스·2027 다이어리·동지 팥죽·연말 안주까지 3383종을 가격이 낮은 순서로 모았어요 · ★대표 배지는 대표 추천 상품"},"allTop":{"kicker":"Curated Selection","title":"전체 대표 추천 117종","sub":"세 테마에서 고른 대표·특가 상품 117종 · 가격이 낮은 순"},"living":{"all":{"kicker":"All Items","title":"전체 살림·겨울","sub":"가격이 저렴한 순서로 정렬했어요 · 대표 추천은 카드의 ★대표 배지 · 릴스 살림템·캠핑·골프·낚시·가드닝·공구·주방·자취 주방템·크리스마스·연말 홈파티·장난감·문구·여성의류 2395종 한눈에"},"top":{"kicker":"Curated Selection","title":"대표 추천 6종","sub":"릴스에서 소개한 청소기와 겨울·살림 대표 상품 · 가격 낮은 순"},"reel":{"kicker":"Reels Edit","title":"릴스 살림템","sub":"릴스에서 소개한 살림 아이템"},"kitchen":{"kicker":"Kitchen & Living","title":"주방·자취","sub":"자취 필수 주방가전·주방템 · 냄비·프라이팬·조리도구·식기건조대·보관용기·수세미까지 주방·자취 196종 · 가격 낮은 순"},"winter":{"kicker":"Winter Edit","title":"겨울·방한","sub":"단열·난방·슬리퍼·극세사이불·수면양말까지 겨울 아이템 52종"},"clean":{"kicker":"Clean & Storage","title":"청소·수납","sub":"대청소와 옷장 정리를 위한 청소·수납템 15종"},"deskcar":{"kicker":"Desk & Car","title":"데스크·차량","sub":"책상 위 데스크테리어와 차량용품 12종"},"beauty":{"kicker":"Beauty & Home","title":"뷰티·생활","sub":"스킨케어·기저귀·생리대·생활용품 32종"},"study":{"kicker":"Study & Stationery","title":"학업·문구","sub":"볼펜·샤프·형광펜·노트·포스트잇·복사용지·테이프·독서대·수정테이프·클리어화일·지우개·단어장·2027 다이어리·플래너·캘린더·포토앨범·수첩까지 학업·문구 377종 · 가격 낮은 순"},"daily":{"kicker":"Daily Essentials","title":"생필품","sub":"세제·섬유유연제·주방세제·세정제·탈취제·건전지·고무장갑·화장지·세탁망·수세미·위생롤백·세탁세제·과일채소 세척제까지 매일 쓰는 생필품 189종 · 가격 낮은 순"},"xmas":{"kicker":"Christmas Edit","title":"크리스마스 용품","sub":"미니트리·트리 장식볼·오너먼트·LED 전구·가랜드·산타 모자·카드·선물 포장·크리스마스 포장지까지 크리스마스 용품 47종 · 가격 낮은 순"},"toy":{"kicker":"Play & Gift Edit","title":"보드게임·완구","sub":"레고·블록·자석블럭·소꿉놀이·역할놀이·RC카·미끄럼틀·인형·보드게임·퍼즐·유아 장난감까지 크리스마스 선물용 보드게임·완구 100종 · 할인가 순"},"digital":{"kicker":"Digital & Mobile","title":"디지털·모바일","sub":"갤럭시·아이폰 자급제 스마트폰 7종 + 보조배터리·맥세이프·고속충전기·케이블·거치대·셀카봉·케이스 13종 = 43종"},"pet":{"kicker":"Pet Family","title":"반려동물·애견","sub":"강아지·고양이 사료·간식·배변패드·두부모래·영양제, 고양이 캣닢볼·낚시대·스크래쳐·마따따비, 강아지 노즈워크·터그 장난감까지 반려동물·애견 43종 · 가격 낮은 순"},"fashion":{"kicker":"Fashion & Winter","title":"패션·잡화","sub":"방한부츠·드로즈 등 패션·잡화 5종 · 가격 낮은 순"},"fitness":{"kicker":"Home Fitness","title":"홈트·운동","sub":"홈트·운동용품(무게조절 덤벨·푸쉬업바·폼롤러·철봉·체중계) 3종 · 가격 낮은 순"},"home":{"kicker":"Home Decor","title":"홈인테리어·데코","sub":"헤트라스·양키캔들 디퓨저·캔들, 옷장·실내 방향제·탈취제, 인테리어 러그, 병아리 무드등까지 홈인테리어·데코 8종 · 가격 낮은 순"},"appliance":{"kicker":"Home Appliances","title":"가전·생활가전","sub":"비타할로 무선 구강세정기, 소닉케어 칫솔모, 필립스 다리미, 접이식 전기포트·유리 전기주전자 등 가전·생활가전 6종 · 가격 낮은 순"},"bath":{"kicker":"Bath & Hygiene","title":"욕실·위생","sub":"비누받침·칫솔걸이·샤워타월·규조토 발매트까지 욕실·위생 4종 · 가격 낮은 순"},"baby":{"kicker":"Baby & Kids","title":"유아·출산","sub":"쪽쪽이·젖꼭지·수유패드·이유식 큐브·모서리 보호대·유모차걸이·콘센트 안전커버·아기 젓가락·거즈 블랭킷까지 유아·출산 12종 · 가격 낮은 순"},"sports":{"kicker":"Sports & Outdoor","title":"스포츠·아웃도어","sub":"등산양말·운동화·골프공·핫팩·넥워머·래쉬가드까지 스포츠·아웃도어 9종 · 가격 낮은 순"},"camp":{"kicker":"Camping & Outdoor","title":"캠핑·아웃도어","sub":"등산·캠핑 타포린·텐트팩·카라비너·랜턴·침낭·화로·버너·캠핑체어까지 캠핑·아웃도어 11종 · 가격 낮은 순"},"golf":{"kicker":"Golf & Ball Game","title":"골프·구기","sub":"골프공·골프티·로스트볼·배드민턴 그립·탁구공·태권도띠·발차기 미트까지 골프·구기 15종 · 가격 낮은 순"},"fishing":{"kicker":"Fishing & Leisure","title":"낚시·레저","sub":"떡밥·야광추·봉돌·갯지렁이·집어제·낚시 채비·낚시가방까지 낚시·레저 5종 · 가격 낮은 순"},"garden":{"kicker":"Garden & Plant","title":"가드닝·식물","sub":"마사토·스파트필름·다육이·분무기·화분받침까지 가드닝·식물 7종 · 가격 낮은 순"},"diy":{"kicker":"Tools & DIY","title":"공구·철물","sub":"전동드라이버·순간접착제·건전지·공구까지 공구·철물 24종 · 가격 낮은 순"},"women":{"kicker":"Women's Fashion","title":"여성의류","sub":"여성 니트·가디건·숏패딩·롱패딩·원피스·슬랙스·기모바지·홈웨어·잠옷까지 여성의류 20종 · 가격 낮은 순"},"jajwi":{"kicker":"Solo Kitchen Edit","title":"자취 주방템","sub":"냄비·프라이팬·실리콘 뒤집개·주방 집게·다시망(채반)·전자레인지 밥용기·식기건조 매트·계란 보관함·락앤락 밀폐용기·수세미까지 자취생에게 유용한 주방용품 10종 · 가격 낮은 순"},"party":{"kicker":"Year-End Home Party","title":"연말 홈파티","sub":"포트메리온 크리스마스 머그·펠트 가랜드+전구·체크 테이블보·빌레로이앤보흐 고블렛·양초까지 가성비 좋은 크리스마스·연말 홈파티 용품 5종 · 가격 낮은 순"}},"mealkit":{"all":{"kicker":"All Meal Kits","title":"전체 밀키트·간편식","sub":"카테고리별로 가격이 저렴한 순서대로 정리했어요 · 비비고·종가·곰곰 김치, 샤인머스캣·브로콜리·오이·동지 팥죽·국산 팥·팥앙금·새알심·호빵부터 로켓프레시 신선식품(과일·채소·계란·고기·우유), 찌개·전골·라면·파스타·밥·만두·안주·홈파티까지 674종"},"top":{"kicker":"Curated Selection","title":"대표 추천 6종","sub":"쿠팡 판매량 베스트에서 고른 대표 밀키트 6종 (가격 낮은 순)"},"stew":{"kicker":"Stew & Hot Pot","title":"찌개·전골","sub":"부대찌개·순두부찌개·밀푀유나베·샤브샤브까지 36종 · 가격 낮은 순"},"noodle":{"kicker":"Noodle & Pasta","title":"면·파스타","sub":"파스타·칼국수·라면·컵라면·라면박스·세트·쌀국수·마라탕·수제비 39종 · 가격 낮은 순"},"rice":{"kicker":"Rice & Fried Rice","title":"밥·볶음밥","sub":"볶음밥·주먹밥·솥밥 15종 · 가격 낮은 순"},"snack":{"kicker":"Tteokbokki & Snack","title":"떡볶이·만두·간식","sub":"떡볶이·만두·치킨·돈까스·호빵·호떡·찐빵, 동지 팥죽·단팥죽·새알심·통단팥까지 106종 · 가격 낮은 순"},"meat":{"kicker":"Meat & Special","title":"고기·별미","sub":"이베리코 목살·삼겹살·항정살·구이용 세트부터 닭볶음탕·불고기·쭈꾸미·별미까지 고기·별미 48종 · 가격 낮은 순"},"fresh":{"kicker":"Rocket Fresh","title":"로켓프레시 신선식품","sub":"비비고·종가·곰곰 김치, 중화농협·과일진심 샤인머스캣, 국내산 손질브로콜리·친환경 브로콜리, 아삭오이·취청오이, 과일·채소·계란·축산·수산·우유·두부·쌀, 이베리코까지 로켓프레시 신선식품 351종 · 가격 낮은 순"},"anju":{"kicker":"Anju & Home Party","title":"안주·홈파티","sub":"쥐포·오징어·명태알·새우 등 건어물 안주, 구운아몬드·믹스너트, 크래커·어묵탕·번데기·크리스마스 간식까지 와인·맥주 안주 19종 · 가격 낮은 순"}},"health":{"all":{"kicker":"All Healthy Picks","title":"전체 건강·다이어트·간식","sub":"카테고리별로 가격이 저렴한 순서대로 정리했어요 · 단백질·쉐이크·근육·고단백·제로음료·간식·과자·과자 선물세트·견과·차·영양·다이어트·아기간식(상하치즈 아기치즈·요구르트·유기농주스)까지 314종"},"top":{"kicker":"Curated Selection","title":"대표 추천 6종","sub":"쿠팡 판매량 베스트에서 고른 대표 건강·간식 6종 (가격 낮은 순)"},"protein":{"kicker":"Protein & Shake","title":"단백질·쉐이크","sub":"단백질바·단백질 드링크·그릭요거트·닭가슴살·참치캔·아르기닌·크레아틴 21종 · 가격 낮은 순"},"drink":{"kicker":"Zero & Drink","title":"제로·음료","sub":"제로 탄산·생수·주스·이온음료·유산균음료 14종 · 가격 낮은 순"},"snack":{"kicker":"Snack & Treats","title":"간식·과자","sub":"초코파이·젤리·쿠키·칩·브라우니·맛동산·콘칲·시리얼까지 간식·과자 54종 · 가격 낮은 순"},"baby":{"kicker":"Baby & Kids","title":"아기간식","sub":"상하치즈 유기농 아기치즈·서울우유 뽀로로 칼슘왕 치즈, 상하목장 마시는 유기농 요구르트·빙그레 뽀로로 요구르트·파스퇴르 바른목장 요구르트, 요미요미·상하목장 유기농주스, 키즐키즐 현미오트링까지 아기간식 52종 · 가격 낮은 순"},"nut":{"kicker":"Nuts & Dried","title":"견과·건과","sub":"믹스넛·아몬드·피스타치오·호박씨·대추·딸기·냉동블루베리 23종 · 가격 낮은 순"},"tea":{"kicker":"Tea & Coffee","title":"차·커피","sub":"보리차·현미녹차·유자차·핫초코·커피믹스 18종 · 가격 낮은 순"},"vita":{"kicker":"Health & Diet","title":"영양·다이어트","sub":"유산균·가르시니아·클렌즈·벌꿀·알룰로스·저당소스 11종 · 가격 낮은 순"},"muscle":{"kicker":"Muscle & High Protein","title":"근육·고단백","sub":"프로틴·단백질 쉐이크, 닭가슴살·닭안심·한입큐브, 소불고기·수원왕구이·훈제오리·족발, 고등어·갈치·생선까스, 구운계란·반숙란, 순두부·연두부·두부면, 단백질바·프로틴 그래놀라까지 근육·고단백 50종 · 가격 낮은 순"},"gift":{"kicker":"Snack Gift Sets","title":"과자·선물세트","sub":"사무실·단체 과자세트부터 수입 쿠키·한과·크리스마스·어린이 과자 선물세트까지 40종 · 가격 낮은 순"}},"store":{"all":{"kicker":"Dambaek Gogan Direct","title":"담백한곳간 직영특가 10종","sub":"우리 스마트스토어 담백한곳간의 인기 상품 10종 — 지금 최대 20% 즉시할인 중 · 카드를 누르면 스마트스토어로 바로 이동해요"},"fruit":{"kicker":"Direct Deal · Fruit","title":"제철 과일·채소","sub":"담백한곳간 직영특가 · 겨울 제철 과일과 채소 5종"},"seafood":{"kicker":"Direct Deal · Seafood","title":"수산","sub":"담백한곳간 직영특가 · 통영 석화와 완도 전복 2종"},"pantry":{"kicker":"Direct Deal · Pantry","title":"건강·간식","sub":"담백한곳간 직영특가 · 배도라지즙, 대봉곶감 2종"},"meat":{"kicker":"Direct Deal · Meat","title":"정육·선물","sub":"담백한곳간 직영특가 · 1++한우 선물세트 다온 1종"}}},"hero":{"all":{"latin":"Dama Showroom · 3383 Picks","sub":"자취 주방템·연말 홈파티 신상 추가, 할인 특가·모던하우스·보쉬·메디필·가그린·아모스·센카,<br>깨끗한나라·유시몰·KitKat·신라면·오뚜기밥까지 3383종을 담았어요"},"living":{"latin":"Curated Living Edit","sub":"자취 주방템·크리스마스 홈파티 신상,<br>좋은 것만 담아 소개합니다"},"mealkit":{"latin":"Meal Kit &amp; Quick Table","sub":"동지 팥죽부터 찌개·라면·파스타·만두까지,<br>오늘 한 끼를 가장 쉽게"},"health":{"latin":"Healthy &amp; Light Edit","sub":"오늘도 건강하게,<br>맛있게 챙기는 한 잔·한 입"},"store":{"latin":"Dambaek Gogan · Direct Deal","sub":"담백한곳간 직영특가 10종,<br>지금 최대 20% 할인 중"}},"hot":{"all":[{"kw":"청소기"},{"kw":"핫팩"},{"kw":"전기요"},{"kw":"부대찌개"},{"kw":"라면"},{"kw":"밀푀유나베"},{"kw":"떡볶이"},{"kw":"단백질바"},{"kw":"아몬드"},{"kw":"제로"},{"kw":"견과"},{"kw":"호빵"},{"kw":"팥죽"},{"kw":"물티슈"},{"kw":"아기간식"},{"kw":"닭가슴살"},{"kw":"참치캔"},{"kw":"학업용품"},{"kw":"생필품"},{"kw":"크리스마스"},{"kw":"장난감"},{"kw":"레고"},{"kw":"2027"},{"kw":"다이어리"},{"kw":"연말"},{"kw":"로켓프레시"},{"kw":"계란"},{"kw":"보드게임"},{"kw":"포켓몬"},{"kw":"핸드폰"},{"kw":"과자 선물세트"},{"kw":"이베리코"},{"kw":"우유"},{"kw":"두부"},{"kw":"쌀"},{"kw":"여성의류"},{"kw":"여성"},{"kw":"가디건"},{"kw":"원피스"},{"kw":"김치"},{"kw":"샤인머스캣"},{"kw":"브로콜리"},{"kw":"주방세제"},{"kw":"섬유유연제"},{"kw":"고무장갑"},{"kw":"건전지"},{"kw":"지우개"},{"kw":"단어장"},{"kw":"아기치즈"},{"kw":"요구르트"}],"living":[{"ck":"#01","kw":"청소기"},{"kw":"핫팩"},{"kw":"전기요"},{"kw":"손난로"},{"kw":"밀대걸레"},{"kw":"거치대"},{"kw":"내복"},{"kw":"극세사이불"},{"kw":"물티슈"},{"kw":"학업용품"},{"kw":"생필품"},{"kw":"포스트잇"},{"kw":"형광펜"},{"kw":"크리스마스"},{"kw":"장난감"},{"kw":"레고"},{"kw":"2027"},{"kw":"다이어리"},{"kw":"연말"},{"kw":"산타"},{"kw":"보드게임"},{"kw":"포켓몬"},{"kw":"핸드폰"},{"kw":"보조배터리"},{"kw":"여성"},{"kw":"여성의류"},{"kw":"가디건"},{"kw":"원피스"},{"kw":"슬랙스"},{"kw":"주방세제"},{"kw":"섬유유연제"},{"kw":"고무장갑"},{"kw":"건전지"},{"kw":"지우개"},{"kw":"단어장"}],"mealkit":[{"ck":"#104","kw":"부대찌개"},{"kw":"라면"},{"kw":"밀푀유나베"},{"kw":"마라탕"},{"kw":"떡볶이"},{"kw":"파스타"},{"kw":"만두"},{"kw":"볶음밥"},{"kw":"호빵"},{"kw":"팥죽"},{"kw":"로켓프레시"},{"kw":"계란"},{"kw":"우유"},{"kw":"이베리코"},{"kw":"두부"},{"kw":"쌀"},{"kw":"햅쌀"},{"kw":"김치"},{"kw":"샤인머스캣"},{"kw":"브로콜리"},{"kw":"오이"}],"health":[{"ck":"#01","kw":"단백질바"},{"kw":"그릭요거트"},{"kw":"블루베리"},{"kw":"알룰로스"},{"kw":"저칼로리"},{"kw":"제로"},{"kw":"아몬드"},{"kw":"견과"},{"kw":"보리차"},{"kw":"커피"},{"kw":"유산균"},{"kw":"맛동산"},{"kw":"아기간식"},{"kw":"떡뻥"},{"kw":"아기치즈"},{"kw":"닭가슴살"},{"kw":"참치캔"},{"kw":"과자 선물세트"},{"kw":"요구르트"},{"kw":"유기농주스"}],"store":[{"kw":"딸기"},{"kw":"천혜향"},{"kw":"한우"},{"kw":"전복"},{"kw":"곶감"},{"kw":"석화"},{"kw":"고구마"},{"kw":"사과"}]},"ex":{"chips":["청소기","핫팩","부대찌개","라면","단백질바","아기간식","아몬드","견과","학업용품","생필품","크리스마스","장난감","레고","2027","로켓프레시","보드게임","핸드폰"],"text":"청소기 · 부대찌개 · 라면 · 단백질바 · 아기간식 · 크리스마스 · 장난감 · 레고 · 2027 · 로켓프레시 · 보드게임 · 핸드폰 · ㅅㅍㅍ"},"disclosures":{"coupang":"이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","naver":"이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다."},"disclosure":"이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."};
+  var CFG={"themes":{"living":{"emoji":"🧺","label":"살림·겨울","short":"살림","count":2395,"top":84,"cats":[{"id":"reel","label":"릴스 살림템","count":8},{"id":"kitchen","label":"주방·자취","count":196},{"id":"jajwi","label":"자취 주방템","count":10},{"id":"winter","label":"겨울·방한","count":92},{"id":"xmas","label":"크리스마스","count":47},{"id":"party","label":"연말 홈파티","count":5},{"id":"clean","label":"청소·수납","count":128},{"id":"deskcar","label":"데스크·차량","count":112},{"id":"study","label":"학업·문구","count":377},{"id":"daily","label":"생필품","count":192},{"id":"beauty","label":"뷰티·생활","count":280},{"id":"toy","label":"보드게임·완구","count":170},{"id":"digital","label":"디지털·모바일","count":161},{"id":"pet","label":"반려동물·애견","count":169},{"id":"fashion","label":"패션·잡화","count":58},{"id":"women","label":"여성의류","count":21},{"id":"fitness","label":"홈트·운동","count":17},{"id":"home","label":"홈인테리어·데코","count":70},{"id":"appliance","label":"가전·생활가전","count":67},{"id":"bath","label":"욕실·위생","count":41},{"id":"baby","label":"유아·출산","count":108},{"id":"sports","label":"스포츠·아웃도어","count":23},{"id":"camp","label":"캠핑·아웃도어","count":11},{"id":"golf","label":"골프·구기","count":15},{"id":"fishing","label":"낚시·레저","count":5},{"id":"garden","label":"가드닝·식물","count":6},{"id":"diy","label":"공구·철물","count":24}]},"mealkit":{"emoji":"🍲","label":"밀키트·간편식","short":"밀키트","count":674,"top":18,"cats":[{"id":"fresh","label":"로켓프레시","count":360},{"id":"stew","label":"찌개·전골","count":48},{"id":"noodle","label":"면·파스타","count":62},{"id":"rice","label":"밥·볶음밥","count":25},{"id":"snack","label":"떡볶이·만두·간식","count":107},{"id":"meat","label":"고기·별미","count":48},{"id":"anju","label":"안주·홈파티","count":24}]},"health":{"emoji":"🥤","label":"건강·다이어트·간식","short":"건강","count":314,"top":15,"cats":[{"id":"protein","label":"단백질·쉐이크","count":22},{"id":"drink","label":"제로·음료","count":36},{"id":"snack","label":"간식·과자","count":58},{"id":"gift","label":"과자·선물세트","count":40},{"id":"baby","label":"아기간식","count":51},{"id":"nut","label":"견과·건과","count":24},{"id":"tea","label":"차·커피","count":22},{"id":"vita","label":"영양·다이어트","count":11},{"id":"muscle","label":"근육·고단백","count":50}]},"store":{"emoji":"🍊","label":"담백한곳간 직영특가","short":"직영특가","count":10,"top":0,"cats":[{"id":"fruit","label":"제철 과일·채소","count":5},{"id":"seafood","label":"수산","count":2},{"id":"pantry","label":"건강·간식","count":2},{"id":"meat","label":"정육·선물","count":1}]}},"meta":{"allAll":{"kicker":"Dama Showroom","title":"전체 상품","sub":"🧺 살림·겨울 2395 · 🍲 밀키트·간편식 674 · 🥤 건강·다이어트·간식 314 — 자취 주방템·연말 홈파티 신상과 모던하우스·보쉬·메디필·가그린·아모스·센카·깨끗한나라·KitKat·신라면·오뚜기밥·과자 선물세트·장난감·크리스마스·2027 다이어리·동지 팥죽·연말 안주까지 3383종을 가격이 낮은 순서로 모았어요 · ★대표 배지는 대표 추천 상품"},"allTop":{"kicker":"Curated Selection","title":"전체 대표 추천 117종","sub":"세 테마에서 고른 대표·특가 상품 117종 · 가격이 낮은 순"},"living":{"all":{"kicker":"All Items","title":"전체 살림·겨울","sub":"가격이 저렴한 순서로 정렬했어요 · 대표 추천은 카드의 ★대표 배지 · 릴스 살림템·캠핑·골프·낚시·가드닝·공구·주방·자취 주방템·크리스마스·연말 홈파티·장난감·문구·여성의류 2395종 한눈에"},"top":{"kicker":"Curated Selection","title":"대표 추천 6종","sub":"릴스에서 소개한 청소기와 겨울·살림 대표 상품 · 가격 낮은 순"},"reel":{"kicker":"Reels Edit","title":"릴스 살림템","sub":"릴스에서 소개한 살림 아이템"},"kitchen":{"kicker":"Kitchen & Living","title":"주방·자취","sub":"자취 필수 주방가전·주방템 · 냄비·프라이팬·조리도구·식기건조대·보관용기·수세미까지 주방·자취 196종 · 가격 낮은 순"},"winter":{"kicker":"Winter Edit","title":"겨울·방한","sub":"단열·난방·슬리퍼·극세사이불·수면양말까지 겨울 아이템 52종"},"clean":{"kicker":"Clean & Storage","title":"청소·수납","sub":"대청소와 옷장 정리를 위한 청소·수납템 15종"},"deskcar":{"kicker":"Desk & Car","title":"데스크·차량","sub":"책상 위 데스크테리어와 차량용품 12종"},"beauty":{"kicker":"Beauty & Home","title":"뷰티·생활","sub":"스킨케어·기저귀·생리대·생활용품 32종"},"study":{"kicker":"Study & Stationery","title":"학업·문구","sub":"볼펜·샤프·형광펜·노트·포스트잇·복사용지·테이프·독서대·수정테이프·클리어화일·지우개·단어장·2027 다이어리·플래너·캘린더·포토앨범·수첩까지 학업·문구 377종 · 가격 낮은 순"},"daily":{"kicker":"Daily Essentials","title":"생필품","sub":"세제·섬유유연제·주방세제·세정제·탈취제·건전지·고무장갑·화장지·세탁망·수세미·위생롤백·세탁세제·과일채소 세척제까지 매일 쓰는 생필품 189종 · 가격 낮은 순"},"xmas":{"kicker":"Christmas Edit","title":"크리스마스 용품","sub":"미니트리·트리 장식볼·오너먼트·LED 전구·가랜드·산타 모자·카드·선물 포장·크리스마스 포장지까지 크리스마스 용품 47종 · 가격 낮은 순"},"toy":{"kicker":"Play & Gift Edit","title":"보드게임·완구","sub":"레고·블록·자석블럭·소꿉놀이·역할놀이·RC카·미끄럼틀·인형·보드게임·퍼즐·유아 장난감까지 크리스마스 선물용 보드게임·완구 100종 · 할인가 순"},"digital":{"kicker":"Digital & Mobile","title":"디지털·모바일","sub":"갤럭시·아이폰 자급제 스마트폰 7종 + 보조배터리·맥세이프·고속충전기·케이블·거치대·셀카봉·케이스 13종 = 43종"},"pet":{"kicker":"Pet Family","title":"반려동물·애견","sub":"강아지·고양이 사료·간식·배변패드·두부모래·영양제, 고양이 캣닢볼·낚시대·스크래쳐·마따따비, 강아지 노즈워크·터그 장난감까지 반려동물·애견 43종 · 가격 낮은 순"},"fashion":{"kicker":"Fashion & Winter","title":"패션·잡화","sub":"방한부츠·드로즈 등 패션·잡화 5종 · 가격 낮은 순"},"fitness":{"kicker":"Home Fitness","title":"홈트·운동","sub":"홈트·운동용품(무게조절 덤벨·푸쉬업바·폼롤러·철봉·체중계) 3종 · 가격 낮은 순"},"home":{"kicker":"Home Decor","title":"홈인테리어·데코","sub":"헤트라스·양키캔들 디퓨저·캔들, 옷장·실내 방향제·탈취제, 인테리어 러그, 병아리 무드등까지 홈인테리어·데코 8종 · 가격 낮은 순"},"appliance":{"kicker":"Home Appliances","title":"가전·생활가전","sub":"비타할로 무선 구강세정기, 소닉케어 칫솔모, 필립스 다리미, 접이식 전기포트·유리 전기주전자 등 가전·생활가전 6종 · 가격 낮은 순"},"bath":{"kicker":"Bath & Hygiene","title":"욕실·위생","sub":"비누받침·칫솔걸이·샤워타월·규조토 발매트까지 욕실·위생 4종 · 가격 낮은 순"},"baby":{"kicker":"Baby & Kids","title":"유아·출산","sub":"쪽쪽이·젖꼭지·수유패드·이유식 큐브·모서리 보호대·유모차걸이·콘센트 안전커버·아기 젓가락·거즈 블랭킷까지 유아·출산 12종 · 가격 낮은 순"},"sports":{"kicker":"Sports & Outdoor","title":"스포츠·아웃도어","sub":"등산양말·운동화·골프공·핫팩·넥워머·래쉬가드까지 스포츠·아웃도어 9종 · 가격 낮은 순"},"camp":{"kicker":"Camping & Outdoor","title":"캠핑·아웃도어","sub":"등산·캠핑 타포린·텐트팩·카라비너·랜턴·침낭·화로·버너·캠핑체어까지 캠핑·아웃도어 11종 · 가격 낮은 순"},"golf":{"kicker":"Golf & Ball Game","title":"골프·구기","sub":"골프공·골프티·로스트볼·배드민턴 그립·탁구공·태권도띠·발차기 미트까지 골프·구기 15종 · 가격 낮은 순"},"fishing":{"kicker":"Fishing & Leisure","title":"낚시·레저","sub":"떡밥·야광추·봉돌·갯지렁이·집어제·낚시 채비·낚시가방까지 낚시·레저 5종 · 가격 낮은 순"},"garden":{"kicker":"Garden & Plant","title":"가드닝·식물","sub":"마사토·스파트필름·다육이·분무기·화분받침까지 가드닝·식물 7종 · 가격 낮은 순"},"diy":{"kicker":"Tools & DIY","title":"공구·철물","sub":"전동드라이버·순간접착제·건전지·공구까지 공구·철물 24종 · 가격 낮은 순"},"women":{"kicker":"Women's Fashion","title":"여성의류","sub":"여성 니트·가디건·숏패딩·롱패딩·원피스·슬랙스·기모바지·홈웨어·잠옷까지 여성의류 20종 · 가격 낮은 순"},"jajwi":{"kicker":"Solo Kitchen Edit","title":"자취 주방템","sub":"냄비·프라이팬·실리콘 뒤집개·주방 집게·다시망(채반)·전자레인지 밥용기·식기건조 매트·계란 보관함·락앤락 밀폐용기·수세미까지 자취생에게 유용한 주방용품 10종 · 가격 낮은 순"},"party":{"kicker":"Year-End Home Party","title":"연말 홈파티","sub":"포트메리온 크리스마스 머그·펠트 가랜드+전구·체크 테이블보·빌레로이앤보흐 고블렛·양초까지 가성비 좋은 크리스마스·연말 홈파티 용품 5종 · 가격 낮은 순"}},"mealkit":{"all":{"kicker":"All Meal Kits","title":"전체 밀키트·간편식","sub":"카테고리별로 가격이 저렴한 순서대로 정리했어요 · 비비고·종가·곰곰 김치, 샤인머스캣·브로콜리·오이·동지 팥죽·국산 팥·팥앙금·새알심·호빵부터 로켓프레시 신선식품(과일·채소·계란·고기·우유), 찌개·전골·라면·파스타·밥·만두·안주·홈파티까지 674종"},"top":{"kicker":"Curated Selection","title":"대표 추천 6종","sub":"쿠팡 판매량 베스트에서 고른 대표 밀키트 6종 (가격 낮은 순)"},"stew":{"kicker":"Stew & Hot Pot","title":"찌개·전골","sub":"부대찌개·순두부찌개·밀푀유나베·샤브샤브까지 36종 · 가격 낮은 순"},"noodle":{"kicker":"Noodle & Pasta","title":"면·파스타","sub":"파스타·칼국수·라면·컵라면·라면박스·세트·쌀국수·마라탕·수제비 39종 · 가격 낮은 순"},"rice":{"kicker":"Rice & Fried Rice","title":"밥·볶음밥","sub":"볶음밥·주먹밥·솥밥 15종 · 가격 낮은 순"},"snack":{"kicker":"Tteokbokki & Snack","title":"떡볶이·만두·간식","sub":"떡볶이·만두·치킨·돈까스·호빵·호떡·찐빵, 동지 팥죽·단팥죽·새알심·통단팥까지 106종 · 가격 낮은 순"},"meat":{"kicker":"Meat & Special","title":"고기·별미","sub":"이베리코 목살·삼겹살·항정살·구이용 세트부터 닭볶음탕·불고기·쭈꾸미·별미까지 고기·별미 48종 · 가격 낮은 순"},"fresh":{"kicker":"Rocket Fresh","title":"로켓프레시 신선식품","sub":"비비고·종가·곰곰 김치, 중화농협·과일진심 샤인머스캣, 국내산 손질브로콜리·친환경 브로콜리, 아삭오이·취청오이, 과일·채소·계란·축산·수산·우유·두부·쌀, 이베리코까지 로켓프레시 신선식품 351종 · 가격 낮은 순"},"anju":{"kicker":"Anju & Home Party","title":"안주·홈파티","sub":"쥐포·오징어·명태알·새우 등 건어물 안주, 구운아몬드·믹스너트, 크래커·어묵탕·번데기·크리스마스 간식까지 와인·맥주 안주 19종 · 가격 낮은 순"}},"health":{"all":{"kicker":"All Healthy Picks","title":"전체 건강·다이어트·간식","sub":"카테고리별로 가격이 저렴한 순서대로 정리했어요 · 단백질·쉐이크·근육·고단백·제로음료·간식·과자·과자 선물세트·견과·차·영양·다이어트·아기간식(상하치즈 아기치즈·요구르트·유기농주스)까지 314종"},"top":{"kicker":"Curated Selection","title":"대표 추천 6종","sub":"쿠팡 판매량 베스트에서 고른 대표 건강·간식 6종 (가격 낮은 순)"},"protein":{"kicker":"Protein & Shake","title":"단백질·쉐이크","sub":"단백질바·단백질 드링크·그릭요거트·닭가슴살·참치캔·아르기닌·크레아틴 21종 · 가격 낮은 순"},"drink":{"kicker":"Zero & Drink","title":"제로·음료","sub":"제로 탄산·생수·주스·이온음료·유산균음료 14종 · 가격 낮은 순"},"snack":{"kicker":"Snack & Treats","title":"간식·과자","sub":"초코파이·젤리·쿠키·칩·브라우니·맛동산·콘칲·시리얼까지 간식·과자 54종 · 가격 낮은 순"},"baby":{"kicker":"Baby & Kids","title":"아기간식","sub":"상하치즈 유기농 아기치즈·서울우유 뽀로로 칼슘왕 치즈, 상하목장 마시는 유기농 요구르트·빙그레 뽀로로 요구르트·파스퇴르 바른목장 요구르트, 요미요미·상하목장 유기농주스, 키즐키즐 현미오트링까지 아기간식 52종 · 가격 낮은 순"},"nut":{"kicker":"Nuts & Dried","title":"견과·건과","sub":"믹스넛·아몬드·피스타치오·호박씨·대추·딸기·냉동블루베리 23종 · 가격 낮은 순"},"tea":{"kicker":"Tea & Coffee","title":"차·커피","sub":"보리차·현미녹차·유자차·핫초코·커피믹스 18종 · 가격 낮은 순"},"vita":{"kicker":"Health & Diet","title":"영양·다이어트","sub":"유산균·가르시니아·클렌즈·벌꿀·알룰로스·저당소스 11종 · 가격 낮은 순"},"muscle":{"kicker":"Muscle & High Protein","title":"근육·고단백","sub":"프로틴·단백질 쉐이크, 닭가슴살·닭안심·한입큐브, 소불고기·수원왕구이·훈제오리·족발, 고등어·갈치·생선까스, 구운계란·반숙란, 순두부·연두부·두부면, 단백질바·프로틴 그래놀라까지 근육·고단백 50종 · 가격 낮은 순"},"gift":{"kicker":"Snack Gift Sets","title":"과자·선물세트","sub":"사무실·단체 과자세트부터 수입 쿠키·한과·크리스마스·어린이 과자 선물세트까지 40종 · 가격 낮은 순"}},"store":{"all":{"kicker":"Dambaek Gogan Direct","title":"담백한곳간 직영특가 10종","sub":"우리 스마트스토어 담백한곳간의 인기 상품 10종 — 지금 최대 20% 즉시할인 중 · 카드를 누르면 스마트스토어로 바로 이동해요"},"fruit":{"kicker":"Direct Deal · Fruit","title":"제철 과일·채소","sub":"담백한곳간 직영특가 · 겨울 제철 과일과 채소 5종"},"seafood":{"kicker":"Direct Deal · Seafood","title":"수산","sub":"담백한곳간 직영특가 · 통영 석화와 완도 전복 2종"},"pantry":{"kicker":"Direct Deal · Pantry","title":"건강·간식","sub":"담백한곳간 직영특가 · 배도라지즙, 대봉곶감 2종"},"meat":{"kicker":"Direct Deal · Meat","title":"정육·선물","sub":"담백한곳간 직영특가 · 1++한우 선물세트 다온 1종"}}},"hero":{"all":{"latin":"Dama Showroom · 3383 Picks","sub":"자취 주방템·연말 홈파티 신상 추가, 할인 특가·모던하우스·보쉬·메디필·가그린·아모스·센카,<br>깨끗한나라·유시몰·KitKat·신라면·오뚜기밥까지 3383종을 담았어요"},"living":{"latin":"Curated Living Edit","sub":"자취 주방템·크리스마스 홈파티 신상,<br>좋은 것만 담아 소개합니다"},"mealkit":{"latin":"Meal Kit &amp; Quick Table","sub":"동지 팥죽부터 찌개·라면·파스타·만두까지,<br>오늘 한 끼를 가장 쉽게"},"health":{"latin":"Healthy &amp; Light Edit","sub":"오늘도 건강하게,<br>맛있게 챙기는 한 잔·한 입"},"store":{"latin":"Dambaek Gogan · Direct Deal","sub":"담백한곳간 직영특가 10종,<br>최종 판매가·재고는 스마트스토어에서 확인"}},"hot":{"all":[{"kw":"청소기"},{"kw":"핫팩"},{"kw":"전기요"},{"kw":"부대찌개"},{"kw":"라면"},{"kw":"밀푀유나베"},{"kw":"떡볶이"},{"kw":"단백질바"},{"kw":"아몬드"},{"kw":"제로"},{"kw":"견과"},{"kw":"호빵"},{"kw":"팥죽"},{"kw":"물티슈"},{"kw":"아기간식"},{"kw":"닭가슴살"},{"kw":"참치캔"},{"kw":"학업용품"},{"kw":"생필품"},{"kw":"크리스마스"},{"kw":"장난감"},{"kw":"레고"},{"kw":"2027"},{"kw":"다이어리"},{"kw":"연말"},{"kw":"로켓프레시"},{"kw":"계란"},{"kw":"보드게임"},{"kw":"포켓몬"},{"kw":"핸드폰"},{"kw":"과자 선물세트"},{"kw":"이베리코"},{"kw":"우유"},{"kw":"두부"},{"kw":"쌀"},{"kw":"여성의류"},{"kw":"여성"},{"kw":"가디건"},{"kw":"원피스"},{"kw":"김치"},{"kw":"샤인머스캣"},{"kw":"브로콜리"},{"kw":"주방세제"},{"kw":"섬유유연제"},{"kw":"고무장갑"},{"kw":"건전지"},{"kw":"지우개"},{"kw":"단어장"},{"kw":"아기치즈"},{"kw":"요구르트"}],"living":[{"ck":"#01","kw":"청소기"},{"kw":"핫팩"},{"kw":"전기요"},{"kw":"손난로"},{"kw":"밀대걸레"},{"kw":"거치대"},{"kw":"내복"},{"kw":"극세사이불"},{"kw":"물티슈"},{"kw":"학업용품"},{"kw":"생필품"},{"kw":"포스트잇"},{"kw":"형광펜"},{"kw":"크리스마스"},{"kw":"장난감"},{"kw":"레고"},{"kw":"2027"},{"kw":"다이어리"},{"kw":"연말"},{"kw":"산타"},{"kw":"보드게임"},{"kw":"포켓몬"},{"kw":"핸드폰"},{"kw":"보조배터리"},{"kw":"여성"},{"kw":"여성의류"},{"kw":"가디건"},{"kw":"원피스"},{"kw":"슬랙스"},{"kw":"주방세제"},{"kw":"섬유유연제"},{"kw":"고무장갑"},{"kw":"건전지"},{"kw":"지우개"},{"kw":"단어장"}],"mealkit":[{"ck":"#104","kw":"부대찌개"},{"kw":"라면"},{"kw":"밀푀유나베"},{"kw":"마라탕"},{"kw":"떡볶이"},{"kw":"파스타"},{"kw":"만두"},{"kw":"볶음밥"},{"kw":"호빵"},{"kw":"팥죽"},{"kw":"로켓프레시"},{"kw":"계란"},{"kw":"우유"},{"kw":"이베리코"},{"kw":"두부"},{"kw":"쌀"},{"kw":"햅쌀"},{"kw":"김치"},{"kw":"샤인머스캣"},{"kw":"브로콜리"},{"kw":"오이"}],"health":[{"ck":"#01","kw":"단백질바"},{"kw":"그릭요거트"},{"kw":"블루베리"},{"kw":"알룰로스"},{"kw":"저칼로리"},{"kw":"제로"},{"kw":"아몬드"},{"kw":"견과"},{"kw":"보리차"},{"kw":"커피"},{"kw":"유산균"},{"kw":"맛동산"},{"kw":"아기간식"},{"kw":"떡뻥"},{"kw":"아기치즈"},{"kw":"닭가슴살"},{"kw":"참치캔"},{"kw":"과자 선물세트"},{"kw":"요구르트"},{"kw":"유기농주스"}],"store":[{"kw":"딸기"},{"kw":"천혜향"},{"kw":"한우"},{"kw":"전복"},{"kw":"곶감"},{"kw":"석화"},{"kw":"고구마"},{"kw":"사과"}]},"ex":{"chips":["청소기","핫팩","부대찌개","라면","단백질바","아기간식","아몬드","견과","학업용품","생필품","크리스마스","장난감","레고","2027","로켓프레시","보드게임","핸드폰"],"text":"청소기 · 부대찌개 · 라면 · 단백질바 · 아기간식 · 크리스마스 · 장난감 · 레고 · 2027 · 로켓프레시 · 보드게임 · 핸드폰 · ㅅㅍㅍ"},"disclosures":{"coupang":"이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","naver":"이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다."},"disclosure":"이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."};
   var EX=CFG.ex;
   var THEME_IDS=['living','mealkit','health'];
 
@@ -1737,7 +1763,26 @@ main#secTop{border-top:0;margin-top:0}
       href:s.href,slug:s.slug,platform:'smartstore'};
     var p=mkProduct(sm, P.length); p.store=s; P.push(p);
   });
-  var byKey={};P.forEach(function(p){byKey[p.key]=p;});
+  var byKey={};P.forEach(function(p){byKey[p.key]=p;p.priceStatus='unavailable';p.stockStatus='unavailable';
+    p.priceRisk=p.priceN<2000||!p.priceN||/단위가격|개당|100g당|옵션|랜덤|수량으로 가격|주문제작/.test(p.sub+' '+p.unit+' '+p.note)||(p.priceN<5000&&/\d+\s*(?:개입|세트|박스)|[2-9]\d*\s*(?:개|팩|매|봉|입|병|캔|롤|장)/.test(p.name+' '+p.sub));
+  });
+  var pastaKeys=['mealkit:477','mealkit:379','mealkit:568','mealkit:277','living:105','living:1371','living:995','living:2004'];
+  var steakKeys=['living:105','living:301','living:995','living:313','mealkit:568','living:2078'];
+  function displayPrice(p){return '가격·재고 확인 불가';}
+  function recordedOption(p){var t=(p.sub||'').replace(/^(?:무료배송|로켓배송|로켓프레시|배송비 별도)$/,'');return t?'등록 옵션 · '+t:'옵션은 구매 페이지에서 확인';}
+  function priceBadge(){return '<span class="price unverified">가격·재고 확인 불가</span>';}
+  function priceHelp(p){return '<div class="price-status">'+(p.priceRisk?'단위·옵션가 확인 필요 · ':'')+'구매 페이지에서 최종 가격 확인</div>';}
+  function recommendation(p){var n=pastaKeys.indexOf(p.key),m=steakKeys.indexOf(p.key);return n>=0?10000-n:m>=0?9900-m:((p.top?1000:0)+(p.feat?200:0)+(p.wide?10:0));}
+  function trackProduct(p,list){if(!p)return;var item={item_id:p.key,item_name:p.name,item_category:p.catLabel||p.cat,item_list_id:list,item_list_name:list};
+    gtrack('select_item',{items:[item],item_list_id:list,item_list_name:list,page_variant:'root'});
+    gtrack('product_click',{item_id:p.key,item_name:p.name,affiliate_platform:p.platform,source_list:list,price_status:'unavailable',page_variant:'root'});
+  }
+  function trackPurchase(p,list,href){gtrack('purchase_link_click',{item_id:p.key,item_name:p.name,source_list:list,affiliate_platform:p.platform,link_domain:hostname(href),price_status:'unavailable',page_variant:'root'});}
+  function hostname(url){try{return new URL(url,location.href).hostname;}catch(e){return '';}}
+  function renderRecipeList(elId,keys,list){var el=document.getElementById(elId);if(!el)return;
+    el.innerHTML=keys.map(function(k){var p=byKey[k];if(!p)return '';return '<a href="'+esc(p.href)+'" target="_blank" rel="sponsored noopener" data-pasta-key="'+esc(k)+'" data-recipe-list="'+esc(list)+'"><img src="'+esc(p.img)+'" alt="'+esc(p.name)+'" loading="lazy"><span>'+esc(p.name)+'</span><small>최종 가격·재고 확인</small></a>';}).join('');
+  }
+  function renderPasta(){renderRecipeList('pastaList',pastaKeys,'shrimp_bisque_pasta');renderRecipeList('steakList',steakKeys,'christmas_steak');}
   var CORE_N=P.filter(function(p){return p.theme!=='store';}).length;  /* 쿠팡 쇼룸 3383종 (직영특가 10종 제외) */
 
   /* ── 카드 HTML 빌더 (build_site.py 의 card_html/store_card_html 과 같은 마크업) ── */
@@ -1754,7 +1799,7 @@ main#secTop{border-top:0;margin-top:0}
   function cardHtml(p, eager){
     var th=CFG.themes[p.theme];
     var plat=(p.platform==='naver')?'naver':'coupang';
-    var cls='card '+plat, deal=isDeal(p);
+    var cls='card '+plat, deal=false;
     if(deal) cls+=' deal';
     if(p.feat) cls+=' feat';
     if(p.wide) cls+=' wide';
@@ -1768,23 +1813,24 @@ main#secTop{border-top:0;margin-top:0}
       thumb='<div class="thumb"><img src="'+esc(p.img)+'" alt="'+esc(p.name)+'"'+load+' decoding="async" width="480" height="360">'+pick+'<span class="num">#'+esc(num)+'</span></div>';
     }
     var kicker=p.feat?'<div class="kicker">Reels Selection</div>':'';
-    var ship=(deal&&!p.feat)?'<span class="ship deal">'+esc(p.note)+'</span>':((p.feat||!p.note)?'':'<span class="ship coup">'+esc(p.note)+'</span>');
+    var ship=(false&&deal&&!p.feat)?'<span class="ship deal">'+esc(p.note)+'</span>':((p.feat||!p.note)?'':'<span class="ship coup">'+esc(p.note)+'</span>');
+    ship='';
     var noteEl=p.feat?'<div class="note">'+esc(disclosureFor(p))+'</div>':'';
-    var body='<div class="body"><div class="tcat">'+esc(tcat)+'</div>'+kicker+'<div class="name">'+esc(p.name)+'</div><div class="sub">'+esc(p.sub)+'</div><div class="price-row"><span class="price">'+esc(p.price)+'<small>'+esc(p.unit)+'</small></span>'+ship+'</div><div class="go">자세히 보기<span class="arr">›</span></div>'+noteEl+'</div>';
+    var body='<div class="body"><div class="tcat">'+esc(tcat)+'</div>'+kicker+'<div class="name">'+esc(p.name)+'</div><div class="sub">'+esc(recordedOption(p))+'</div><div class="price-row">'+priceBadge()+'</div>'+priceHelp(p)+'<div class="go">구매 페이지에서 확인<span class="arr">›</span></div>'+noteEl+'</div>';
     var rel=(plat==='naver')?'sponsored nofollow noopener':'sponsored noopener';
-    return '<a class="'+cls+'" id="'+esc(p.theme+'-'+num)+'" href="'+esc(p.href)+'" target="_blank" rel="'+rel+'" data-num="'+esc(num)+'" data-key="'+esc(p.key)+'" data-theme="'+esc(p.theme)+'" data-cat="'+esc(p.cat)+'" data-also="'+esc(p.also.join(','))+'" data-top="'+(p.top?'1':'0')+'" data-name="'+esc(p.name)+'" data-sub="'+esc(p.sub)+'" data-price="'+esc(p.price)+'" data-pnum="'+p.priceN+'" data-unit="'+esc(p.unit)+'" data-note="'+esc(p.note)+'" data-cta="'+esc(p.cta)+'" data-kw="'+esc(p.kws.join('|'))+'" data-img="'+esc(p.img)+'" data-platform="'+plat+'">'+thumb+body+'</a>';
+    return '<a class="'+cls+'" id="'+esc(p.theme+'-'+num)+'" href="'+esc(p.href)+'" target="_blank" rel="'+rel+'" data-num="'+esc(num)+'" data-key="'+esc(p.key)+'" data-theme="'+esc(p.theme)+'" data-cat="'+esc(p.cat)+'" data-also="'+esc(p.also.join(','))+'" data-top="'+(p.top?'1':'0')+'" data-name="'+esc(p.name)+'" data-sub="'+esc(p.sub)+'" data-price="'+esc(p.price)+'" data-pnum="'+p.priceN+'" data-unit="'+esc(p.unit)+'" data-note="'+esc(p.note)+'" data-cta="'+esc(p.cta)+'" data-kw="'+esc(p.kws.join('|'))+'" data-img="'+esc(p.img)+'" data-price-status="unavailable" data-stock-status="unavailable" data-platform="'+plat+'">'+thumb+body+'</a>';
   }
   function storeCardHtml(p){
     var s=p.store;
     var cls='card scard store-card';
-    var badge=s.rate?'<span class="st-badge">'+s.rate+'% 할인</span>':'<span class="st-badge st-badge-plain">추천</span>';
-    var deal=s.rate?'<div class="st-deal"><span class="st-rate">'+s.rate+'% 할인</span>'+(s.was_price?'<s class="was">'+esc(s.was_price)+'원</s>':'')+'</div>':'<div class="st-deal"><span class="st-rate st-rate-plain">오늘의 추천</span></div>';
+    var badge=false&&s.rate?'<span class="st-badge">'+s.rate+'% 할인</span>':'<span class="st-badge st-badge-plain">추천</span>';
+    var deal=false&&s.rate?'<div class="st-deal"><span class="st-rate">'+s.rate+'% 할인</span>'+(s.was_price?'<s class="was">'+esc(s.was_price)+'원</s>':'')+'</div>':'<div class="st-deal"><span class="st-rate st-rate-plain">오늘의 추천</span></div>';
     var thumb='<div class="thumb"><img src="'+esc(s.img)+'" alt="'+esc(s.full_name)+'" loading="lazy" decoding="async" width="640" height="640">'+badge+'<span class="st-brand">담백한곳간</span></div>';
     var tcat='🍊 담백한곳간 · '+s.cat_label;
     var ship='<span class="ship">'+(s.free?'무료배송':'배송비 별도')+'</span>';
-    var opt=s.opt_note?'<div class="st-opt">'+esc(s.opt_note)+'</div>':'';
-    var body='<div class="body"><div class="tcat">'+esc(tcat)+'</div><div class="name">'+esc(s.name)+'</div><div class="sub">'+esc(s.sub)+'</div>'+deal+'<div class="price-row"><span class="price">'+esc(s.price)+'<small>'+esc(s.unit)+'</small></span>'+ship+'</div>'+opt+'<div class="go">담백한곳간에서 보기<span class="arr">›</span></div></div>';
-    return '<a class="'+cls+'" id="store-'+esc(s.slug)+'" href="'+esc(s.href)+'" target="_blank" rel="noopener" data-num="'+esc(s.num)+'" data-key="'+esc('store-'+s.slug)+'" data-theme="store" data-cat="'+esc(s.cat)+'" data-top="0" data-name="'+esc(s.name)+'" data-sub="'+esc(s.sub)+'" data-price="'+esc(s.price)+'" data-pnum="'+p.priceN+'" data-unit="'+esc(s.unit)+'" data-note="무료배송" data-cta="담백한곳간에서 보기" data-kw="'+esc(s.kw)+'" data-img="'+esc(s.img)+'" data-channel="'+(s.channel||0)+'" data-platform="smartstore">'+thumb+body+'</a>';
+    var opt='';
+    var body='<div class="body"><div class="tcat">'+esc(tcat)+'</div><div class="name">'+esc(s.name)+'</div><div class="sub">'+esc(recordedOption(p))+'</div>'+deal+'<div class="price-row">'+priceBadge()+'</div>'+priceHelp(p)+opt+'<div class="go">담백한곳간에서 보기<span class="arr">›</span></div></div>';
+    return '<a class="'+cls+'" id="store-'+esc(s.slug)+'" href="'+esc(s.href)+'" target="_blank" rel="noopener" data-num="'+esc(s.num)+'" data-key="'+esc('store-'+s.slug)+'" data-theme="store" data-cat="'+esc(s.cat)+'" data-top="0" data-name="'+esc(s.name)+'" data-sub="'+esc(s.sub)+'" data-price="'+esc(s.price)+'" data-pnum="'+p.priceN+'" data-unit="'+esc(s.unit)+'" data-note="무료배송" data-cta="담백한곳간에서 보기" data-kw="'+esc(s.kw)+'" data-img="'+esc(s.img)+'" data-channel="'+(s.channel||0)+'" data-price-status="unavailable" data-stock-status="unavailable" data-platform="smartstore">'+thumb+body+'</a>';
   }
   function renderCard(p, eager){ return p.theme==='store' ? storeCardHtml(p) : cardHtml(p, eager); }
 
@@ -1865,7 +1911,7 @@ main#secTop{border-top:0;margin-top:0}
 
   var moreWrap=$('#moreWrap'), moreBtn=$('#moreBtn'), moreCount=$('#moreCount'), gridEnd=$('#gridEnd');
   var PAGE=48;   /* 한 번에 DOM에 그리는 카드 수 (DOM 페이지네이션) */
-  var state={theme:'all',cat:'',sort:'asc',searching:false,shown:0,vis:[],painted:0};
+  var state={theme:'all',cat:'',sort:'recommended',searching:false,shown:0,vis:[],painted:0};
 
   var totalTop=P.filter(function(p){return p.top;}).length;
 
@@ -2028,6 +2074,8 @@ main#secTop{border-top:0;margin-top:0}
       if(matches(p)) vis.push(p);
     });
     vis.sort(function(a,b){
+      if(state.sort==='recommended') return recommendation(b)-recommendation(a)||(a.i-b.i);
+      if(a.priceRisk!==b.priceRisk)return a.priceRisk?1:-1;
       if(state.sort==='desc') return (b.priceN-a.priceN)||(a.i-b.i);
       return (a.priceN-b.priceN)||(a.i-b.i);
     });
@@ -2046,9 +2094,9 @@ main#secTop{border-top:0;margin-top:0}
     var cfg=getMeta();
     secKicker.textContent=cfg.kicker;
     secTitle.textContent=cfg.title;
-    secSub.textContent=cfg.sub;
+    secSub.textContent=state.sort==='recommended'?'담아 추천순 · 대표 추천과 오늘의 요리 관련 상품부터 보여드려요.':'등록가 참고 정렬 · 실시간 판매가 아님 · 확인 필요 상품은 뒤에 배치';
     secCount.innerHTML='<b>'+vis.length+'</b>종';
-    sortLabel.textContent = state.sort==='desc' ? '가격 높은 순 ↓' : '가격 낮은 순 ↑';
+    sortLabel.textContent = state.sort==='recommended'?'담아 추천순':state.sort==='desc'?'등록가 높은 순(참고)':'등록가 낮은 순(참고)';
     emptyEl.hidden=true;
   }
 
@@ -2072,7 +2120,7 @@ main#secTop{border-top:0;margin-top:0}
           return '<button type="button" class="srow" data-key="'+esc(p.key)+'">'+
             '<img src="'+esc(p.img)+'" alt="">'+
             '<span class="sn"><i class="snum">'+esc(p.emoji)+' #'+esc(p.num)+'</i>'+hl(p.name,raw)+'</span>'+
-            '<span class="sp">'+esc(p.price)+(p.unit==='원부터'?'원~':'원')+'</span></button>';
+            '<span class="sp">가격 확인</span></button>';
         }).join('')+
         '</div>';
     }
@@ -2140,6 +2188,7 @@ main#secTop{border-top:0;margin-top:0}
   }
 
   function jumpTo(key){
+    trackProduct(byKey[key], "search_suggestion");
     clearSearchFields();
     var p=byKey[key];if(!p)return;
     state.searching=false;
@@ -2188,7 +2237,7 @@ main#secTop{border-top:0;margin-top:0}
     b.addEventListener('click', function(){
       var s=document.getElementById('stickerSec');
       if(s && s.scrollIntoView) s.scrollIntoView({behavior:'smooth', block:'start'});
-      gtrack('select_promotion', {link_name:'sticker_coming_soon', promotion_name:'담아·담백이 스티커 출시 예정', destination:'#stickerSec', page_variant:'root'});
+      gtrack('sticker_interest',{character:'both',action:'open_section',status:'review_pending',page_variant:'root'});
     });
   });
 
@@ -2286,7 +2335,7 @@ main#secTop{border-top:0;margin-top:0}
   });
 
   sortBtn.addEventListener('click',function(){
-    state.sort = state.sort==='asc' ? 'desc' : 'asc';
+    state.sort = state.sort==='recommended'?'asc':state.sort==='asc'?'desc':'recommended';
     renderView();
   });
 
@@ -2960,45 +3009,28 @@ main#secTop{border-top:0;margin-top:0}
     themePaintBtn();
   });
 
-  /* ── GA4: 상품 카드·스포트라이트·채널·스토어·모달 CTA 클릭 추적 (2026-12-24) ── */
+  /* GA4: standard page_view by existing tag. Explicit separate product and outbound events. */
   document.addEventListener('click', function(e){
-    var a=e.target && e.target.closest ? e.target.closest('a[href]') : null;
-    if(!a) return;
-    var key=a.getAttribute('data-key'), name=a.getAttribute('data-name');
-    var pnum=+(a.getAttribute('data-pnum')||0);
-    if(a.classList.contains('card')){
-      var th=a.getAttribute('data-theme'), cat=a.getAttribute('data-cat');
-      if(a.classList.contains('scard')){
-        gtrack('select_item', {item_list_name:'담아 쇼룸', item_list_id:'dama_showroom', page_variant:'root', affiliate_platform:'smartstore', item_id:key||a.id, item_name:name, item_category:(CFG.themes['store']&&catLabel('store',cat))||cat, currency:'KRW', price:pnum});
-      }else{
-        var plat=a.getAttribute('data-platform')||'coupang';
-        gtrack('select_item', {item_list_name:'담아 쇼룸', item_list_id:'dama_showroom', page_variant:'root', affiliate_platform:plat, item_id:key||a.id, item_name:name, item_category:catLabel(th,cat), currency:'KRW', price:pnum});
-      }
-      return;
-    }
+    var target=e.target&&e.target.closest?e.target:null;if(!target)return;
+    var interest=target.closest('[data-sticker-interest]');
+    if(interest){gtrack('sticker_interest',{character:interest.dataset.stickerInterest,action:'interest_button',status:'review_pending',page_variant:'root'});interest.textContent='♡ 관심 표시 완료';return;}
+    var a=target.closest('a[href]');if(!a)return;
+    var href=a.href||a.getAttribute('href')||'';
+    var key=a.getAttribute('data-key')||a.getAttribute('data-pasta-key');
+    if(key&&byKey[key]){var p=byKey[key],list=a.getAttribute('data-recipe-list')||(a.hasAttribute('data-pasta-key')?'shrimp_bisque_pasta':'dama_showroom');trackProduct(p,list);trackPurchase(p,list,href);return;}
     if(a.classList.contains('mandu-spotlight')){
-      gtrack('select_item', {item_list_name:'스포트라이트', item_list_id:'dama_showroom_spotlight', page_variant:'root', affiliate_platform:'coupang', item_id:'spotlight-'+(a.getAttribute('data-spotlight-id')||'mandu'), item_name:a.getAttribute('data-spotlight-name')||'한성기업 속찬만두 (냉동) 1kg', item_category:a.getAttribute('data-spotlight-cat')||'밀키트·간편식', currency:'KRW', price:+(a.getAttribute('data-spotlight-price')||0)});
-      return;
+      var sp={key:'spotlight-'+a.dataset.spotlightId,name:a.dataset.spotlightName,catLabel:a.dataset.spotlightCat,platform:'coupang'};trackProduct(sp,'spotlight');trackPurchase(sp,'spotlight',href);return;
     }
-    var href=a.getAttribute('href')||'';
-    var absHref=a.href||href;
-    /* 2026-12-24: 🎨 스티커 출시 예정 섹션 · ✨ 빠른 이동의 찐템 링크 */
-    if(a.hasAttribute('data-sticker-cta') || a.closest('#stickerSec')){
-      gtrack('select_promotion', {link_name:'sticker_coming_soon', promotion_name:'담아·담백이 스티커 출시 예정', destination:absHref, page_variant:'root'});
-      gtrack('click_outbound', {link_name:'sticker_coming_soon', destination:absHref, page_variant:'root'});
-      return;
-    }
-    if(a.closest('#quickJump') || a.classList.contains('jjintem-mini')){
-      gtrack('select_promotion', {link_name:'jjintem_18', destination:absHref, page_variant:'root'});
-      return;
-    }
-    if(/^https?:/i.test(href)){
-      var label=((a.getAttribute('aria-label')||a.innerText||'').replace(/\s+/g,' ').trim()).slice(0,80) || href;
-      var promo=!!(a.closest('.ev-modal') || a.classList.contains('ch-card') || a.closest('.foot-ch') || a.classList.contains('store-cta') || a.classList.contains('store-mini') || a.classList.contains('ev-cta'));
-      if(promo) gtrack('select_promotion', {link_name:label, destination:href, page_variant:'root'});
-      else gtrack('click_outbound', {link_name:label, destination:href, page_variant:'root'});
+    if(a.hasAttribute('data-sticker-cta')){gtrack('sticker_interest',{character:'both',action:'updates_link',status:'review_pending',page_variant:'root'});return;}
+    if(a.closest('#quickJump')||a.classList.contains('jjintem-mini')){gtrack('select_promotion',{link_name:'jjintem_18',destination:href,page_variant:'root'});return;}
+    if(a.closest('.ev-modal')||a.classList.contains('ch-card')||a.closest('.foot-ch')||a.classList.contains('store-cta')||a.classList.contains('store-mini')||a.classList.contains('ev-cta'))gtrack('select_promotion',{link_name:(a.getAttribute('aria-label')||a.textContent||'').trim().slice(0,80),destination:href,page_variant:'root'});
+    if(/^https?:/i.test(href)&&hostname(href)!==location.hostname){
+      if(hostname(href)==='smartstore.naver.com'||hostname(href)==='link.coupang.com'||hostname(href)==='www.coupang.com'){
+        gtrack('purchase_link_click',{source_list:'store_or_channel',affiliate_platform:hostname(href)==='smartstore.naver.com'?'smartstore':'coupang',link_domain:hostname(href),price_status:'unavailable',page_variant:'root'});
+      }else gtrack('click_outbound',{link_domain:hostname(href),page_variant:'root'});
     }
   });
+  renderPasta();
 
   /* 2026-12-24: 상단 고정 대가성 띠 높이를 CSS 변수(--disc-h)로 동기화 */
   syncDiscH();
@@ -3006,7 +3038,7 @@ main#secTop{border-top:0;margin-top:0}
   window.addEventListener('load', syncDiscH);
   if(document.fonts && document.fonts.ready){ try{ document.fonts.ready.then(syncDiscH); }catch(e){} }
 
-  /* 시작: 전체 3383종 (가격 낮은 순) */
+  /* 시작: 기존 3383종 담아 추천순 */
   renderView();
 })();
 </script>
