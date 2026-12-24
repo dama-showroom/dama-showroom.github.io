@@ -1,0 +1,33 @@
+{
+  "id": "/jjintem/",
+  "name": "담아의 찐템",
+  "short_name": "담아의 찐템",
+  "description": "담아가 고른 식품 18선 + 자취 주방템 10종 + 연말 홈파티 5종 — 번호·상품명으로 바로 찾는 찐템 모음",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/jjintem/",
+  "scope": "/jjintem/",
+  "display": "standalone",
+  "background_color": "#FFF6BE",
+  "theme_color": "#FFF6BE",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

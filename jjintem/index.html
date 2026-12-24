@@ -7,9 +7,14 @@
 <meta name="description" content="간편식·밀키트, 단백질·건강식, 간식·식재료 특가 — 담아가 고른 식품 찐템 18선 + 자취 주방템 10종 + 크리스마스·연말 홈파티 용품 5종을 한눈에. 번호(J01·P01)나 상품명으로 바로 검색하고 쿠팡에서 만나보세요.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#FFF6BE">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="담아의 찐템">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/jjintem/manifest.webmanifest">
 <link rel="canonical" href="https://dama-showroom.github.io/jjintem/">
 <link rel="icon" type="image/png" href="dama-avatar.png">
-<link rel="apple-touch-icon" href="dama-avatar.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="담아의 찐템">
 <meta property="og:title" content="담아의 찐템 | 식품 18선 + 자취 주방템·연말 홈파티 15종">
@@ -262,7 +267,67 @@
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;scroll-behavior:auto!important;}
   }
-.item-bottom .price{font-size:12px!important;white-space:normal}.item-bottom .rate{font-size:11px!important;white-space:normal}</style>
+.item-bottom .price{font-size:12px!important;white-space:normal}.item-bottom .rate{font-size:11px!important;white-space:normal}
+
+  /* ── 📲 PWA 웹앱 설치 (2026-12-24) — 메인 쇼룸과 같은 패턴 ── */
+  /* 모달 열림 중 배경 스크롤 잠금: body overflow:hidden은 모바일 크롬에서 시트 max-width만큼 화면이 넓어지는 문제가 있어 position:fixed로 잠근다 */
+  body.pwa-open{position:fixed;left:0;right:0;width:100%}
+  .profile{position:relative}
+  .pwa-top-act{position:absolute;top:8px;right:0;z-index:5}
+  .pwa-top-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:32px;padding:0 12px 0 10px;
+    border-radius:999px;border:1.5px solid #F3D58C;background:linear-gradient(135deg,#1B6B3D 0%,#14532D 100%);color:#FFF4D6;
+    font-size:11.5px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;cursor:pointer;
+    box-shadow:0 4px 14px rgba(12,10,8,.20),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .12s,background .15s}
+  .pwa-top-btn:active{transform:scale(.96);background:#0F3D22}
+  .pwa-top-btn .ptb-ic{font-size:12.5px;line-height:1}
+  .pwa-top-btn.pwa-waiting{cursor:progress;opacity:.92;pointer-events:none}
+  /* 인앱 브라우저(카톡·인스타·네이버 등) 전용: 크롬으로 열기 · 홈 화면에 앱 추가하기 배너 */
+  .pwa-inapp-banner{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:10px 12px;min-height:52px;
+    border:1.5px solid #14532D;border-radius:16px;background:linear-gradient(135deg,#EAF5EE 0%,#FFFDF2 100%);color:#1E3A2A;
+    box-shadow:0 4px 12px rgba(20,83,45,.10);text-decoration:none}
+  .pwa-inapp-banner:active{transform:scale(.99);background:#E1F0E6}
+  .pib-ic{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:11px;background:#14532D;color:#fff;font-size:17px}
+  .pib-tx{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+  .pib-tx b{font-size:12px;font-weight:900;letter-spacing:-.02em;color:#14532D;word-break:keep-all}
+  .pib-tx small{margin-top:2px;font-size:10.5px;font-weight:600;color:#5C6E60;letter-spacing:-.01em;word-break:keep-all}
+  .pib-arrow{margin-left:auto;flex:0 0 auto;font-size:22px;line-height:1;font-weight:800;color:#14532D}
+  /* 2단계 안내 모달 */
+  .pwa-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center}
+  .pwa-backdrop{position:absolute;inset:0;background:rgba(12,10,8,.56);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  .pwa-sheet{position:relative;width:100%;max-width:460px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    background:linear-gradient(180deg,#FFFBF1 0%,#FFF6BE 100%);color:var(--ink);border-radius:22px 22px 0 0;
+    padding:22px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -18px 60px rgba(0,0,0,.32);animation:pwaUp .26s ease}
+  @keyframes pwaUp{from{transform:translateY(26px);opacity:.6}to{transform:none;opacity:1}}
+  .pwa-x{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;
+    background:#F6E9B8;color:#5C4D2B;font-size:14px;font-weight:900;cursor:pointer}
+  .pwa-kick{margin:2px 0 0;font-size:9.5px;font-weight:800;letter-spacing:.2em;color:#B07200;text-transform:uppercase}
+  .pwa-sheet h2{margin:5px 0 0;font-size:21px;font-weight:900;letter-spacing:-.03em;line-height:1.25}
+  .pwa-lead{margin:7px 0 0;padding-right:30px;font-size:12.5px;color:var(--ink-2);line-height:1.6;letter-spacing:-.01em;word-break:keep-all}
+  .pwa-inapp{margin:10px 0 0;padding:11px 12px 10px;border:1.5px solid #14532D;border-radius:14px;background:#EAF5EE;text-align:center}
+  .pwa-open{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:44px;padding:10px 14px;border-radius:12px;
+    background:#14532D;color:#FFF;font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;text-decoration:none;box-shadow:0 2px 0 rgba(20,83,45,.28)}
+  .pwa-open:active{background:#0F3D22;transform:translateY(1px)}
+  .pwa-inapp-s{margin:7px 0 0;font-size:10.5px;line-height:1.5;color:#4A5A4E;letter-spacing:-.01em;word-break:keep-all}
+  .pwa-steps{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .pwa-steps li{display:flex;gap:10px;align-items:flex-start;padding:10px 11px;border:1px solid #EAD99C;border-radius:14px;background:#FFFEF7}
+  .pwa-num{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#14532D;color:#fff;font-size:12px;font-weight:800}
+  .pwa-steps b{display:block;font-size:13px;font-weight:800;line-height:1.4;letter-spacing:-.02em;color:var(--ink)}
+  .pwa-steps p{margin:3px 0 0;font-size:11.5px;line-height:1.55;color:var(--ink-2);letter-spacing:-.01em;word-break:keep-all}
+  .pwa-share{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:20px;padding:0 5px;margin:0 2px;border-radius:6px;background:#14532D;color:#fff;font-size:11px;font-weight:800;vertical-align:1px}
+  .pwa-note{margin:9px 0 0;font-size:10.5px;line-height:1.55;color:var(--muted);text-align:center;word-break:keep-all}
+  .pwa-close{display:block;width:100%;height:42px;margin-top:12px;border-radius:12px;border:0;background:#2B2415;color:#FFE9A8;font-size:13px;font-weight:800;letter-spacing:-.01em;cursor:pointer}
+  .pwa-close:active{opacity:.88}
+  @media (min-width:640px){
+    .pwa-modal{align-items:center;padding:24px}
+    .pwa-sheet{border-radius:22px;padding:26px 24px 22px;max-height:86vh}
+  }
+  .pwa-toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));z-index:210;transform:translate(-50%,12px);
+    max-width:calc(100vw - 32px);padding:11px 18px;border-radius:999px;background:#2B2415;color:#FFE9A8;font-size:12.5px;font-weight:700;
+    letter-spacing:-.01em;line-height:1.4;text-align:center;word-break:keep-all;box-shadow:0 10px 30px rgba(0,0,0,.25);
+    opacity:0;transition:opacity .2s ease,transform .2s ease;pointer-events:none}
+  .pwa-toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){.pwa-sheet{animation:none}.pwa-toast{transition:none}}
+</style>
 </head>
 <body>
 
@@ -280,8 +345,18 @@
 
 <main class="shell">
 
+  <!-- 📲 인앱 브라우저(카톡·인스타·네이버 등)에서만 보이는 크롬 열기 배너 -->
+  <a class="pwa-inapp-banner" id="pwaInAppBanner" href="intent://dama-showroom.github.io/jjintem/#Intent;scheme=https;package=com.android.chrome;end" rel="noopener" aria-label="크롬으로 열어 홈 화면에 담아의 찐템 앱 추가하기" hidden>
+    <span class="pib-ic" aria-hidden="true">🌐</span>
+    <span class="pib-tx"><b>크롬으로 열기 · 홈 화면에 앱 추가하기</b><small>카톡·인스타에서는 크롬으로 열어야 추가돼요</small></span>
+    <span class="pib-arrow" aria-hidden="true">›</span>
+  </a>
+
   <!-- 프로필 -->
   <header class="profile">
+    <div class="pwa-top-act">
+      <button type="button" class="pwa-top-btn" data-pwa-install aria-label="담아의 찐템을 홈 화면에 앱처럼 추가"><span class="ptb-ic" aria-hidden="true">📲</span>앱 추가</button>
+    </div>
     <div class="avatar"><img src="dama-avatar.png" alt="담아 캐릭터" width="88" height="88"></div>
     <h1>담아의 찐템</h1>
     <p class="tagline">담백하게 먹어볼 식품만 쏙 골라 모았어요</p>
@@ -697,6 +772,28 @@
 
 </main>
 
+<!-- 📲 PWA: 홈 화면 추가 2단계 안내 모달 -->
+<div class="pwa-modal" id="pwaGuideModal" hidden role="dialog" aria-modal="true" aria-labelledby="pwaGuideTitle">
+  <div class="pwa-backdrop" data-pwa-close></div>
+  <div class="pwa-sheet" role="document">
+    <button type="button" class="pwa-x" id="pwaGuideX" data-pwa-close aria-label="홈 화면 추가 안내 닫기">✕</button>
+    <p class="pwa-kick">📲 Add to Home Screen</p>
+    <h2 id="pwaGuideTitle">홈 화면에 찐템 추가</h2>
+    <p class="pwa-lead" id="pwaGuideLead">두 단계면 돼요. 바탕화면에 담아의 찐템 아이콘이 생겨요.</p>
+    <div class="pwa-inapp" id="pwaInAppBox" hidden>
+      <a class="pwa-open" id="pwaOpenChrome" href="intent://dama-showroom.github.io/jjintem/#Intent;scheme=https;package=com.android.chrome;end" rel="noopener">🌐 크롬으로 열기</a>
+      <p class="pwa-inapp-s">버튼이 안 되면 아래처럼 메뉴에서 '다른 브라우저로 열기'를 눌러 주세요.</p>
+    </div>
+    <ol class="pwa-steps" id="pwaGuideSteps">
+      <li><span class="pwa-num" aria-hidden="true">1</span><div><b>하단 공유 버튼 <span class="pwa-share" aria-hidden="true">□↑</span> 누르기</b><p>아이폰 사파리는 화면 아래 가운데 공유 버튼이에요.</p></div></li>
+      <li><span class="pwa-num" aria-hidden="true">2</span><div><b>'홈 화면에 추가' 누르기</b><p>목록에서 '홈 화면에 추가'를 누르고 '추가'를 누르면 끝!</p></div></li>
+    </ol>
+    <p class="pwa-note" id="pwaGuideNote">아이폰 사파리 기준 안내예요. 홈 화면에 추가한 뒤에는 앱 아이콘을 눌러 바로 열 수 있어요.</p>
+    <button type="button" class="pwa-close" data-pwa-close>확인</button>
+  </div>
+</div>
+<div class="pwa-toast" id="pwaToast" role="status" aria-live="polite" hidden></div>
+
 <script>
 (function(){
   'use strict';
@@ -816,6 +913,268 @@
       try{ if(typeof gtag === 'function'){ gtag('event', 'search', { search_term: v, page_variant: 'jjintem' }); } }catch(e){}
     }, 250);
   });
+})();
+</script>
+<script>
+/* ── 📲 PWA: 홈 화면에 앱 추가 (2026-12-24) — 메인 쇼룸과 같은 패턴, /jjintem/ 전용 scope ── */
+(function(){
+  'use strict';
+  function $(s){ return document.querySelector(s); }
+  function $$(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
+  function ga(name, params){
+    try{ if(typeof gtag === 'function') gtag('event', name, params || {}); }catch(e){}
+  }
+  var guide = $('#pwaGuideModal');
+  var guideLastFocus = null;
+  var banner = $('#pwaInAppBanner');
+  var topBtn = $('.pwa-top-btn');
+  var isStandalone = false;
+  try{ isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }catch(e){}
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+
+  /* 인앱·QR WebView 감지 — 메인 쇼룸(index.html)과 같은 목록 */
+  var INAPP_TOKENS = [
+    [/KAKAOTALK/i,'카카오톡'],[/KAKAOSTORY/i,'카카오스토리'],[/Instagram/i,'인스타그램'],[/Threads/i,'스레드'],
+    [/FBAN|FBAV|FB_IAB/i,'페이스북'],[/Line/i,'라인'],[/DaumApps/i,'다음'],[/\bBand\b|bandapp|NAVER[_ ]?Band/i,'밴드'],
+    [/\bToss\b/i,'토스'],[/\bWhale\b/i,'웨일'],[/NAVER/i,'네이버']
+  ];
+  function detectInApp(u){
+    if(/SamsungBrowser\//i.test(u)) return {inApp:false, name:''};
+    for(var i=0;i<INAPP_TOKENS.length;i++){ if(INAPP_TOKENS[i][0].test(u)) return {inApp:true, name:INAPP_TOKENS[i][1]}; }
+    if(/(?:^|[;(\s])wv\b/i.test(u)) return {inApp:true, name:''};
+    return {inApp:false, name:''};
+  }
+  var inAppInfo = detectInApp(ua);
+
+  /* 기기·브라우저별 2단계 안내 */
+  function pwaGuideCase(){
+    var inApp = inAppInfo.inApp, appName = inAppInfo.name;
+    var named = !!appName && appName !== '카카오톡' && appName !== '인스타그램';
+    var inAppTitle = named ? (appName + ' 안에서는 바로 추가가 안 돼요') : (appName ? '카톡·인스타 안에서는 바로 추가가 안 돼요' : '지금 보는 앱 안에서는 바로 추가가 안 돼요');
+    var where = appName ? '지금 ' + appName + ' 안에서 보고 있어요. ' : '';
+    var SH = '<span class="pwa-share" aria-hidden="true">□↑</span>';
+    if(isAndroid && inApp) return {
+      key:'android-inapp', title:inAppTitle,
+      lead:where + '크롬으로 열면 홈 화면에 추가할 수 있어요.',
+      chrome:true,
+      steps:[
+        {b:"메뉴 ⋮ (또는 ≡) 누르기", p:"'다른 브라우저로 열기' 또는 '크롬으로 열기'를 눌러요."},
+        {b:"크롬에서 '홈 화면에 추가' 또는 '앱 설치' 누르기", p:"크롬 오른쪽 위 ⋮ 메뉴 → '홈 화면에 추가' 또는 '앱 설치'를 누르면 끝!"}
+      ],
+      note:'크롬 앱이 없다면 플레이스토어에서 Chrome을 설치해 주세요.'
+    };
+    if(isAndroid) return {
+      key:'android', title:'홈 화면에 찐템 추가',
+      lead:'두 단계면 돼요. 바탕화면에 담아의 찐템 아이콘이 생겨요.',
+      chrome:false,
+      steps:[
+        {b:'오른쪽 위(또는 아래) ⋮ / ≡ 메뉴 누르기', p:'크롬은 오른쪽 위 ⋮, 삼성 인터넷은 아래쪽 ≡ 메뉴예요.'},
+        {b:"'홈 화면에 추가' 또는 '앱 설치' 누르기", p:"'추가'를 누르면 홈 화면에 담아의 찐템 아이콘이 생겨요."}
+      ],
+      note:'크롬은 주소창 오른쪽의 설치 아이콘을 눌러도 바로 설치할 수 있어요.'
+    };
+    if(isIOS && inApp) return {
+      key:'ios-inapp', title:inAppTitle,
+      lead:where + '사파리로 열어야 홈 화면에 추가할 수 있어요.',
+      chrome:false,
+      steps:[
+        {b:"오른쪽 아래(또는 위) 사파리(나침반) / '다른 브라우저로 열기' 누르기", p:'공유·메뉴에서 사파리로 열 수 있어요.'},
+        {b:"사파리 하단 " + SH + "(공유) → '홈 화면에 추가' 누르기", p:"'추가'를 누르면 홈 화면에 담아의 찐템 아이콘이 생겨요."}
+      ],
+      note:'아이폰은 사파리에서만 홈 화면에 추가할 수 있어요.'
+    };
+    if(isIOS) return {
+      key:'ios', title:'홈 화면에 찐템 추가',
+      lead:'두 단계면 돼요. 바탕화면에 담아의 찐템 아이콘이 생겨요.',
+      chrome:false,
+      steps:[
+        {b:'하단 공유 버튼 ' + SH + ' 누르기', p:'아이폰 사파리는 화면 아래 가운데 공유 버튼이에요.'},
+        {b:"'홈 화면에 추가' 누르기", p:"목록에서 '홈 화면에 추가'를 누르고 '추가'를 누르면 끝!"}
+      ],
+      note:'아이폰 사파리 기준 안내예요. 홈 화면에 추가한 뒤에는 앱 아이콘을 눌러 바로 열 수 있어요.'
+    };
+    return {
+      key:'pc', title:'홈 화면에 찐템 추가',
+      lead:'PC에서는 주소창 오른쪽 설치 아이콘으로 앱처럼 설치할 수 있어요.',
+      chrome:false,
+      steps:[
+        {b:'주소창 오른쪽 설치 아이콘 누르기', p:'크롬·엣지 주소창 오른쪽의 설치(모니터↓) 아이콘이에요.'},
+        {b:"'설치' 누르기", p:'설치하면 바탕화면·작업 표시줄에서 바로 열 수 있어요.'}
+      ],
+      note:'아이폰·안드로이드는 해당 기기의 브라우저에서 열면 홈 화면에 추가할 수 있어요.'
+    };
+  }
+  function paintGuide(){
+    var g = pwaGuideCase();
+    var t = $('#pwaGuideTitle'); if(t) t.textContent = g.title;
+    var l = $('#pwaGuideLead'); if(l) l.textContent = g.lead;
+    var box = $('#pwaInAppBox'); if(box) box.hidden = !g.chrome;
+    var st = $('#pwaGuideSteps');
+    if(st){
+      st.innerHTML = g.steps.map(function(s, i){
+        return '<li><span class="pwa-num" aria-hidden="true">' + (i + 1) + '</span><div><b>' + s.b + '</b><p>' + s.p + '</p></div></li>';
+      }).join('');
+    }
+    var n = $('#pwaGuideNote'); if(n) n.textContent = g.note;
+  }
+  var guideScrollY = 0;
+  function openGuide(){
+    if(!guide || !guide.hidden) return;
+    guideLastFocus = document.activeElement;
+    paintGuide();
+    guide.hidden = false;
+    guideScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+    document.body.style.top = (-guideScrollY) + 'px';
+    document.body.classList.add('pwa-open');
+    ga('pwa_guide_open', {page_variant:'jjintem', page_location:location.href, device_case:pwaGuideCase().key});
+    var b = $('#pwaGuideX');
+    if(b && b.focus) b.focus();
+  }
+  function closeGuide(){
+    if(!guide || guide.hidden) return;
+    guide.hidden = true;
+    document.body.classList.remove('pwa-open');
+    document.body.style.top = '';
+    if(guideScrollY){ window.scrollTo(0, guideScrollY); guideScrollY = 0; }
+    if(guideLastFocus && guideLastFocus.focus) guideLastFocus.focus();
+  }
+  if(guide){
+    guide.addEventListener('click', function(e){
+      if(e.target.closest('[data-pwa-close]')){ e.preventDefault(); closeGuide(); }
+    });
+    document.addEventListener('keydown', function(e){
+      if(guide.hidden) return;
+      if(e.key === 'Escape'){ e.preventDefault(); closeGuide(); return; }
+      if(e.key === 'Tab'){
+        var f = $$('.pwa-sheet button, .pwa-sheet a[href]').filter(function(x){ return x.offsetParent !== null; });
+        if(!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+
+  function hidePwaUi(){
+    $$('[data-pwa-install], .pwa-top-btn').forEach(function(el){ el.hidden = true; });
+    if(banner) banner.hidden = true;
+  }
+  if(isStandalone) hidePwaUi();
+
+  /* 인앱 브라우저에서는 상단에 '크롬으로 열기 · 홈 화면에 앱 추가하기' 배너를 띄운다 */
+  if(banner && inAppInfo.inApp && !isStandalone){
+    banner.hidden = false;
+    if(!isAndroid) banner.setAttribute('href', '#pwa-guide');
+    ga('pwa_inapp_banner_view', {page_variant:'jjintem', page_location:location.href, app:inAppInfo.name || 'webview'});
+    banner.addEventListener('click', function(e){
+      ga('pwa_install_click', {page_variant:'jjintem', page_location:location.href, method:'inapp_banner', app:inAppInfo.name || 'webview'});
+      if(!isAndroid){ e.preventDefault(); openGuide(); }
+    });
+  }
+
+  var toastTm = null;
+  function showToast(msg){
+    var t = $('#pwaToast'); if(!t) return;
+    t.textContent = msg; t.hidden = false;
+    requestAnimationFrame(function(){ t.classList.add('show'); });
+    clearTimeout(toastTm);
+    toastTm = setTimeout(function(){ t.classList.remove('show'); setTimeout(function(){ t.hidden = true; }, 220); }, 2600);
+  }
+
+  var deferred = null;
+  var BIP_WAIT_MS = 2500;
+  var installWait = null;
+  function runPrompt(){
+    if(!deferred || typeof deferred.prompt !== 'function') return false;
+    var ev0 = deferred;
+    deferred = null;
+    try{
+      ev0.prompt();
+      if(ev0.userChoice && ev0.userChoice.then){
+        ev0.userChoice.then(function(choice){
+          var ok = !!(choice && choice.outcome === 'accepted');
+          ga('pwa_install_prompt_result', {page_variant:'jjintem', page_location:location.href, outcome: ok ? 'accepted' : 'dismissed'});
+          if(ok){
+            if(topBtn) topBtn.hidden = true;
+            if(banner) banner.hidden = true;
+            showToast('📲 홈 화면에 찐템이 추가되었어요!');
+          }
+        }).catch(function(){});
+      }
+      return true;
+    }catch(err){ return false; }
+  }
+  function setWaitState(btn, on){
+    if(!btn) return;
+    if(on){
+      if(btn.__pwaOrig == null) btn.__pwaOrig = btn.innerHTML;
+      btn.classList.add('pwa-waiting');
+      btn.setAttribute('aria-busy', 'true');
+      btn.innerHTML = '<span aria-hidden="true">⏳</span> 설치 창 여는 중...';
+    }else{
+      btn.classList.remove('pwa-waiting');
+      btn.removeAttribute('aria-busy');
+      if(btn.__pwaOrig != null){ btn.innerHTML = btn.__pwaOrig; btn.__pwaOrig = null; }
+    }
+  }
+  function finishWait(){
+    if(!installWait) return null;
+    var w = installWait;
+    installWait = null;
+    clearTimeout(w.timer);
+    setWaitState(w.btn, false);
+    return w;
+  }
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferred = e;
+    isStandalone = false;
+    document.documentElement.classList.add('pwa-ready');
+    if(installWait){
+      finishWait();
+      if(!runPrompt()) openGuide();
+    }
+  });
+  window.addEventListener('appinstalled', function(){
+    deferred = null;
+    if(installWait) finishWait();
+    hidePwaUi();
+    ga('pwa_installed', {page_variant:'jjintem', page_location:location.href});
+    showToast('📲 홈 화면에 찐템이 추가되었어요!');
+  });
+  $$('[data-pwa-install]').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      if(installWait) return;
+      var c = pwaGuideCase();
+      ga('pwa_install_click', {page_variant:'jjintem', page_location:location.href, method:'app_add_button', device_case:c.key});
+      /* 네이티브 설치(beforeinstallprompt)는 안드로이드 일반 브라우저·PC 크롬/엣지에서만. 인앱·아이폰은 바로 안내 모달 */
+      if(c.key === 'android' || c.key === 'pc'){
+        if(deferred && typeof deferred.prompt === 'function'){
+          if(!runPrompt()) openGuide();
+          return;
+        }
+        installWait = {btn:btn, timer:null};
+        setWaitState(btn, true);
+        installWait.timer = setTimeout(function(){
+          if(!installWait) return;
+          finishWait();
+          if(!runPrompt()) openGuide();
+        }, BIP_WAIT_MS);
+        return;
+      }
+      openGuide();
+    });
+  });
+
+  /* 서비스워커 등록 — /jjintem/ 전용 scope, 루트 쇼룸('/sw.js')와 별개 */
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('/jjintem/sw.js', {scope:'/jjintem/'}).catch(function(){});
+    });
+  }
 })();
 </script>
 </body>
